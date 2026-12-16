@@ -3,237 +3,121 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayaan Prime Solutions | Computer & IT Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYAAN PRIME SOLUTIONS</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#15243b}
-header{background:#101d36;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:bold;color:#f6c453}
-.logo span{display:block;font-size:11px;color:white;letter-spacing:4px}
-.search{padding:12px;border:0;border-radius:7px;width:min(100%,280px)}
-.cartbtn,.goldbtn{background:#f6c453;color:#14233c;border:0;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer}
-nav{background:#203454;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 12px;font-size:14px}
-.hero{background:linear-gradient(120deg,#101d36,#31517d);color:white;padding:65px 7%;text-align:center}
-.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px}
-.hero p{color:#e0e8f4;line-height:1.7}
-.hero button{margin-top:12px}
-section.content{padding:25px 5%}
-h2{text-align:center;margin:15px 0 22px}
-.categories{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
-.categories button{padding:10px 16px;border:1px solid #ddd;background:white;border-radius:25px;cursor:pointer}
-.categories button.active{background:#172b4d;color:white}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 15px #00000012}
-.card img{width:100%;height:165px;object-fit:cover;background:#e8edf5}
-.info{padding:15px}
-.tag{font-size:11px;color:#a77a13;font-weight:bold;text-transform:uppercase}
-.info h3{font-size:17px;margin:8px 0}
-.desc{font-size:13px;color:#657086;line-height:1.5;min-height:38px}
-.price{font-weight:bold;color:#183d75;font-size:19px;margin:10px 0}
-.info button{width:100%;background:#172b4d;color:white;border:0;padding:12px;border-radius:7px;margin-top:6px;cursor:pointer}
-.cartbox{background:white;margin:20px 5%;padding:20px;border-radius:12px}
-.cartrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;padding-bottom:10px;border-bottom:1px solid #eee}
-.remove{border:0;background:#fee;color:#a22;padding:7px;border-radius:5px}
-.order{background:#168b4a;color:white;padding:14px;border:0;border-radius:7px;width:100%;font-weight:bold;cursor:pointer}
-.status{text-align:center;padding:15px;color:#52627a}
-footer{background:#101d36;color:white;text-align:center;padding:30px 15px;margin-top:30px}
-footer p{color:#d4deec;font-size:14px}
-@media(max-width:500px){header{justify-content:center}nav a{margin:0 6px}.hero{padding:45px 5%}}
+body{margin:0;font-family:Arial;background:#f4f6fb;color:#172033}
+header{background:#101d36;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#cbd5e1}
+nav{background:#182b4b;padding:13px;text-align:center;color:white}
+nav a{color:white;text-decoration:none;margin:0 12px}
+.hero{padding:45px 18px;text-align:center;background:linear-gradient(135deg,#172d50,#2563eb);color:white}
+.hero h2{font-size:30px;margin:0 0 12px}
+.hero p{line-height:1.6}
+.search{display:block;width:90%;max-width:500px;margin:22px auto;padding:14px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+h2.section{text-align:center;margin:30px 10px 20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px;padding:15px;max-width:1100px;margin:auto}
+.card{background:white;border-radius:12px;padding:15px;box-shadow:0 3px 12px #00000012}
+.card img{width:100%;height:130px;object-fit:contain;background:#f7f8fa;border-radius:8px}
+.card h3{font-size:17px}
+.price{font-size:19px;font-weight:bold;color:#1555c0}
+.card button,.order{background:#16a34a;color:white;border:0;padding:11px;border-radius:7px;width:100%;margin-top:10px;font-size:14px;cursor:pointer}
+.category{font-size:12px;color:#64748b}
+footer{background:#101d36;color:white;text-align:center;padding:25px 15px;margin-top:35px}
+footer a{color:#93c5fd}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">AYAAN PRIME<span>SOLUTIONS</span></div>
-<input class="search" id="search" placeholder="Search computers, services..." oninput="render()">
-<button class="cartbtn" onclick="document.getElementById('cart').scrollIntoView()">🛒 Cart (<span id="count">0</span>)</button>
+<h1>AYAAN PRIME SOLUTIONS</h1>
+<p>Your Trusted Computer & IT Solutions Store</p>
 </header>
 
 <nav>
 <a href="#">Home</a>
-<a href="#categories">Categories</a>
-<a href="#products">Products & Services</a>
-<a href="#cart">My Cart</a>
+<a href="#products">Products</a>
+<a href="#services">IT Services</a>
 </nav>
 
 <section class="hero">
-<h1>Your Complete IT Solution</h1>
-<p>Computer Sales • Laptop Accessories • Repair • Windows Installation</p>
-<p>Professional IT Support at Your Convenience.</p>
-<button class="goldbtn" onclick="document.getElementById('products').scrollIntoView()">EXPLORE NOW</button>
+<h2>Welcome to Ayaan Prime Solutions</h2>
+<p>Best Computer Products, Laptops, Desktops & Professional IT Services.</p>
+<p>Quality Products | Trusted Services | Best Support</p>
 </section>
 
-<section class="content" id="categories">
-<h2>Explore Our Categories</h2>
-<div class="categories" id="categoryButtons">
-<button class="active" data-category="All">All</button>
-<button data-category="Computer Products">Computer Products</button>
-<button data-category="Computer Services">IT Services</button>
-</div>
-</section>
+<input class="search" id="search" placeholder="Search Products & Services..." oninput="filterProducts()">
 
-<section class="content" id="products">
-<h2>Our Products & IT Services</h2>
+<h2 class="section" id="products">Our Products & Services</h2>
 <div class="products" id="productList">
-<div class="status">Loading products and services...</div>
+<p style="text-align:center">Loading products...</p>
 </div>
-</section>
-
-<section class="cartbox" id="cart">
-<h2>🛒 Your Cart</h2>
-<div id="cartitems">Your cart is empty.</div>
-<h3 id="total">Total: ₹0</h3>
-<button class="order" onclick="orderNow()">Order / Enquire on WhatsApp</button>
-</section>
 
 <footer>
 <h3>AYAAN PRIME SOLUTIONS</h3>
-<p>Your Trusted Computer & IT Services Partner</p>
-<p>Computer Sales • Repair • Remote Support</p>
-<p>Contact us for orders and technical support.</p>
-<p>© 2026 Ayaan Prime Solutions</p>
+<p>Computer Products & IT Services</p>
+<p>Contact us on WhatsApp</p>
+<a href="https://wa.me/919990848975">WhatsApp: +91 99908 48975</a>
+<p>© 2026 Ayaan Prime Solutions. All Rights Reserved.</p>
 </footer>
 
 <script>
 const SUPABASE_URL = "https://zsgwrwwvcbvxkqrexkfu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const WHATSAPP = "919990848975";
-let products = [];
-let cart = {};
-let category = "All";
+const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-function safe(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
-}
-
-function imageFor(item){
- if(item.image_url && /^https?:\/\//i.test(item.image_url)){
-  return item.image_url;
- }
- return item.item_type==="service"
-  ? "https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600"
-  : "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600";
-}
+let allProducts=[];
 
 async function loadProducts(){
- const box=document.getElementById("productList");
- box.innerHTML='<div class="status">Loading...</div>';
+const box=document.getElementById("productList");
+const {data,error}=await db.from("products").select("*").order("id",{ascending:false});
 
- const {data,error}=await db.from("products")
-  .select("id,name,description,price,category,image_url,item_type,stock")
-  .order("created_at",{ascending:false});
-
- if(error){
-  box.innerHTML='<div class="status">Products load नहीं हो पाए। Database की Public Read Permission जाँचें।</div>';
-  console.error(error);
-  return;
- }
-
- products=data||[];
- render();
+if(error){
+box.innerHTML="<p>Products load nahi ho rahe. Please try again.</p>";
+console.error(error);
+return;
 }
 
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=products.filter(p=>{
-  const text=(p.name+" "+(p.description||"")+" "+(p.category||"")).toLowerCase();
-  const type=p.item_type==="service"?"Computer Services":"Computer Products";
-  return (category==="All"||type===category)&&text.includes(q);
- });
-
- const box=document.getElementById("productList");
-
- if(!list.length){
-  box.innerHTML='<div class="status">No products or services found.</div>';
-  return;
- }
-
- box.innerHTML=list.map(p=>`
-  <div class="card">
-   <img src="${safe(imageFor(p))}" alt="${safe(p.name)}"
-    onerror="this.src='https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600'">
-   <div class="info">
-    <div class="tag">${p.item_type==="service"?"IT SERVICE":"COMPUTER PRODUCT"}</div>
-    <h3>${safe(p.name)}</h3>
-    <div class="desc">${safe(p.description||p.category||"Quality IT solution")}</div>
-    <div class="price">₹${Number(p.price).toLocaleString("en-IN")}</div>
-    <button onclick="add('${safe(p.id)}')">
-     ${p.item_type==="service"?"Add Service":"Add to Cart"}
-    </button>
-   </div>
-  </div>`).join("");
+allProducts=data||[];
+showProducts(allProducts);
 }
 
-document.getElementById("categoryButtons").addEventListener("click",e=>{
- if(e.target.tagName!=="BUTTON")return;
- category=e.target.dataset.category;
- document.querySelectorAll("#categoryButtons button").forEach(b=>b.classList.remove("active"));
- e.target.classList.add("active");
- render();
-});
-
-function add(id){
- const p=products.find(x=>String(x.id)===String(id));
- if(!p)return;
- cart[id]=(cart[id]||0)+1;
- updateCart();
+function showProducts(items){
+const box=document.getElementById("productList");
+if(!items.length){
+box.innerHTML="<p>No products available.</p>";
+return;
 }
 
-function updateCart(){
- const ids=Object.keys(cart);
- let total=0,count=0;
- const box=document.getElementById("cartitems");
-
- box.innerHTML=ids.length?ids.map(id=>{
-  const p=products.find(x=>String(x.id)===String(id));
-  if(!p)return "";
-  const qty=cart[id];
-  total+=Number(p.price)*qty;
-  count+=qty;
-  return `<div class="cartrow">
-   <span>${safe(p.name)} × ${qty}</span>
-   <b>₹${(Number(p.price)*qty).toLocaleString("en-IN")}</b>
-   <button class="remove" onclick="removeItem('${safe(id)}')">Remove</button>
-  </div>`;
- }).join(""):"Your cart is empty.";
-
- document.getElementById("total").innerText="Total: ₹"+total.toLocaleString("en-IN");
- document.getElementById("count").innerText=count;
+box.innerHTML=items.map(p=>`
+<div class="card">
+<img src="${p.image_url||'https://placehold.co/300x200?text=Computer+Product'}" alt="Product">
+<h3>${escapeHTML(p.name||p.title||'Product')}</h3>
+<p class="category">${escapeHTML(p.category||'Computer Products')}</p>
+<p>${escapeHTML(p.description||'')}</p>
+<div class="price">₹${Number(p.price||0).toLocaleString('en-IN')}</div>
+<button onclick="orderProduct('${encodeURIComponent(p.name||p.title||'Product')}','${p.price||0}')">Order on WhatsApp</button>
+</div>`).join("");
 }
 
-function removeItem(id){
- delete cart[id];
- updateCart();
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function orderNow(){
- const ids=Object.keys(cart);
- if(!ids.length){
-  alert("Please add a product or service first.");
-  return;
- }
+function filterProducts(){
+const q=document.getElementById("search").value.toLowerCase();
+showProducts(allProducts.filter(p=>
+[p.name,p.title,p.category,p.description].join(" ").toLowerCase().includes(q)
+));
+}
 
- let message="Hello Ayaan Prime Solutions! I am interested in:\n";
- let total=0;
-
- ids.forEach(id=>{
-  const p=products.find(x=>String(x.id)===String(id));
-  if(!p)return;
-  message+=(p.item_type==="service"?"Service: ":"Product: ")+p.name+
-   " x "+cart[id]+" = Rs."+Number(p.price)*cart[id]+"\n";
-  total+=Number(p.price)*cart[id];
- });
-
- message+="Total estimated amount: Rs."+total+
-  "\nPlease confirm availability and final price.";
- window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
+function orderProduct(name,price){
+const msg="Hello Ayaan Prime Solutions, I want to order: "+decodeURIComponent(name)+" | Price: ₹"+price;
+window.open("https://wa.me/919990848975?text="+encodeURIComponent(msg),"_blank");
 }
 
 loadProducts();
