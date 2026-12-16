@@ -7,249 +7,246 @@
 <title>Ayaan Prime Solutions Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial;background:#f3f5f9;margin:0;color:#222}
-header{background:#111827;color:white;padding:18px}
-main{max-width:750px;margin:20px auto;padding:12px}
-.card{background:white;padding:18px;border-radius:12px;margin-bottom:16px}
-input,textarea,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:7px;font-size:15px}
-button{background:#2563eb;color:white;border:0;font-weight:bold;cursor:pointer}
+body{font-family:Arial;background:#f3f5f9;margin:0;color:#222;padding:20px}
+header{background:#111827;color:white;padding:18px;border-radius:10px}
+.container{max-width:800px;margin:20px auto}
+.box{background:white;padding:20px;margin:15px 0;border-radius:10px;box-shadow:0 2px 8px #ddd}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:6px}
+button{padding:11px 16px;border:0;border-radius:6px;background:#172b4d;color:white;margin:5px;cursor:pointer}
 .delete{background:#dc2626}
 .edit{background:#b8860b}
-.cancel{background:#64748b}
-#dashboard{display:none}
-.item{border-top:1px solid #ddd;padding:12px 0}
-#message{color:#b42318}
-#formTitle{margin-top:0}
+.cancel{background:#666}
+.item{border-bottom:1px solid #ddd;padding:12px 0}
+.hidden{display:none}
 </style>
 </head>
 <body>
+
 <header>
 <h2>AYAAN PRIME SOLUTIONS</h2>
-<p>Admin Dashboard</p>
+<h3>Admin Dashboard</h3>
 </header>
-<main>
-<div class="card" id="loginBox">
+
+<div class="container">
+
+<div class="box" id="loginBox">
 <h3>Admin Login</h3>
-<input id="email" type="email" placeholder="Admin Email">
+<input id="email" type="email" placeholder="Email">
 <input id="password" type="password" placeholder="Password">
-<button id="loginBtn">Login</button>
-<p id="message"></p>
+<button onclick="login()">Login</button>
+<p id="loginMsg"></p>
 </div>
 
-<div id="dashboard">
-<div class="card">
+<div id="dashboard" class="hidden">
+
+<div class="box">
 <h3>Welcome Admin!</h3>
-<button id="logoutBtn">Logout</button>
+<button onclick="logout()">Logout</button>
 </div>
 
-<div class="card">
+<div class="box">
 <h3 id="formTitle">Add Computer Product / IT Service</h3>
-<select id="itemType">
+
+<select id="item_type">
 <option value="product">Computer Product</option>
 <option value="service">IT Service</option>
 </select>
-<input id="name" placeholder="Product or Service Name">
+
+<input id="name" placeholder="Product / Service Name">
 <textarea id="description" placeholder="Description"></textarea>
-<input id="price" type="number" min="0" step="0.01" placeholder="Price in ₹">
+<input id="price" type="number" placeholder="Price">
 <input id="category" placeholder="Category">
-<input id="image" type="url" placeholder="Image URL">
-<input id="stock" type="number" min="0" value="1" placeholder="Stock">
+<input id="image_url" placeholder="Image URL (optional)">
+<input id="stock" type="number" placeholder="Stock Quantity">
 
-<button id="addBtn">Add Item</button>
-<button id="updateBtn" style="display:none">Update Item</button>
-<button id="cancelBtn" class="cancel" style="display:none">Cancel Edit</button>
-<p id="addMessage"></p>
+<button id="saveBtn" onclick="saveItem()">Add Item</button>
+<button id="cancelBtn" class="cancel hidden" onclick="cancelEdit()">Cancel Edit</button>
+<p id="msg"></p>
 </div>
 
-<div class="card">
+<div class="box">
 <h3>My Products & Services</h3>
-<button id="refreshBtn">Refresh List</button>
-<div id="items">Loading...</div>
+<button onclick="loadItems()">Refresh List</button>
+<div id="items"></div>
+</div>
+
 </div>
 </div>
-</main>
 
 <script>
-const SUPABASE_URL="https://zsgwrwwvcbvxkqrexkfu.supabase.co";
-const SUPABASE_KEY="sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL = "https://zsgwrwwvcbvxkqrexkfu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
 
-const loginBox=document.getElementById("loginBox");
-const dashboard=document.getElementById("dashboard");
-const message=document.getElementById("message");
-let editingId=null;
+const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let editingId = null;
 
-async function checkAdmin(){
- const {data:{user}}=await db.auth.getUser();
- if(!user){
-  loginBox.style.display="block";
-  dashboard.style.display="none";
-  return;
- }
- const {data,error}=await db.from("admin_users")
-  .select("user_id").eq("user_id",user.id).maybeSingle();
- if(error||!data){
-  await db.auth.signOut();
-  message.textContent="Admin permission नहीं मिली।";
-  loginBox.style.display="block";
-  dashboard.style.display="none";
-  return;
- }
- loginBox.style.display="none";
- dashboard.style.display="block";
- loadItems();
+async function login(){
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+const msg = document.getElementById("loginMsg");
+msg.innerText="Checking login...";
+
+const {data,error}=await db.auth.signInWithPassword({email,password});
+
+if(error){
+msg.innerText=error.message;
+return;
 }
 
-document.getElementById("loginBtn").onclick=async()=>{
- message.textContent="Login हो रहा है...";
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error){message.textContent=error.message;return;}
- await checkAdmin();
-};
+const {data:admin,error:adminError}=await db
+.from("admin_users")
+.select("user_id")
+.eq("user_id",data.user.id)
+.maybeSingle();
 
-document.getElementById("logoutBtn").onclick=async()=>{
- await db.auth.signOut();
- dashboard.style.display="none";
- loginBox.style.display="block";
- message.textContent="Logout सफल हुआ।";
- cancelEdit();
-};
+if(adminError || !admin){
+await db.auth.signOut();
+msg.innerText="You are not authorized as admin.";
+return;
+}
+
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+loadItems();
+}
+
+async function logout(){
+await db.auth.signOut();
+location.reload();
+}
 
 function getFormData(){
- return {
-  item_type:document.getElementById("itemType").value,
-  name:document.getElementById("name").value.trim(),
-  description:document.getElementById("description").value.trim(),
-  price:Number(document.getElementById("price").value),
-  category:document.getElementById("category").value.trim(),
-  image_url:document.getElementById("image").value.trim(),
-  stock:Number(document.getElementById("stock").value)
- };
-}
-
-function validForm(data){
- if(!data.name||!Number.isFinite(data.price)||data.price<0||
- !Number.isFinite(data.stock)||data.stock<0){
-  document.getElementById("addMessage").textContent="नाम, सही कीमत और Stock भरें।";
-  return false;
- }
- return true;
+return {
+name:document.getElementById("name").value.trim(),
+description:document.getElementById("description").value.trim(),
+price:Number(document.getElementById("price").value),
+category:document.getElementById("category").value.trim(),
+image_url:document.getElementById("image_url").value.trim(),
+stock:Number(document.getElementById("stock").value || 0),
+item_type:document.getElementById("item_type").value
+};
 }
 
 function clearForm(){
- document.getElementById("itemType").value="product";
- document.getElementById("name").value="";
- document.getElementById("description").value="";
- document.getElementById("price").value="";
- document.getElementById("category").value="";
- document.getElementById("image").value="";
- document.getElementById("stock").value="1";
+["name","description","price","category","image_url","stock"].forEach(id=>{
+document.getElementById(id).value="";
+});
+document.getElementById("item_type").value="product";
 }
 
 function cancelEdit(){
- editingId=null;
- clearForm();
- document.getElementById("formTitle").textContent="Add Computer Product / IT Service";
- document.getElementById("addBtn").style.display="block";
- document.getElementById("updateBtn").style.display="none";
- document.getElementById("cancelBtn").style.display="none";
- document.getElementById("addMessage").textContent="";
+editingId=null;
+clearForm();
+document.getElementById("formTitle").innerText="Add Computer Product / IT Service";
+document.getElementById("saveBtn").innerText="Add Item";
+document.getElementById("cancelBtn").classList.add("hidden");
+document.getElementById("msg").innerText="";
 }
 
-document.getElementById("addBtn").onclick=async()=>{
- const msg=document.getElementById("addMessage");
- const item=getFormData();
- if(!validForm(item))return;
- msg.textContent="Saving...";
- const {error}=await db.from("products").insert([item]);
- if(error){msg.textContent="Error: "+error.message;return;}
- msg.textContent="Item सफलतापूर्वक जुड़ गया!";
- clearForm();
- loadItems();
-};
+async function saveItem(){
+const item=getFormData();
+const msg=document.getElementById("msg");
 
-document.getElementById("updateBtn").onclick=async()=>{
- const msg=document.getElementById("addMessage");
- if(!editingId)return;
- const item=getFormData();
- if(!validForm(item))return;
- msg.textContent="Updating...";
- const {error}=await db.from("products").update(item).eq("id",editingId);
- if(error){msg.textContent="Update Error: "+error.message;return;}
- msg.textContent="Product सफलतापूर्वक Update हो गया!";
- cancelEdit();
- loadItems();
-};
+if(!item.name || !item.price){
+msg.innerText="Please enter name and price.";
+return;
+}
 
-document.getElementById("cancelBtn").onclick=cancelEdit;
+msg.innerText="Saving...";
+
+let result;
+
+if(editingId){
+result=await db.from("products").update(item).eq("id",editingId);
+}else{
+result=await db.from("products").insert([item]);
+}
+
+if(result.error){
+msg.innerText="Error: "+result.error.message;
+return;
+}
+
+msg.innerText=editingId ? "Item updated successfully!" : "Item added successfully!";
+
+cancelEdit();
+loadItems();
+}
 
 async function loadItems(){
- const box=document.getElementById("items");
- box.textContent="Loading...";
- const {data,error}=await db.from("products")
-  .select("*").order("created_at",{ascending:false});
- if(error){box.textContent="Error: "+error.message;return;}
- box.innerHTML="";
- if(!data||data.length===0){
-  box.textContent="अभी कोई Product या Service नहीं है।";
-  return;
- }
- data.forEach(item=>{
-  const div=document.createElement("div");
-  div.className="item";
+const list=document.getElementById("items");
+list.innerHTML="Loading...";
 
-  const title=document.createElement("strong");
-  title.textContent=(item.item_type==="service"?"IT Service: ":"Product: ")+item.name;
+const {data,error}=await db
+.from("products")
+.select("*")
+.order("created_at",{ascending:false});
 
-  const details=document.createElement("p");
-  details.textContent="₹"+item.price+" | "+(item.category||"Uncategorized");
+if(error){
+list.innerText=error.message;
+return;
+}
 
-  const edit=document.createElement("button");
-  edit.className="edit";
-  edit.textContent="Edit";
-  edit.onclick=()=>editItem(item);
+list.innerHTML="";
 
-  const del=document.createElement("button");
-  del.className="delete";
-  del.textContent="Delete";
-  del.onclick=()=>deleteItem(item.id,item.name);
+data.forEach(item=>{
+const div=document.createElement("div");
+div.className="item";
 
-  div.append(title,details,edit,del);
-  box.appendChild(div);
- });
+const title=document.createElement("strong");
+title.textContent=(item.item_type==="service"?"IT Service: ":"Product: ")+item.name;
+
+const details=document.createElement("p");
+details.textContent="₹"+item.price+" | "+(item.category||"");
+
+const editBtn=document.createElement("button");
+editBtn.className="edit";
+editBtn.textContent="Edit";
+editBtn.onclick=()=>editItem(item);
+
+const deleteBtn=document.createElement("button");
+deleteBtn.className="delete";
+deleteBtn.textContent="Delete";
+deleteBtn.onclick=()=>deleteItem(item.id);
+
+div.append(title,details,editBtn,deleteBtn);
+list.appendChild(div);
+});
 }
 
 function editItem(item){
- editingId=item.id;
- document.getElementById("itemType").value=item.item_type||"product";
- document.getElementById("name").value=item.name||"";
- document.getElementById("description").value=item.description||"";
- document.getElementById("price").value=item.price??"";
- document.getElementById("category").value=item.category||"";
- document.getElementById("image").value=item.image_url||"";
- document.getElementById("stock").value=item.stock??1;
+editingId=item.id;
 
- document.getElementById("formTitle").textContent="Edit Product / Service";
- document.getElementById("addBtn").style.display="none";
- document.getElementById("updateBtn").style.display="block";
- document.getElementById("cancelBtn").style.display="block";
- document.getElementById("addMessage").textContent="Details बदलें और Update Item दबाएँ।";
- document.getElementById("formTitle").scrollIntoView({behavior:"smooth"});
+document.getElementById("name").value=item.name||"";
+document.getElementById("description").value=item.description||"";
+document.getElementById("price").value=item.price||"";
+document.getElementById("category").value=item.category||"";
+document.getElementById("image_url").value=item.image_url||"";
+document.getElementById("stock").value=item.stock||0;
+document.getElementById("item_type").value=item.item_type||"product";
+
+document.getElementById("formTitle").innerText="Edit Product / Service";
+document.getElementById("saveBtn").innerText="Update Item";
+document.getElementById("cancelBtn").classList.remove("hidden");
+document.getElementById("msg").innerText="Editing: "+item.name;
+
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-async function deleteItem(id,name){
- if(!confirm("क्या आप "+name+" को Delete करना चाहते हैं?"))return;
- const {error}=await db.from("products").delete().eq("id",id);
- if(error){alert("Delete Error: "+error.message);return;}
- alert("Item Delete हो गया।");
- loadItems();
+async function deleteItem(id){
+if(!confirm("Are you sure you want to delete this item?"))return;
+
+const {error}=await db.from("products").delete().eq("id",id);
+
+if(error){
+alert("Delete error: "+error.message);
+return;
 }
 
-document.getElementById("refreshBtn").onclick=loadItems;
-checkAdmin();
+alert("Item deleted successfully!");
+loadItems();
+}
 </script>
+
 </body>
 </html>
