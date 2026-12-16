@@ -7,21 +7,25 @@
 <title>Ayaan Prime Solutions Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+*{box-sizing:border-box}
 body{font-family:Arial;background:#f3f5f9;margin:0;color:#222}
 header{background:#111827;color:white;padding:18px}
 main{max-width:750px;margin:20px auto;padding:12px}
 .card{background:white;padding:18px;border-radius:12px;margin-bottom:16px}
-input,textarea,select,button{box-sizing:border-box;width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:7px;font-size:15px}
-button{background:#2563eb;color:white;border:0;font-weight:bold}
+input,textarea,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:7px;font-size:15px}
+button{background:#2563eb;color:white;border:0;font-weight:bold;cursor:pointer}
 .delete{background:#dc2626}
+.edit{background:#b8860b}
+.cancel{background:#64748b}
 #dashboard{display:none}
 .item{border-top:1px solid #ddd;padding:12px 0}
 #message{color:#b42318}
+#formTitle{margin-top:0}
 </style>
 </head>
 <body>
 <header>
-<h2>Ayaan Prime Solutions</h2>
+<h2>AYAAN PRIME SOLUTIONS</h2>
 <p>Admin Dashboard</p>
 </header>
 <main>
@@ -40,7 +44,7 @@ button{background:#2563eb;color:white;border:0;font-weight:bold}
 </div>
 
 <div class="card">
-<h3>Add Computer Product / IT Service</h3>
+<h3 id="formTitle">Add Computer Product / IT Service</h3>
 <select id="itemType">
 <option value="product">Computer Product</option>
 <option value="service">IT Service</option>
@@ -49,9 +53,12 @@ button{background:#2563eb;color:white;border:0;font-weight:bold}
 <textarea id="description" placeholder="Description"></textarea>
 <input id="price" type="number" min="0" step="0.01" placeholder="Price in ₹">
 <input id="category" placeholder="Category">
-<input id="image" type="url" placeholder="Image URL (optional)">
+<input id="image" type="url" placeholder="Image URL">
 <input id="stock" type="number" min="0" value="1" placeholder="Stock">
+
 <button id="addBtn">Add Item</button>
+<button id="updateBtn" style="display:none">Update Item</button>
+<button id="cancelBtn" class="cancel" style="display:none">Cancel Edit</button>
 <p id="addMessage"></p>
 </div>
 
@@ -64,13 +71,14 @@ button{background:#2563eb;color:white;border:0;font-weight:bold}
 </main>
 
 <script>
-const SUPABASE_URL = "https://zsgwrwwvcbvxkqrexkfu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL="https://zsgwrwwvcbvxkqrexkfu.supabase.co";
+const SUPABASE_KEY="sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const loginBox=document.getElementById("loginBox");
 const dashboard=document.getElementById("dashboard");
 const message=document.getElementById("message");
+let editingId=null;
 
 async function checkAdmin(){
  const {data:{user}}=await db.auth.getUser();
@@ -107,36 +115,76 @@ document.getElementById("logoutBtn").onclick=async()=>{
  dashboard.style.display="none";
  loginBox.style.display="block";
  message.textContent="Logout सफल हुआ।";
+ cancelEdit();
 };
 
-document.getElementById("addBtn").onclick=async()=>{
- const msg=document.getElementById("addMessage");
- const type=document.getElementById("itemType").value;
- const name=document.getElementById("name").value.trim();
- const description=document.getElementById("description").value.trim();
- const price=Number(document.getElementById("price").value);
- const category=document.getElementById("category").value.trim();
- const image_url=document.getElementById("image").value.trim();
- const stock=Number(document.getElementById("stock").value);
+function getFormData(){
+ return {
+  item_type:document.getElementById("itemType").value,
+  name:document.getElementById("name").value.trim(),
+  description:document.getElementById("description").value.trim(),
+  price:Number(document.getElementById("price").value),
+  category:document.getElementById("category").value.trim(),
+  image_url:document.getElementById("image").value.trim(),
+  stock:Number(document.getElementById("stock").value)
+ };
+}
 
- if(!name||!Number.isFinite(price)||price<0){
-  msg.textContent="नाम और सही कीमत भरें।";
-  return;
+function validForm(data){
+ if(!data.name||!Number.isFinite(data.price)||data.price<0||
+ !Number.isFinite(data.stock)||data.stock<0){
+  document.getElementById("addMessage").textContent="नाम, सही कीमत और Stock भरें।";
+  return false;
  }
- msg.textContent="Saving...";
- const {error}=await db.from("products").insert([{
-  name,description,price,category,image_url,
-  stock,item_type:type
- }]);
- if(error){msg.textContent="Error: "+error.message;return;}
- msg.textContent="Item सफलतापूर्वक जुड़ गया!";
+ return true;
+}
+
+function clearForm(){
+ document.getElementById("itemType").value="product";
  document.getElementById("name").value="";
  document.getElementById("description").value="";
  document.getElementById("price").value="";
  document.getElementById("category").value="";
  document.getElementById("image").value="";
+ document.getElementById("stock").value="1";
+}
+
+function cancelEdit(){
+ editingId=null;
+ clearForm();
+ document.getElementById("formTitle").textContent="Add Computer Product / IT Service";
+ document.getElementById("addBtn").style.display="block";
+ document.getElementById("updateBtn").style.display="none";
+ document.getElementById("cancelBtn").style.display="none";
+ document.getElementById("addMessage").textContent="";
+}
+
+document.getElementById("addBtn").onclick=async()=>{
+ const msg=document.getElementById("addMessage");
+ const item=getFormData();
+ if(!validForm(item))return;
+ msg.textContent="Saving...";
+ const {error}=await db.from("products").insert([item]);
+ if(error){msg.textContent="Error: "+error.message;return;}
+ msg.textContent="Item सफलतापूर्वक जुड़ गया!";
+ clearForm();
  loadItems();
 };
+
+document.getElementById("updateBtn").onclick=async()=>{
+ const msg=document.getElementById("addMessage");
+ if(!editingId)return;
+ const item=getFormData();
+ if(!validForm(item))return;
+ msg.textContent="Updating...";
+ const {error}=await db.from("products").update(item).eq("id",editingId);
+ if(error){msg.textContent="Update Error: "+error.message;return;}
+ msg.textContent="Product सफलतापूर्वक Update हो गया!";
+ cancelEdit();
+ loadItems();
+};
+
+document.getElementById("cancelBtn").onclick=cancelEdit;
 
 async function loadItems(){
  const box=document.getElementById("items");
@@ -152,17 +200,44 @@ async function loadItems(){
  data.forEach(item=>{
   const div=document.createElement("div");
   div.className="item";
+
   const title=document.createElement("strong");
   title.textContent=(item.item_type==="service"?"IT Service: ":"Product: ")+item.name;
+
   const details=document.createElement("p");
   details.textContent="₹"+item.price+" | "+(item.category||"Uncategorized");
+
+  const edit=document.createElement("button");
+  edit.className="edit";
+  edit.textContent="Edit";
+  edit.onclick=()=>editItem(item);
+
   const del=document.createElement("button");
   del.className="delete";
   del.textContent="Delete";
   del.onclick=()=>deleteItem(item.id,item.name);
-  div.append(title,details,del);
+
+  div.append(title,details,edit,del);
   box.appendChild(div);
  });
+}
+
+function editItem(item){
+ editingId=item.id;
+ document.getElementById("itemType").value=item.item_type||"product";
+ document.getElementById("name").value=item.name||"";
+ document.getElementById("description").value=item.description||"";
+ document.getElementById("price").value=item.price??"";
+ document.getElementById("category").value=item.category||"";
+ document.getElementById("image").value=item.image_url||"";
+ document.getElementById("stock").value=item.stock??1;
+
+ document.getElementById("formTitle").textContent="Edit Product / Service";
+ document.getElementById("addBtn").style.display="none";
+ document.getElementById("updateBtn").style.display="block";
+ document.getElementById("cancelBtn").style.display="block";
+ document.getElementById("addMessage").textContent="Details बदलें और Update Item दबाएँ।";
+ document.getElementById("formTitle").scrollIntoView({behavior:"smooth"});
 }
 
 async function deleteItem(id,name){
