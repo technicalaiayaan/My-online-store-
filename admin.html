@@ -4,27 +4,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayaan Prime Solutions Admin</title>
+<title>AYAAN PRIME SOLUTIONS Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-body{font-family:Arial;background:#f3f5f9;margin:0;color:#222;padding:20px}
-header{background:#111827;color:white;padding:18px;border-radius:10px}
-.container{max-width:800px;margin:20px auto}
-.box{background:white;padding:20px;margin:15px 0;border-radius:10px;box-shadow:0 2px 8px #ddd}
-input,textarea,select{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:6px}
-button{padding:11px 16px;border:0;border-radius:6px;background:#172b4d;color:white;margin:5px;cursor:pointer}
+*{box-sizing:border-box}
+body{font-family:Arial;background:#f3f5f9;margin:0;color:#222;padding:15px}
+header{background:#111827;color:white;padding:18px;border-radius:12px}
+.container{max-width:950px;margin:20px auto}
+.box{background:white;padding:18px;margin:15px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+button{padding:11px 16px;border:0;border-radius:7px;background:#172b4d;color:white;margin:5px;cursor:pointer}
+button:disabled{opacity:.6}
 .delete{background:#dc2626}
 .edit{background:#b8860b}
 .cancel{background:#666}
-.item{border-bottom:1px solid #ddd;padding:12px 0}
+.item,.order{border:1px solid #e2e5eb;padding:14px;margin:12px 0;border-radius:10px;background:#fff}
+.order h3{margin-top:0}
 .hidden{display:none}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#eef3ff;padding:16px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#172b4d;margin-top:7px}
+.small{font-size:13px;color:#666}
+.order-items{background:#f5f7fb;padding:10px;border-radius:8px;margin:10px 0}
+.order-line{padding:7px 0;border-bottom:1px solid #ddd}
+.order-line:last-child{border:0}
+.status-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status-row select{flex:1;min-width:150px}
+.status-row button{margin:0}
+hr{border:0;border-top:1px solid #ddd;margin:14px 0}
+@media(max-width:500px){
+body{padding:10px}
+.box{padding:14px}
+.stats{grid-template-columns:1fr 1fr}
+.status-row{display:block}
+.status-row button{width:100%;margin-top:5px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <h2>AYAAN PRIME SOLUTIONS</h2>
 <h3>Admin Dashboard</h3>
+<p>Your Trusted Computer & IT Solutions Store</p>
 </header>
 
 <div class="container">
@@ -44,6 +68,30 @@ button{padding:11px 16px;border:0;border-radius:6px;background:#172b4d;color:whi
 <button onclick="logout()">Logout</button>
 </div>
 
+<!-- ORDER SUMMARY -->
+<div class="box">
+<h3>Order Overview</h3>
+<div class="stats">
+<div class="stat">
+Total Orders
+<strong id="totalOrders">0</strong>
+</div>
+<div class="stat">
+Pending Orders
+<strong id="pendingOrders">0</strong>
+</div>
+</div>
+<button onclick="loadOrders()">Refresh Orders</button>
+<p id="orderMsg"></p>
+</div>
+
+<!-- MANAGE ORDERS -->
+<div class="box">
+<h3>Manage Customer Orders</h3>
+<div id="ordersList">Orders loading...</div>
+</div>
+
+<!-- ADD / EDIT PRODUCT -->
 <div class="box">
 <h3 id="formTitle">Add Computer Product / IT Service</h3>
 
@@ -64,6 +112,7 @@ button{padding:11px 16px;border:0;border-radius:6px;background:#172b4d;color:whi
 <p id="msg"></p>
 </div>
 
+<!-- PRODUCT LIST -->
 <div class="box">
 <h3>My Products & Services</h3>
 <button onclick="loadItems()">Refresh List</button>
@@ -78,15 +127,41 @@ const SUPABASE_URL = "https://zsgwrwwvcbvxkqrexkfu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
 
 const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let editingId = null;
 
+const ORDER_STATUSES = [
+"Pending",
+"Processing",
+"Shipped",
+"Delivered",
+"Cancelled"
+];
+
+function money(value){
+return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function addText(parent,tag,text,className){
+const el=document.createElement(tag);
+el.textContent=text;
+if(className)el.className=className;
+parent.appendChild(el);
+return el;
+}
+
+// ADMIN LOGIN
 async function login(){
-const email = document.getElementById("email").value;
-const password = document.getElementById("password").value;
-const msg = document.getElementById("loginMsg");
+
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const msg=document.getElementById("loginMsg");
+
 msg.innerText="Checking login...";
 
-const {data,error}=await db.auth.signInWithPassword({email,password});
+const {data,error}=await db.auth.signInWithPassword({
+email,password
+});
 
 if(error){
 msg.innerText=error.message;
@@ -107,14 +182,200 @@ return;
 
 document.getElementById("loginBox").classList.add("hidden");
 document.getElementById("dashboard").classList.remove("hidden");
+
 loadItems();
+loadOrders();
 }
 
+// LOGOUT
 async function logout(){
 await db.auth.signOut();
 location.reload();
 }
 
+// ORDER MANAGEMENT
+async function loadOrders(){
+
+const list=document.getElementById("ordersList");
+const msg=document.getElementById("orderMsg");
+
+list.innerHTML="Loading orders...";
+msg.innerText="";
+
+const [ordersResult,itemsResult,productsResult]=await Promise.all([
+
+db.from("orders")
+.select("*")
+.order("created_at",{ascending:false}),
+
+db.from("order_items")
+.select("*"),
+
+db.from("products")
+.select("id,name")
+
+]);
+
+if(ordersResult.error){
+list.innerText="Orders error: "+ordersResult.error.message;
+return;
+}
+
+if(itemsResult.error){
+list.innerText="Order items error: "+itemsResult.error.message;
+return;
+}
+
+if(productsResult.error){
+list.innerText="Products error: "+productsResult.error.message;
+return;
+}
+
+const orders=ordersResult.data || [];
+const orderItems=itemsResult.data || [];
+const products=productsResult.data || [];
+
+document.getElementById("totalOrders").innerText=orders.length;
+
+const pending=orders.filter(order=>
+String(order.status || "").toLowerCase()==="pending"
+).length;
+
+document.getElementById("pendingOrders").innerText=pending;
+
+list.innerHTML="";
+
+if(orders.length===0){
+list.innerText="Abhi koi customer order nahi aaya hai.";
+return;
+}
+
+orders.forEach(order=>{
+
+const card=document.createElement("div");
+card.className="order";
+
+addText(card,"h3","Order #"+order.id);
+
+addText(card,"p","Customer: "+(order.customer_name || "Not available"));
+addText(card,"p","Phone: "+(order.customer_phone || "Not available"));
+addText(card,"p","Address: "+(order.address || "Not available"));
+addText(card,"p","Total Amount: "+money(order.total_amount));
+
+let dateText="Not available";
+if(order.created_at){
+const date=new Date(order.created_at);
+if(!isNaN(date.getTime())){
+dateText=date.toLocaleString("en-IN");
+}
+}
+addText(card,"p","Created: "+dateText,"small");
+
+const matchingItems=orderItems.filter(item=>
+String(item.order_id)===String(order.id)
+);
+
+const itemBox=document.createElement("div");
+itemBox.className="order-items";
+addText(itemBox,"strong","Ordered Products");
+
+if(matchingItems.length===0){
+addText(itemBox,"p","No order item details found.");
+}else{
+
+matchingItems.forEach(item=>{
+
+const product=products.find(p=>
+String(p.id)===String(item.product_id)
+);
+
+const productName=product
+? product.name
+: "Product ID: "+item.product_id;
+
+const line=document.createElement("div");
+line.className="order-line";
+
+addText(
+line,
+"div",
+productName
+);
+
+addText(
+line,
+"div",
+"Quantity: "+item.quantity+
+" | Price: "+money(item.price)
+);
+
+itemBox.appendChild(line);
+
+});
+
+}
+
+card.appendChild(itemBox);
+
+const currentStatus=String(order.status || "Pending");
+
+addText(card,"strong","Order Status: "+currentStatus);
+
+const statusRow=document.createElement("div");
+statusRow.className="status-row";
+
+const statusSelect=document.createElement("select");
+
+ORDER_STATUSES.forEach(status=>{
+const option=document.createElement("option");
+option.value=status;
+option.textContent=status;
+
+if(status.toLowerCase()===currentStatus.toLowerCase()){
+option.selected=true;
+}
+
+statusSelect.appendChild(option);
+});
+
+const updateBtn=document.createElement("button");
+updateBtn.textContent="Update Status";
+
+updateBtn.onclick=async()=>{
+
+updateBtn.disabled=true;
+updateBtn.textContent="Updating...";
+
+const newStatus=statusSelect.value;
+
+const {error}=await db
+.from("orders")
+.update({status:newStatus})
+.eq("id",order.id);
+
+if(error){
+alert("Status update failed: "+error.message);
+updateBtn.disabled=false;
+updateBtn.textContent="Update Status";
+return;
+}
+
+alert("Order status updated successfully!");
+loadOrders();
+
+};
+
+statusRow.appendChild(statusSelect);
+statusRow.appendChild(updateBtn);
+card.appendChild(statusRow);
+
+list.appendChild(card);
+
+});
+
+}
+
+// PRODUCT FORM
 function getFormData(){
 return {
 name:document.getElementById("name").value.trim(),
@@ -135,15 +396,19 @@ document.getElementById("item_type").value="product";
 }
 
 function cancelEdit(){
+
 editingId=null;
 clearForm();
+
 document.getElementById("formTitle").innerText="Add Computer Product / IT Service";
 document.getElementById("saveBtn").innerText="Add Item";
 document.getElementById("cancelBtn").classList.add("hidden");
 document.getElementById("msg").innerText="";
+
 }
 
 async function saveItem(){
+
 const item=getFormData();
 const msg=document.getElementById("msg");
 
@@ -167,13 +432,18 @@ msg.innerText="Error: "+result.error.message;
 return;
 }
 
-msg.innerText=editingId ? "Item updated successfully!" : "Item added successfully!";
+msg.innerText=editingId
+? "Item updated successfully!"
+: "Item added successfully!";
 
 cancelEdit();
 loadItems();
+
 }
 
+// LOAD PRODUCTS
 async function loadItems(){
+
 const list=document.getElementById("items");
 list.innerHTML="Loading...";
 
@@ -189,15 +459,27 @@ return;
 
 list.innerHTML="";
 
+if(!data || data.length===0){
+list.innerText="No products or services added yet.";
+return;
+}
+
 data.forEach(item=>{
+
 const div=document.createElement("div");
 div.className="item";
 
-const title=document.createElement("strong");
-title.textContent=(item.item_type==="service"?"IT Service: ":"Product: ")+item.name;
+addText(
+div,
+"strong",
+(item.item_type==="service"?"IT Service: ":"Product: ")+item.name
+);
 
-const details=document.createElement("p");
-details.textContent="₹"+item.price+" | "+(item.category||"");
+addText(
+div,
+"p",
+money(item.price)+" | "+(item.category || "")
+);
 
 const editBtn=document.createElement("button");
 editBtn.className="edit";
@@ -209,21 +491,25 @@ deleteBtn.className="delete";
 deleteBtn.textContent="Delete";
 deleteBtn.onclick=()=>deleteItem(item.id);
 
-div.append(title,details,editBtn,deleteBtn);
+div.append(editBtn,deleteBtn);
 list.appendChild(div);
+
 });
+
 }
 
+// EDIT PRODUCT
 function editItem(item){
+
 editingId=item.id;
 
-document.getElementById("name").value=item.name||"";
-document.getElementById("description").value=item.description||"";
-document.getElementById("price").value=item.price||"";
-document.getElementById("category").value=item.category||"";
-document.getElementById("image_url").value=item.image_url||"";
-document.getElementById("stock").value=item.stock||0;
-document.getElementById("item_type").value=item.item_type||"product";
+document.getElementById("name").value=item.name || "";
+document.getElementById("description").value=item.description || "";
+document.getElementById("price").value=item.price || "";
+document.getElementById("category").value=item.category || "";
+document.getElementById("image_url").value=item.image_url || "";
+document.getElementById("stock").value=item.stock || 0;
+document.getElementById("item_type").value=item.item_type || "product";
 
 document.getElementById("formTitle").innerText="Edit Product / Service";
 document.getElementById("saveBtn").innerText="Update Item";
@@ -231,9 +517,12 @@ document.getElementById("cancelBtn").classList.remove("hidden");
 document.getElementById("msg").innerText="Editing: "+item.name;
 
 window.scrollTo({top:0,behavior:"smooth"});
+
 }
 
+// DELETE PRODUCT
 async function deleteItem(id){
+
 if(!confirm("Are you sure you want to delete this item?"))return;
 
 const {error}=await db.from("products").delete().eq("id",id);
@@ -245,6 +534,7 @@ return;
 
 alert("Item deleted successfully!");
 loadItems();
+
 }
 </script>
 
