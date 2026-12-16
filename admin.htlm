@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayaan Prime Solutions - Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f5f9;color:#222}
+header{background:#111827;color:white;padding:20px}
+header h2{margin:0}
+.container{max-width:900px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
+input,button{width:100%;padding:13px;margin:7px 0;border-radius:7px;border:1px solid #ddd;font-size:16px}
+button{background:#2563eb;color:white;border:0;font-weight:bold}
+button:active{opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#eef2ff;padding:20px;border-radius:10px}
+.stat h3{margin:0 0 8px}
+.small{color:#666;font-size:13px}
+@media(max-width:550px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h2>Ayaan Prime Solutions</h2>
+<p>Admin Dashboard</p>
+</header>
+<div class="container">
+<div class="card">
+<h3>Admin Login</h3>
+<input type="email" placeholder="Admin Email">
+<input type="password" placeholder="Password">
+<button type="button">Login</button>
+<p class="small">Login connection will be added in the next step.</p>
+</div>
+<div class="card">
+<h3>Dashboard Overview</h3>
+<div class="grid">
+<div class="stat"><h3>Products</h3><p>0</p></div>
+<div class="stat"><h3>Orders</h3><p>0</p></div>
+</div>
+</div>
+<div class="card">
+<h3>Add New Product</h3>
+<input placeholder="Product Name">
+<input type="number" placeholder="Price">
+<input placeholder="Category">
+<input placeholder="Image URL">
+<button type="button">Add Product</button>
+</div>
+<div class="card">
+<h3>Manage Orders</h3>
+<p>No orders loaded yet.</p>
+</div>
+</div>
+</body>
+</html>
