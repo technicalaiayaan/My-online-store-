@@ -8,12 +8,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 body{font-family:Arial;background:#f3f5f9;margin:0;color:#222}
-header{background:#111827;color:white;padding:20px}
-main{max-width:650px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px}
-input,button{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:7px;font-size:16px}
+header{background:#111827;color:white;padding:18px}
+main{max-width:750px;margin:20px auto;padding:12px}
+.card{background:white;padding:18px;border-radius:12px;margin-bottom:16px}
+input,textarea,select,button{box-sizing:border-box;width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:7px;font-size:15px}
 button{background:#2563eb;color:white;border:0;font-weight:bold}
+.delete{background:#dc2626}
 #dashboard{display:none}
+.item{border-top:1px solid #ddd;padding:12px 0}
 #message{color:#b42318}
 </style>
 </head>
@@ -22,7 +24,6 @@ button{background:#2563eb;color:white;border:0;font-weight:bold}
 <h2>Ayaan Prime Solutions</h2>
 <p>Admin Dashboard</p>
 </header>
-
 <main>
 <div class="card" id="loginBox">
 <h3>Admin Login</h3>
@@ -34,17 +35,30 @@ button{background:#2563eb;color:white;border:0;font-weight:bold}
 
 <div id="dashboard">
 <div class="card">
-<h2>Welcome Admin!</h2>
-<p>आपका Admin Login सफल हुआ।</p>
+<h3>Welcome Admin!</h3>
 <button id="logoutBtn">Logout</button>
 </div>
+
 <div class="card">
-<h3>Products</h3>
-<p>Product management अगला चरण है।</p>
+<h3>Add Computer Product / IT Service</h3>
+<select id="itemType">
+<option value="product">Computer Product</option>
+<option value="service">IT Service</option>
+</select>
+<input id="name" placeholder="Product or Service Name">
+<textarea id="description" placeholder="Description"></textarea>
+<input id="price" type="number" min="0" step="0.01" placeholder="Price in ₹">
+<input id="category" placeholder="Category">
+<input id="image" type="url" placeholder="Image URL (optional)">
+<input id="stock" type="number" min="0" value="1" placeholder="Stock">
+<button id="addBtn">Add Item</button>
+<p id="addMessage"></p>
 </div>
+
 <div class="card">
-<h3>Orders</h3>
-<p>Order management अगला चरण है।</p>
+<h3>My Products & Services</h3>
+<button id="refreshBtn">Refresh List</button>
+<div id="items">Loading...</div>
 </div>
 </div>
 </main>
@@ -52,69 +66,114 @@ button{background:#2563eb;color:white;border:0;font-weight:bold}
 <script>
 const SUPABASE_URL = "https://zsgwrwwvcbvxkqrexkfu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const loginBox = document.getElementById("loginBox");
-const dashboard = document.getElementById("dashboard");
-const message = document.getElementById("message");
+const loginBox=document.getElementById("loginBox");
+const dashboard=document.getElementById("dashboard");
+const message=document.getElementById("message");
 
 async function checkAdmin(){
-  const {data:{user}} = await db.auth.getUser();
-
-  if(!user){
-    loginBox.style.display = "block";
-    dashboard.style.display = "none";
-    return;
-  }
-
-  const {data,error} = await db
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id",user.id)
-    .maybeSingle();
-
-  if(error || !data){
-    await db.auth.signOut();
-    message.textContent = "आपके पास Admin अनुमति नहीं है।";
-    loginBox.style.display = "block";
-    dashboard.style.display = "none";
-    return;
-  }
-
-  loginBox.style.display = "none";
-  dashboard.style.display = "block";
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){
+  loginBox.style.display="block";
+  dashboard.style.display="none";
+  return;
+ }
+ const {data,error}=await db.from("admin_users")
+  .select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error||!data){
+  await db.auth.signOut();
+  message.textContent="Admin permission नहीं मिली।";
+  loginBox.style.display="block";
+  dashboard.style.display="none";
+  return;
+ }
+ loginBox.style.display="none";
+ dashboard.style.display="block";
+ loadItems();
 }
 
-document.getElementById("loginBtn").onclick = async function(){
-  message.textContent = "Login हो रहा है...";
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  const {error} = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if(error){
-    message.textContent = error.message;
-    return;
-  }
-
-  await checkAdmin();
+document.getElementById("loginBtn").onclick=async()=>{
+ message.textContent="Login हो रहा है...";
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){message.textContent=error.message;return;}
+ await checkAdmin();
 };
 
-document.getElementById("logoutBtn").onclick = async function(){
-  await db.auth.signOut();
-  dashboard.style.display = "none";
-  loginBox.style.display = "block";
-  message.textContent = "आप Logout हो गए हैं।";
+document.getElementById("logoutBtn").onclick=async()=>{
+ await db.auth.signOut();
+ dashboard.style.display="none";
+ loginBox.style.display="block";
+ message.textContent="Logout सफल हुआ।";
 };
 
+document.getElementById("addBtn").onclick=async()=>{
+ const msg=document.getElementById("addMessage");
+ const type=document.getElementById("itemType").value;
+ const name=document.getElementById("name").value.trim();
+ const description=document.getElementById("description").value.trim();
+ const price=Number(document.getElementById("price").value);
+ const category=document.getElementById("category").value.trim();
+ const image_url=document.getElementById("image").value.trim();
+ const stock=Number(document.getElementById("stock").value);
+
+ if(!name||!Number.isFinite(price)||price<0){
+  msg.textContent="नाम और सही कीमत भरें।";
+  return;
+ }
+ msg.textContent="Saving...";
+ const {error}=await db.from("products").insert([{
+  name,description,price,category,image_url,
+  stock,item_type:type
+ }]);
+ if(error){msg.textContent="Error: "+error.message;return;}
+ msg.textContent="Item सफलतापूर्वक जुड़ गया!";
+ document.getElementById("name").value="";
+ document.getElementById("description").value="";
+ document.getElementById("price").value="";
+ document.getElementById("category").value="";
+ document.getElementById("image").value="";
+ loadItems();
+};
+
+async function loadItems(){
+ const box=document.getElementById("items");
+ box.textContent="Loading...";
+ const {data,error}=await db.from("products")
+  .select("*").order("created_at",{ascending:false});
+ if(error){box.textContent="Error: "+error.message;return;}
+ box.innerHTML="";
+ if(!data||data.length===0){
+  box.textContent="अभी कोई Product या Service नहीं है।";
+  return;
+ }
+ data.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const title=document.createElement("strong");
+  title.textContent=(item.item_type==="service"?"IT Service: ":"Product: ")+item.name;
+  const details=document.createElement("p");
+  details.textContent="₹"+item.price+" | "+(item.category||"Uncategorized");
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="Delete";
+  del.onclick=()=>deleteItem(item.id,item.name);
+  div.append(title,details,del);
+  box.appendChild(div);
+ });
+}
+
+async function deleteItem(id,name){
+ if(!confirm("क्या आप "+name+" को Delete करना चाहते हैं?"))return;
+ const {error}=await db.from("products").delete().eq("id",id);
+ if(error){alert("Delete Error: "+error.message);return;}
+ alert("Item Delete हो गया।");
+ loadItems();
+}
+
+document.getElementById("refreshBtn").onclick=loadItems;
 checkAdmin();
 </script>
 </body>
