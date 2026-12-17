@@ -4,372 +4,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>AYAAN PRIME SOLUTIONS | Computer & IT Store</title>
 <meta name="description" content="Shop computers, laptops, accessories and professional IT services at Ayaan Prime Solutions.">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- font-family:Arial,Helvetica,sans-serif;
- background:#f5f8ff;
- color:#17233b;
-}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f8ff;color:#17233b}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer;font-family:inherit}
-.topbar{
- background:#102c62;
- color:white;
- padding:9px 15px;
- text-align:center;
- font-size:12px;
- letter-spacing:.3px;
-}
-header{
- background:white;
- padding:16px 5%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- box-shadow:0 3px 15px #102c6210;
-}
+.topbar{background:#102c62;color:white;padding:9px 15px;text-align:center;font-size:12px;letter-spacing:.3px}
+header{background:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 3px 15px #102c6210}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{
- width:58px;
- height:58px;
- flex-shrink:0;
- position:relative;
- display:flex;
- align-items:center;
- justify-content:center;
- overflow:hidden;
- border-radius:16px;
- background:
-  linear-gradient(135deg,
-   #80caff 0%,
-   #1685ed 22%,
-   #0750b5 55%,
-   #09275e 100%);
- border:1px solid #a8d8ff;
- color:#ffffff;
- font-family:Arial,sans-serif;
- font-size:19px;
- font-weight:1000;
- letter-spacing:-1.5px;
- text-shadow:
-  0 1px 0 #d9f1ff,
-  1px 2px 0 #3978bd,
-  2px 4px 0 #123c79,
-  0 6px 9px #001638;
- box-shadow:
-  inset 0 2px 4px #ffffffb5,
-  inset 0 -7px 10px #001d5a99,
-  0 3px 0 #09234e,
-  0 7px 14px #0754a755;
- transform:perspective(180px) rotateX(4deg);
-}
-
-.logo::before{
- content:"";
- position:absolute;
- top:-15px;
- left:-20%;
- width:140%;
- height:45%;
- background:linear-gradient(
-  180deg,
-  #ffffffb8,
-  #ffffff00
- );
- transform:rotate(-12deg);
- border-radius:50%;
- pointer-events:none;
-}
-
-.logo::after{
- content:"";
- position:absolute;
- inset:4px;
- border:1px solid #ffffff55;
- border-radius:12px;
- pointer-events:none;
-}
-
+.logo{width:58px;height:58px;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px;background:linear-gradient(135deg,#80caff 0%,#1685ed 22%,#0750b5 55%,#09275e 100%);border:1px solid #a8d8ff;color:white;font-size:19px;font-weight:1000;letter-spacing:-1.5px;text-shadow:0 1px 0 #d9f1ff,1px 2px 0 #3978bd,2px 4px 0 #123c79,0 6px 9px #001638;box-shadow:inset 0 2px 4px #ffffffb5,inset 0 -7px 10px #001d5a99,0 3px 0 #09234e,0 7px 14px #0754a755;transform:perspective(180px) rotateX(4deg)}
+.logo:before{content:"";position:absolute;top:-15px;left:-20%;width:140%;height:45%;background:linear-gradient(180deg,#ffffffb8,#ffffff00);transform:rotate(-12deg);border-radius:50%;pointer-events:none}
+.logo:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff55;border-radius:12px;pointer-events:none}
 .brand h1{font-size:19px;margin:0;color:#102c62}
 .brand p{font-size:10px;margin:4px 0 0;color:#71809a;letter-spacing:1px}
 .header-actions{display:flex;align-items:center;gap:12px}
-.header-actions a{
- background:#eef5ff;color:#1454b8;
- padding:10px 14px;border-radius:9px;
- font-size:13px;font-weight:bold;
-}
-.cart-link{position:relative}
-.cart-count{
- background:#e92343;color:white;
- border-radius:50%;min-width:19px;height:19px;
- display:inline-flex;align-items:center;justify-content:center;
- font-size:11px;margin-left:5px;
-}
-nav{
- background:#123b82;color:white;
- padding:13px 5%;
- display:flex;justify-content:center;gap:32px;
-}
+.header-actions a{background:#eef5ff;color:#1454b8;padding:10px 14px;border-radius:9px;font-size:13px;font-weight:bold}
+.cart-count{background:#e92343;color:white;border-radius:50%;min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;margin-left:5px}
+nav{background:#123b82;color:white;padding:13px 5%;display:flex;justify-content:center;gap:32px}
 nav a{font-size:14px;font-weight:bold;color:white}
 nav a:hover{color:#a9d3ff}
-.hero{
- max-width:1200px;margin:24px auto;
- padding:55px 5%;
- border-radius:20px;
- background:linear-gradient(110deg,#edf5ff 0%,#d9eaff 55%,#b8d8ff 100%);
- display:grid;grid-template-columns:1.1fr .9fr;
- align-items:center;gap:25px;
- overflow:hidden;
-}
-.hero-tag{
- display:inline-block;background:#d5e8ff;color:#1252a6;
- padding:8px 14px;border-radius:30px;
- font-size:12px;font-weight:bold;
-}
-.hero h2{
- font-size:clamp(30px,4vw,48px);
- line-height:1.12;color:#102c62;
- margin:18px 0 14px;
-}
+.hero{max-width:1200px;margin:24px auto;padding:55px 5%;border-radius:20px;background:linear-gradient(110deg,#edf5ff 0%,#d9eaff 55%,#b8d8ff 100%);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:25px;overflow:hidden}
+.hero-tag{display:inline-block;background:#d5e8ff;color:#1252a6;padding:8px 14px;border-radius:30px;font-size:12px;font-weight:bold}
+.hero h2{font-size:clamp(30px,4vw,48px);line-height:1.12;color:#102c62;margin:18px 0 14px}
 .hero h2 span{color:#0878ee}
 .hero p{font-size:16px;line-height:1.7;color:#50617e}
 .hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
-.primary-btn,.secondary-btn{
- padding:13px 21px;border-radius:9px;
- font-weight:bold;font-size:14px;
- display:inline-block;border:0;
-}
+.primary-btn,.secondary-btn{padding:13px 21px;border-radius:9px;font-weight:bold;font-size:14px;display:inline-block;border:0}
 .primary-btn{background:#0869db;color:white}
 .secondary-btn{background:white;color:#1553a8;border:1px solid #b5d0f3}
-.hero-art{
- min-height:230px;display:flex;align-items:center;
- justify-content:center;gap:12px;
-}
-.hero-art .device{
- background:white;border:1px solid #d8e7fa;
- border-radius:16px;padding:20px;
- box-shadow:0 15px 35px #174b8620;
- text-align:center;color:#1761bd;
-}
+.hero-art{min-height:230px;display:flex;align-items:center;justify-content:center;gap:12px}
+.hero-art .device{background:white;border:1px solid #d8e7fa;border-radius:16px;padding:20px;box-shadow:0 15px 35px #174b8620;text-align:center;color:#1761bd}
 .hero-art .device strong{display:block;font-size:40px}
 .hero-art .device span{font-size:12px;font-weight:bold}
-.benefits{
- max-width:1150px;margin:22px auto;
- padding:0 15px;
- display:grid;grid-template-columns:repeat(4,1fr);gap:13px;
-}
-.benefit{
- background:white;padding:18px 12px;
- border:1px solid #e5edfa;border-radius:12px;
- text-align:center;box-shadow:0 4px 15px #123b8209;
-}
+.benefits{max-width:1150px;margin:22px auto;padding:0 15px;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.benefit{background:white;padding:18px 12px;border:1px solid #e5edfa;border-radius:12px;text-align:center;box-shadow:0 4px 15px #123b8209}
 .benefit strong{display:block;color:#174e9b;font-size:14px}
 .benefit span{font-size:12px;color:#75839a}
 .benefit-icon{font-size:23px;margin-bottom:7px}
 .section-heading{text-align:center;margin:48px 15px 10px}
 .section-heading h2{font-size:27px;color:#102c62;margin:0}
 .section-heading p{color:#77849a;font-size:14px}
-.categories{
- max-width:1150px;margin:22px auto;
- padding:0 15px;
- display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
-}
-.category-card{
- background:white;border:1px solid #e5edfa;
- border-radius:14px;padding:22px 12px;
- text-align:center;cursor:pointer;
- transition:.2s;box-shadow:0 4px 15px #123b8208;
-}
-.category-card:hover{
- transform:translateY(-4px);
- border-color:#7bb6f8;
- box-shadow:0 10px 25px #123b8215;
-}
+.categories{max-width:1150px;margin:22px auto;padding:0 15px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category-card{background:white;border:1px solid #e5edfa;border-radius:14px;padding:22px 12px;text-align:center;cursor:pointer;transition:.2s;box-shadow:0 4px 15px #123b8208}
+.category-card:hover{transform:translateY(-4px);border-color:#7bb6f8;box-shadow:0 10px 25px #123b8215}
 .category-card .cat-icon{font-size:32px;margin-bottom:10px}
 .category-card strong{display:block;color:#164b91;font-size:14px}
 .category-card small{color:#8290a5;font-size:11px}
-.shop-tools{
- max-width:1100px;margin:24px auto 10px;
- padding:0 15px;
- display:flex;gap:12px;flex-wrap:wrap;
-}
-.search{
- flex:1;min-width:190px;
- padding:14px 16px;border:1px solid #d9e3f2;
- border-radius:10px;font-size:15px;outline:none;
- background:white;
-}
+.shop-tools{max-width:1100px;margin:24px auto 10px;padding:0 15px;display:flex;gap:12px;flex-wrap:wrap}
+.search{flex:1;min-width:190px;padding:14px 16px;border:1px solid #d9e3f2;border-radius:10px;font-size:15px;outline:none;background:white}
 .search:focus,.filter:focus{border-color:#2783ed}
-.filter{
- padding:13px;border:1px solid #d9e3f2;
- border-radius:10px;background:white;
- color:#24446f;font-size:14px;
-}
-.products{
- max-width:1150px;margin:18px auto 40px;
- padding:0 15px;
- display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
-}
-.card{
- background:white;border:1px solid #e7edf6;
- border-radius:15px;padding:14px;
- box-shadow:0 5px 18px #153d750a;
- transition:.2s;display:flex;flex-direction:column;
-}
+.filter{padding:13px;border:1px solid #d9e3f2;border-radius:10px;background:white;color:#24446f;font-size:14px}
+.products{max-width:1150px;margin:18px auto 40px;padding:0 15px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:white;border:1px solid #e7edf6;border-radius:15px;padding:14px;box-shadow:0 5px 18px #153d750a;transition:.2s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #153d7517}
-.card img{
- width:100%;height:165px;object-fit:contain;
- background:#f5f8fd;border-radius:10px;padding:8px;
-}
+.card img{width:100%;height:165px;object-fit:contain;background:#f5f8fd;border-radius:10px;padding:8px}
 .card h3{font-size:16px;color:#193b6d;margin:14px 0 8px}
-.category{
- display:inline-block;font-size:11px;color:#1765c2;
- background:#edf5ff;padding:6px 9px;border-radius:20px;
- align-self:flex-start;
-}
-.description{
- color:#7b879b;font-size:13px;line-height:1.5;
- flex:1;min-height:38px;
-}
+.category{display:inline-block;font-size:11px;color:#1765c2;background:#edf5ff;padding:6px 9px;border-radius:20px;align-self:flex-start}
+.description{color:#7b879b;font-size:13px;line-height:1.5;flex:1;min-height:38px}
 .price{font-size:21px;font-weight:bold;color:#1263c2;margin-top:8px}
 .stock-label{font-size:11px;color:#16834d;margin-top:5px}
-.add-btn{
- background:#1267d5;color:white;border:0;
- padding:12px;border-radius:8px;width:100%;
- margin-top:12px;font-weight:bold;font-size:13px;
-}
+.add-btn{background:#1267d5;color:white;border:0;padding:12px;border-radius:8px;width:100%;margin-top:12px;font-weight:bold;font-size:13px}
 .add-btn:hover{background:#0b4fa9}
 button:disabled{opacity:.6;cursor:not-allowed}
 .cart-wrap,.checkout{max-width:850px;margin:35px auto;padding:0 15px}
-.panel{
- background:white;border:1px solid #e6edf7;
- border-radius:15px;padding:22px;
- box-shadow:0 5px 20px #123b8209;
-}
-.cart-item{
- display:flex;justify-content:space-between;
- align-items:center;gap:12px;
- padding:15px 0;border-bottom:1px solid #e8edf5;
-}
+.panel{background:white;border:1px solid #e6edf7;border-radius:15px;padding:22px;box-shadow:0 5px 20px #123b8209}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #e8edf5}
 .cart-item-info{flex:1}
 .cart-item-info strong{color:#183e72}
 .qty{display:flex;align-items:center;gap:8px}
-.qty button{
- border:0;background:#eaf2fc;color:#1455a4;
- border-radius:7px;padding:8px 12px;font-size:16px;
-}
+.qty button{border:0;background:#eaf2fc;color:#1455a4;border-radius:7px;padding:8px 12px;font-size:16px}
 .qty .remove{background:#fee8e8;color:#a11b1b}
-.total{
- font-size:22px;font-weight:bold;text-align:right;
- margin-top:20px;color:#124c9c;
-}
-.checkout input,.checkout textarea{
- width:100%;padding:14px;margin:8px 0 17px;
- border:1px solid #d5e0ef;border-radius:9px;
- font-size:15px;outline:none;background:#fbfdff;
-}
+.total{font-size:22px;font-weight:bold;text-align:right;margin-top:20px;color:#124c9c}
+.checkout input,.checkout textarea{width:100%;padding:14px;margin:8px 0 17px;border:1px solid #d5e0ef;border-radius:9px;font-size:15px;outline:none;background:#fbfdff}
 .checkout input:focus,.checkout textarea:focus{border-color:#2681e7}
 .checkout label{font-size:13px;font-weight:bold;color:#29466f}
 .checkout textarea{min-height:95px;resize:vertical}
 .note{font-size:12px;color:#7b8799;line-height:1.6}
-.order{
- background:#0872df;color:white;border:0;
- padding:15px;border-radius:9px;width:100%;
- font-size:15px;font-weight:bold;
-}
+.order{background:#0872df;color:white;border:0;padding:15px;border-radius:9px;width:100%;font-size:15px;font-weight:bold}
 .order:hover{background:#0758b3}
-#message{padding:12px;text-align:center;font-weight:bold;font-size:13px}
-.contact-strip{
- max-width:1100px;margin:35px auto;padding:28px 20px;
- background:linear-gradient(110deg,#123b82,#0878ee);
- border-radius:16px;color:white;text-align:center;
-}
+#message{padding:12px;text-align:center;font-weight:bold;font-size:13px;line-height:1.6}
+.whatsapp-order-link{display:none;background:#16a34a;color:white;padding:14px 18px;border-radius:9px;font-weight:bold;text-align:center;margin:12px 0;width:100%}
+.contact-strip{max-width:1100px;margin:35px auto;padding:28px 20px;background:linear-gradient(110deg,#123b82,#0878ee);border-radius:16px;color:white;text-align:center}
 .contact-strip h2{margin:0 0 10px}
 .contact-strip p{font-size:14px;color:#e0edff;line-height:1.6}
-.contact-strip a{
- display:inline-block;background:white;color:#1254a5;
- padding:12px 20px;border-radius:9px;
- font-weight:bold;font-size:13px;margin-top:8px;
-}
-footer{
- background:#102c62;color:white;
- padding:35px 15px 20px;text-align:center;margin-top:45px;
-}
+.contact-strip a{display:inline-block;background:white;color:#1254a5;padding:12px 20px;border-radius:9px;font-weight:bold;font-size:13px;margin-top:8px}
+footer{background:#102c62;color:white;padding:35px 15px 20px;text-align:center;margin-top:45px}
 footer h3{margin:0 0 10px}
 footer p{font-size:13px;color:#c7d8f0;line-height:1.7}
 footer a{color:#a9d4ff;font-weight:bold}
-.footer-bottom{
- border-top:1px solid #ffffff22;margin-top:22px;
- padding-top:17px;font-size:11px;color:#b9cbe5;
-}
-.whatsapp-float{
- position:fixed;right:17px;bottom:18px;
- background:#16a34a;color:white;
- padding:14px 17px;border-radius:50px;
- box-shadow:0 5px 20px #0003;font-weight:bold;
- z-index:10;font-size:13px;
-}
+.footer-bottom{border-top:1px solid #ffffff22;margin-top:22px;padding-top:17px;font-size:11px;color:#b9cbe5}
+.whatsapp-float{position:fixed;right:17px;bottom:18px;background:#16a34a;color:white;padding:14px 17px;border-radius:50px;box-shadow:0 5px 20px #0003;font-weight:bold;z-index:10;font-size:13px}
 .empty{text-align:center;color:#75839a;padding:25px}
 @media(max-width:800px){
- .products{grid-template-columns:repeat(2,1fr)}
- .hero{margin:15px;border-radius:14px}
- .benefits{grid-template-columns:repeat(2,1fr)}
- .categories{grid-template-columns:repeat(2,1fr)}
+.products{grid-template-columns:repeat(2,1fr)}
+.hero{margin:15px;border-radius:14px}
+.benefits{grid-template-columns:repeat(2,1fr)}
+.categories{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:550px){
- header{padding:13px 12px}
- .brand h1{font-size:15px}
- .brand p{font-size:8px}
- .logo{width:40px;height:40px;font-size:16px}
- .header-actions a{padding:9px;font-size:11px}
- nav{gap:16px;padding:13px 6px;flex-wrap:wrap}
- nav a{font-size:12px}
- .hero{grid-template-columns:1fr;padding:30px 20px}
- .hero h2{font-size:32px}
- .hero-art{min-height:130px}
- .hero-art .device{padding:13px}
- .hero-art .device strong{font-size:30px}
- .products{gap:11px;padding:0 10px}
- .card{padding:10px}
- .card img{height:120px}
- .card h3{font-size:14px}
- .price{font-size:18px}
- .section-heading h2{font-size:23px}
- .panel{padding:15px}
- .cart-item{align-items:flex-start;flex-wrap:wrap}
- .qty{margin-left:auto}
- .contact-strip{margin:25px 12px}
+header{padding:13px 12px}
+.brand h1{font-size:15px}
+.brand p{font-size:8px}
+.logo{width:40px;height:40px;font-size:16px}
+.header-actions a{padding:9px;font-size:11px}
+nav{gap:16px;padding:13px 6px;flex-wrap:wrap}
+nav a{font-size:12px}
+.hero{grid-template-columns:1fr;padding:30px 20px}
+.hero h2{font-size:32px}
+.hero-art{min-height:130px}
+.hero-art .device{padding:13px}
+.hero-art .device strong{font-size:30px}
+.products{gap:11px;padding:0 10px}
+.card{padding:10px}
+.card img{height:120px}
+.card h3{font-size:14px}
+.price{font-size:18px}
+.section-heading h2{font-size:23px}
+.panel{padding:15px}
+.cart-item{align-items:flex-start;flex-wrap:wrap}
+.qty{margin-left:auto}
+.contact-strip{margin:25px 12px}
 }
 </style>
 </head>
 
 <body>
-
-<div class="topbar">
-AYAAN PRIME SOLUTIONS · COMPUTER PRODUCTS & PROFESSIONAL IT SERVICES
-</div>
+<div class="topbar">AYAAN PRIME SOLUTIONS · COMPUTER PRODUCTS & PROFESSIONAL IT SERVICES</div>
 
 <header>
  <div class="brand">
   <div class="logo">APS</div>
-  <div>
-   <h1>AYAAN PRIME</h1>
-   <p>SOLUTIONS · YOUR TRUSTED IT PARTNER</p>
-  </div>
+  <div><h1>AYAAN PRIME</h1><p>SOLUTIONS · YOUR TRUSTED IT PARTNER</p></div>
  </div>
  <div class="header-actions">
   <a href="#products">Shop Now</a>
-  <a href="#cart" class="cart-link">🛒 <span class="cart-count" id="cartCount">0</span></a>
+  <a href="#cart">🛒 <span class="cart-count" id="cartCount">0</span></a>
  </div>
 </header>
 
@@ -386,10 +160,7 @@ AYAAN PRIME SOLUTIONS · COMPUTER PRODUCTS & PROFESSIONAL IT SERVICES
  <div>
   <span class="hero-tag">YOUR TRUSTED IT PARTNER</span>
   <h2>Smart Technology.<br><span>Better Solutions.</span></h2>
-  <p>
-   Computers, Laptops, Accessories and Professional IT Services.
-   Find the right technology and support for your needs.
-  </p>
+  <p>Computers, Laptops, Accessories and Professional IT Services. Find the right technology and support for your needs.</p>
   <div class="hero-buttons">
    <a class="primary-btn" href="#products">Explore Products →</a>
    <a class="secondary-btn" href="#services">Our IT Services</a>
@@ -403,79 +174,33 @@ AYAAN PRIME SOLUTIONS · COMPUTER PRODUCTS & PROFESSIONAL IT SERVICES
 </section>
 
 <section class="benefits">
- <div class="benefit">
-  <div class="benefit-icon">🛡️</div>
-  <strong>Customer First</strong>
-  <span>Service and support</span>
- </div>
- <div class="benefit">
-  <div class="benefit-icon">💻</div>
-  <strong>Tech Products</strong>
-  <span>Computers and more</span>
- </div>
- <div class="benefit">
-  <div class="benefit-icon">🎧</div>
-  <strong>IT Assistance</strong>
-  <span>Technical support</span>
- </div>
- <div class="benefit">
-  <div class="benefit-icon">📦</div>
-  <strong>Easy Ordering</strong>
-  <span>Simple checkout</span>
- </div>
+ <div class="benefit"><div class="benefit-icon">🛡️</div><strong>Customer First</strong><span>Service and support</span></div>
+ <div class="benefit"><div class="benefit-icon">💻</div><strong>Tech Products</strong><span>Computers and more</span></div>
+ <div class="benefit"><div class="benefit-icon">🎧</div><strong>IT Assistance</strong><span>Technical support</span></div>
+ <div class="benefit"><div class="benefit-icon">📦</div><strong>Easy Ordering</strong><span>Simple checkout</span></div>
 </section>
 
 <section id="categories">
- <div class="section-heading">
-  <h2>Explore Our Categories</h2>
-  <p>Find products and services for your technology needs.</p>
- </div>
+ <div class="section-heading"><h2>Explore Our Categories</h2><p>Find products and services for your technology needs.</p></div>
  <div class="categories">
-  <div class="category-card" onclick="selectCategory('Laptop')">
-   <div class="cat-icon">💻</div>
-   <strong>Laptops</strong><small>Explore laptops</small>
-  </div>
-  <div class="category-card" onclick="selectCategory('Desktop')">
-   <div class="cat-icon">🖥️</div>
-   <strong>Desktops</strong><small>Explore computers</small>
-  </div>
-  <div class="category-card" onclick="selectCategory('Accessories')">
-   <div class="cat-icon">🎧</div>
-   <strong>Accessories</strong><small>Tech accessories</small>
-  </div>
-  <div class="category-card" onclick="selectCategory('Computer Services')">
-   <div class="cat-icon">⚙️</div>
-   <strong>IT Services</strong><small>Technical assistance</small>
-  </div>
+  <div class="category-card" onclick="selectCategory('Laptop')"><div class="cat-icon">💻</div><strong>Laptops</strong><small>Explore laptops</small></div>
+  <div class="category-card" onclick="selectCategory('Desktop')"><div class="cat-icon">🖥️</div><strong>Desktops</strong><small>Explore computers</small></div>
+  <div class="category-card" onclick="selectCategory('Accessories')"><div class="cat-icon">🎧</div><strong>Accessories</strong><small>Tech accessories</small></div>
+  <div class="category-card" onclick="selectCategory('Computer Services')"><div class="cat-icon">⚙️</div><strong>IT Services</strong><small>Technical assistance</small></div>
  </div>
 </section>
 
 <section id="services">
- <div class="section-heading">
-  <h2>Our Products & IT Services</h2>
-  <p>Discover our available products and services.</p>
- </div>
-
+ <div class="section-heading"><h2>Our Products & IT Services</h2><p>Discover our available products and services.</p></div>
  <div class="shop-tools">
-  <input class="search" id="search"
-   placeholder="🔍 Search products & services..."
-   oninput="filterProducts()">
-
-  <select class="filter" id="categoryFilter" onchange="filterProducts()">
-   <option value="">All Categories</option>
-  </select>
+  <input class="search" id="search" placeholder="🔍 Search products & services..." oninput="filterProducts()">
+  <select class="filter" id="categoryFilter" onchange="filterProducts()"><option value="">All Categories</option></select>
  </div>
-
- <div class="products" id="productList">
-  <p class="empty">Loading products...</p>
- </div>
+ <div class="products" id="productList"><p class="empty">Loading products...</p></div>
 </section>
 
 <section class="cart-wrap" id="cart">
- <div class="section-heading">
-  <h2>🛒 Your Shopping Cart</h2>
-  <p>Review your selected items.</p>
- </div>
+ <div class="section-heading"><h2>🛒 Your Shopping Cart</h2><p>Review your selected items.</p></div>
  <div class="panel">
   <div id="cartItems">Your cart is empty.</div>
   <div class="total" id="cartTotal">Total: ₹0</div>
@@ -483,45 +208,27 @@ AYAAN PRIME SOLUTIONS · COMPUTER PRODUCTS & PROFESSIONAL IT SERVICES
 </section>
 
 <section class="checkout" id="checkout">
- <div class="section-heading">
-  <h2>Customer Details & Checkout</h2>
-  <p>Enter your details to place your order.</p>
- </div>
-
+ <div class="section-heading"><h2>Customer Details & Checkout</h2><p>Enter your details to place your order.</p></div>
  <div class="panel">
   <form id="checkoutForm">
-
    <label>Customer Name</label>
-   <input id="customerName" type="text"
-    placeholder="Enter your full name" required maxlength="100">
-
+   <input id="customerName" type="text" placeholder="Enter your full name" required maxlength="100">
    <label>Mobile Number</label>
-   <input id="customerPhone" type="tel"
-    placeholder="Enter mobile number" required maxlength="20">
-
+   <input id="customerPhone" type="tel" placeholder="Enter mobile number" required maxlength="20">
    <label>Full Address</label>
-   <textarea id="customerAddress"
-    placeholder="House number, street, city, state, PIN code"
-    required maxlength="500"></textarea>
-
-   <p class="note">
-    Please check your cart and customer details before placing your order.
-    Your order will be saved and WhatsApp will open with your order details.
-   </p>
-
-   <button class="order" id="placeOrder" type="submit">
-    Place Order
-   </button>
+   <textarea id="customerAddress" placeholder="House number, street, city, state, PIN code" required maxlength="500"></textarea>
+   <p class="note">Please check your cart and customer details before placing your order. Your order will be saved first, then you can open WhatsApp with the full order details.</p>
+   <button class="order" id="placeOrder" type="submit">Place Order</button>
   </form>
   <div id="message" aria-live="polite"></div>
+  <a id="whatsappOrderLink" class="whatsapp-order-link" href="#" target="_blank" rel="noopener">Open WhatsApp with Order Details</a>
  </div>
 </section>
 
 <section class="contact-strip">
  <h2>Need Help Choosing the Right Product?</h2>
  <p>Contact AYAAN PRIME SOLUTIONS for product enquiries and IT support.</p>
- <a href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20need%20help."
- target="_blank" rel="noopener">Chat With Us on WhatsApp</a>
+ <a href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20need%20help." target="_blank" rel="noopener">Chat With Us on WhatsApp</a>
 </section>
 
 <footer>
@@ -529,306 +236,203 @@ AYAAN PRIME SOLUTIONS · COMPUTER PRODUCTS & PROFESSIONAL IT SERVICES
  <h3>AYAAN PRIME SOLUTIONS</h3>
  <p>Your Trusted Computer & IT Solutions Store</p>
  <p>Computer Products · Laptops · Desktops · IT Services</p>
-
- <a href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20want%20to%20know%20about%20your%20products%20and%20services."
- target="_blank" rel="noopener">
- WhatsApp: +91 99908 48975
- </a>
-
- <div class="footer-bottom">
-  © 2026 AYAAN PRIME SOLUTIONS. All Rights Reserved.
- </div>
+ <a href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20want%20to%20know%20about%20your%20products%20and%20services." target="_blank" rel="noopener">WhatsApp: +91 99908 48975</a>
+ <div class="footer-bottom">© 2026 AYAAN PRIME SOLUTIONS. All Rights Reserved.</div>
 </footer>
 
-<a class="whatsapp-float"
- href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS"
- target="_blank" rel="noopener">WhatsApp</a>
+<a class="whatsapp-float" href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS" target="_blank" rel="noopener">WhatsApp</a>
 
 <script>
-
-// SUPABASE CONNECTION - EXISTING PROJECT
-
 const SUPABASE_URL = "https://zsgwrwwvcbvxkqrexkfu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
-
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let allProducts = [];
 let cart = {};
 
-
-// HTML SECURITY
-
 function escapeHTML(value) {
  return String(value ?? '').replace(/[&<>"']/g, c => ({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
-
-
-// PRODUCT IMAGE
 
 function safeImage(url) {
  try {
   const parsed = new URL(url);
-  if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-   return escapeHTML(parsed.href);
-  }
+  if(parsed.protocol === 'https:' || parsed.protocol === 'http:') return escapeHTML(parsed.href);
  } catch(e) {}
-
  return 'https://placehold.co/400x300?text=Computer+Product';
 }
 
-
-// PRICE FORMAT
-
 function money(value) {
- return Number(value || 0).toLocaleString('en-IN', {
-  maximumFractionDigits:2
- });
+ return Number(value || 0).toLocaleString('en-IN',{maximumFractionDigits:2});
 }
-
-
-// LOAD PRODUCTS
 
 async function loadProducts() {
  const box = document.getElementById("productList");
-
- const {data,error} = await db
-  .from("products")
-  .select("*")
-  .order("id",{ascending:false});
-
+ const {data,error} = await db.from("products").select("*").order("id",{ascending:false});
  if(error) {
   box.innerHTML = '<p class="empty">Products load nahi ho rahe. Please try again.</p>';
-  console.error(error);
+  console.error("Products error:",error);
   return;
  }
-
  allProducts = data || [];
  buildCategoryFilter();
  showProducts(allProducts);
 }
 
-
-// BUILD CATEGORY FILTER
-
 function buildCategoryFilter() {
  const select = document.getElementById("categoryFilter");
- const categories = [...new Set(
-  allProducts.map(p => String(p.category || '').trim()).filter(Boolean)
- )];
-
+ const categories = [...new Set(allProducts.map(p => String(p.category || '').trim()).filter(Boolean))];
  select.innerHTML = '<option value="">All Categories</option>' +
-  categories.map(c =>
-   `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`
-  ).join('');
+  categories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
 }
-
-
-// SHOW PRODUCTS
 
 function showProducts(items) {
  const box = document.getElementById("productList");
-
  if(!items.length) {
   box.innerHTML = '<p class="empty">No products found. Try another search.</p>';
   return;
  }
-
  box.innerHTML = items.map(p => {
   const id = Number(p.id);
-  const outOfStock = p.stock !== null &&
-   p.stock !== undefined && Number(p.stock) < 1;
-
+  const outOfStock = p.stock !== null && p.stock !== undefined && Number(p.stock) < 1;
   return `
    <div class="card">
-    <img src="${safeImage(p.image_url)}"
-     alt="${escapeHTML(p.name || p.title || 'Product')}"
-     loading="lazy">
-
-    <span class="category">
-     ${escapeHTML(p.category || 'Computer Products')}
-    </span>
-
+    <img src="${safeImage(p.image_url)}" alt="${escapeHTML(p.name || p.title || 'Product')}" loading="lazy">
+    <span class="category">${escapeHTML(p.category || 'Computer Products')}</span>
     <h3>${escapeHTML(p.name || p.title || 'Product')}</h3>
-
-    <p class="description">
-     ${escapeHTML(p.description || '')}
-    </p>
-
+    <p class="description">${escapeHTML(p.description || '')}</p>
     <div class="price">₹${money(p.price)}</div>
-
-    <div class="stock-label">
-     ${outOfStock ? 'Currently out of stock' : 'Available for enquiry / order'}
-    </div>
-
-    <button class="add-btn" ${outOfStock ? 'disabled' : ''}
-     onclick="addToCart(${id})">
+    <div class="stock-label">${outOfStock ? 'Currently out of stock' : 'Available for enquiry / order'}</div>
+    <button class="add-btn" ${outOfStock ? 'disabled' : ''} onclick="addToCart(${id})">
      ${outOfStock ? 'Out of Stock' : 'Add to Cart 🛒'}
     </button>
-   </div>
-  `;
+   </div>`;
  }).join("");
 }
-
-
-// SEARCH AND CATEGORY FILTER
 
 function filterProducts() {
  const q = document.getElementById("search").value.toLowerCase().trim();
  const category = document.getElementById("categoryFilter").value.toLowerCase();
-
  const filtered = allProducts.filter(p => {
-  const text = [
-   p.name,p.title,p.category,p.description
-  ].join(" ").toLowerCase();
-
-  const matchesSearch = text.includes(q);
-  const matchesCategory = !category ||
-   String(p.category || '').toLowerCase() === category;
-
-  return matchesSearch && matchesCategory;
+  const text = [p.name,p.title,p.category,p.description].join(" ").toLowerCase();
+  return text.includes(q) && (!category || String(p.category || '').toLowerCase() === category);
  });
-
  showProducts(filtered);
 }
-
-
-// CATEGORY CARD FILTER
 
 function selectCategory(keyword) {
  document.getElementById("search").value = '';
  document.getElementById("categoryFilter").value = '';
-
  const filtered = allProducts.filter(p => {
-  const text = [
-   p.name,p.title,p.category,p.description
-  ].join(" ").toLowerCase();
-
+  const text = [p.name,p.title,p.category,p.description].join(" ").toLowerCase();
   return text.includes(keyword.toLowerCase());
  });
-
  showProducts(filtered);
- document.getElementById("products").scrollIntoView();
+ document.getElementById("services").scrollIntoView({behavior:"smooth"});
 }
-
-
-// ADD TO CART
 
 function addToCart(id) {
  const product = allProducts.find(p => Number(p.id) === Number(id));
  if(!product) return;
-
- if(product.stock !== null && product.stock !== undefined &&
-    Number(product.stock) < 1) {
+ if(product.stock !== null && product.stock !== undefined && Number(product.stock) < 1) {
   alert("This product is currently out of stock.");
   return;
  }
-
- if(!cart[id]) {
-  cart[id] = {product:product,quantity:1};
- } else {
-  if(cart[id].quantity >= 99) {
-   alert("Maximum quantity is 99.");
+ if(!cart[id]) cart[id] = {product,quantity:1};
+ else {
+  if(product.stock !== null && product.stock !== undefined && cart[id].quantity >= Number(product.stock)) {
+   alert("Available stock limit reached.");
    return;
   }
   cart[id].quantity++;
  }
-
  renderCart();
 }
 
-
-// CHANGE QUANTITY
-
-function changeQuantity(id,amount) {
+function changeQuantity(id,change) {
  if(!cart[id]) return;
-
- const newQty = cart[id].quantity + amount;
-
- if(newQty < 1) {
+ const next = cart[id].quantity + change;
+ if(next < 1) {
   delete cart[id];
- } else if(newQty > 99) {
-  alert("Maximum quantity is 99.");
-  return;
  } else {
-  cart[id].quantity = newQty;
+  const stock = cart[id].product.stock;
+  if(stock !== null && stock !== undefined && next > Number(stock)) {
+   alert("Available stock limit reached.");
+   return;
+  }
+  cart[id].quantity = next;
  }
-
  renderCart();
 }
 
-
-// REMOVE ITEM
-
-function removeItem(id) {
+function removeFromCart(id) {
  delete cart[id];
  renderCart();
 }
 
-
-// DISPLAY CART
+function getCartTotal() {
+ return Object.values(cart).reduce((sum,item) => sum + Number(item.product.price || 0) * item.quantity,0);
+}
 
 function renderCart() {
  const box = document.getElementById("cartItems");
- const totalBox = document.getElementById("cartTotal");
- const countBox = document.getElementById("cartCount");
-
  const entries = Object.entries(cart);
  const count = entries.reduce((sum,[id,item]) => sum + item.quantity,0);
-
- countBox.textContent = count;
+ document.getElementById("cartCount").textContent = count;
+ document.getElementById("cartTotal").textContent = "Total: ₹" + money(getCartTotal());
 
  if(!entries.length) {
-  box.innerHTML = '<div class="empty">Your cart is empty. Explore our products to get started.</div>';
-  totalBox.textContent = "Total: ₹0";
+  box.innerHTML = '<p class="empty">Your cart is empty.</p>';
   return;
  }
 
- let total = 0;
-
- box.innerHTML = entries.map(([id,item]) => {
-  const price = Number(item.product.price || 0);
-  const lineTotal = price * item.quantity;
-  total += lineTotal;
-
-  return `
-   <div class="cart-item">
-    <div class="cart-item-info">
-     <strong>${escapeHTML(item.product.name || item.product.title || 'Product')}</strong>
-     <div>₹${money(price)} × ${item.quantity} = ₹${money(lineTotal)}</div>
-    </div>
-
-    <div class="qty">
-     <button type="button" onclick="changeQuantity(${Number(id)},-1)">−</button>
-     <strong>${item.quantity}</strong>
-     <button type="button" onclick="changeQuantity(${Number(id)},1)">+</button>
-     <button type="button" class="remove" onclick="removeItem(${Number(id)})">×</button>
-    </div>
+ box.innerHTML = entries.map(([id,item]) => `
+  <div class="cart-item">
+   <div class="cart-item-info">
+    <strong>${escapeHTML(item.product.name || item.product.title || 'Product')}</strong>
+    <div>₹${money(item.product.price)} each</div>
    </div>
-  `;
- }).join("");
-
- totalBox.textContent = "Total: ₹" + money(total);
+   <div class="qty">
+    <button type="button" onclick="changeQuantity(${Number(id)},-1)">−</button>
+    <strong>${item.quantity}</strong>
+    <button type="button" onclick="changeQuantity(${Number(id)},1)">+</button>
+    <button type="button" class="remove" onclick="removeFromCart(${Number(id)})">✕</button>
+   </div>
+  </div>
+ `).join("");
 }
 
+function showMessage(text,isError=false) {
+ const box = document.getElementById("message");
+ box.textContent = text;
+ box.style.color = isError ? "#b42318" : "#16834d";
+}
 
-// PLACE ORDER - EXISTING SUPABASE RPC
+function getOrderId(data) {
+ if(typeof data === "string" || typeof data === "number") return String(data);
+ if(Array.isArray(data) && data.length) {
+  const row = data[0];
+  return String(row.order_id ?? row.id ?? "Saved");
+ }
+ if(data && typeof data === "object") {
+  return String(data.order_id ?? data.id ?? "Saved");
+ }
+ return "Saved";
+}
 
-document.getElementById("checkoutForm").addEventListener("submit",async function(e) {
+document.getElementById("checkoutForm").addEventListener("submit", async function(e) {
  e.preventDefault();
 
- const entries = Object.entries(cart);
- const message = document.getElementById("message");
  const button = document.getElementById("placeOrder");
+ const waLink = document.getElementById("whatsappOrderLink");
+ waLink.style.display = "none";
+ waLink.href = "#";
 
+ const entries = Object.entries(cart);
  if(!entries.length) {
-  message.textContent = "Please add products to your cart first.";
+  showMessage("Please add a product or service to your cart first.",true);
   return;
  }
 
@@ -837,7 +441,7 @@ document.getElementById("checkoutForm").addEventListener("submit",async function
  const address = document.getElementById("customerAddress").value.trim();
 
  if(!name || !phone || !address) {
-  message.textContent = "Please fill all customer details.";
+  showMessage("Please fill in all customer details.",true);
   return;
  }
 
@@ -846,9 +450,11 @@ document.getElementById("checkoutForm").addEventListener("submit",async function
   quantity:item.quantity
  }));
 
+ const total = getCartTotal();
+
  button.disabled = true;
- button.textContent = "Placing Order...";
- message.textContent = "Please wait, your order is being saved.";
+ button.textContent = "Saving Your Order...";
+ showMessage("Please wait. Your order is being saved.");
 
  try {
   const {data,error} = await db.rpc("place_customer_order",{
@@ -859,62 +465,56 @@ document.getElementById("checkoutForm").addEventListener("submit",async function
   });
 
   if(error) throw error;
-  if(!data || !data.success) {
-   throw new Error("Order could not be confirmed.");
-  }
 
-  const orderId = data.order_id;
-  const total = Number(data.total_amount);
+  const orderId = getOrderId(data);
 
-  let orderText =
-   "Hello Ayaan Prime Solutions!\n" +
-   "I have placed an order.\n" +
-   "Order ID: " + orderId + "\n" +
-   "Customer: " + name + "\n" +
-   "Mobile: " + phone + "\n" +
-   "Address: " + address + "\n\n" +
-   "Order Details:\n";
-
-  entries.forEach(([id,item]) => {
-   const price = Number(item.product.price || 0);
-
-   orderText +=
-    (item.product.name || item.product.title || "Product") +
-    " | Qty: " + item.quantity +
-    " | ₹" + money(price * item.quantity) + "\n";
+  const itemLines = entries.map(([id,item]) => {
+   const productName = item.product.name || item.product.title || "Product";
+   const lineTotal = Number(item.product.price || 0) * item.quantity;
+   return `${productName} | Qty: ${item.quantity} | ₹${money(lineTotal)}`;
   });
 
-  orderText += "\nTotal: ₹" + money(total);
+  const orderText = [
+   "Hello AYAAN PRIME SOLUTIONS,",
+   "",
+   "I have placed an order through your website.",
+   "Order ID: " + orderId,
+   "",
+   "CUSTOMER DETAILS",
+   "Name: " + name,
+   "Mobile: " + phone,
+   "Address: " + address,
+   "",
+   "ORDER DETAILS",
+   ...itemLines,
+   "",
+   "Total Amount: ₹" + money(total),
+   "",
+   "Please confirm my order. Thank you."
+  ].join("\n");
+
+  const whatsappURL = "https://wa.me/919990848975?text=" + encodeURIComponent(orderText);
 
   cart = {};
   renderCart();
+  showMessage("Order successfully saved! Order ID: " + orderId + ". Now tap the green WhatsApp button below.");
 
-  message.textContent =
-   "Order #" + orderId + " successfully saved! Opening WhatsApp...";
+  waLink.href = whatsappURL;
+  waLink.style.display = "block";
 
-  button.textContent = "Order Placed Successfully";
-
-  const whatsappURL =
-   "https://wa.me/919990848975?text=" + encodeURIComponent(orderText);
-
-  window.location.href = whatsappURL;
+  document.getElementById("checkoutForm").reset();
 
  } catch(error) {
-  console.error(error);
-  message.textContent =
-   "Order failed: " + (error.message || "Please try again.");
-
+  console.error("Order error:",error);
+  showMessage("Order could not be saved: " + (error.message || "Please try again."),true);
+ } finally {
   button.disabled = false;
   button.textContent = "Place Order";
  }
 });
 
-
-// INITIALIZE WEBSITE
-
 loadProducts();
 renderCart();
-
 </script>
 </body>
 </html>
