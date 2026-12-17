@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -69,9 +68,25 @@ nav a:hover{color:#a9d3ff}
 .description{color:#7b879b;font-size:13px;line-height:1.5;flex:1;min-height:38px}
 .price{font-size:21px;font-weight:bold;color:#1263c2;margin-top:8px}
 .stock-label{font-size:11px;color:#16834d;margin-top:5px}
-.add-btn{background:#1267d5;color:white;border:0;padding:12px;border-radius:8px;width:100%;margin-top:12px;font-weight:bold;font-size:13px}
+.add-btn{background:#1267d5;color:white;border:0;padding:12px;border-radius:8px;width:100%;margin-top:12px;font-weight:bold;font-size:13px;display:block;text-align:center}
 .add-btn:hover{background:#0b4fa9}
 button:disabled{opacity:.6;cursor:not-allowed}
+
+/* Repair service card */
+.repair-card{max-width:1120px;margin:20px auto 45px;padding:0 15px}
+.repair-inner{background:linear-gradient(120deg,#ffffff,#edf5ff);border:1px solid #dce9fa;border-radius:17px;padding:25px;box-shadow:0 7px 22px #123b820b}
+.repair-inner h3{font-size:21px;color:#102c62;margin:12px 0}
+.repair-inner p{font-size:14px;color:#65758e;line-height:1.7}
+.repair-tag{display:inline-block;background:#e3f0ff;color:#1456a7;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.repair-price{font-size:19px;color:#1263c2;font-weight:bold;margin:12px 0}
+.repair-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.repair-option{background:white;border:1px solid #dce8f8;border-radius:12px;padding:16px}
+.repair-option strong{display:block;color:#174e9b;font-size:15px;margin-bottom:7px}
+.repair-option p{font-size:12px;margin:0 0 10px}
+.repair-option a{display:block;background:#16a34a;color:white;text-align:center;padding:12px;border-radius:8px;font-size:13px;font-weight:bold}
+.repair-option a:hover{background:#12813b}
+.repair-note{font-size:12px!important;color:#7b8799!important;margin-top:16px}
+
 .cart-wrap,.checkout{max-width:850px;margin:35px auto;padding:0 15px}
 .panel{background:white;border:1px solid #e6edf7;border-radius:15px;padding:22px;box-shadow:0 5px 20px #123b8209}
 .cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #e8edf5}
@@ -146,6 +161,8 @@ nav a{font-size:12px}
 .contact-cards{grid-template-columns:1fr}
 .contact-card{padding:24px 16px}
 .contact-heading h2{font-size:24px}
+.repair-options{grid-template-columns:1fr}
+.repair-inner{padding:18px}
 }
 </style>
 </head>
@@ -217,6 +234,32 @@ nav a{font-size:12px}
   <select class="filter" id="categoryFilter" onchange="filterProducts()"><option value="">All Categories</option></select>
  </div>
  <div class="products" id="productList"><p class="empty">Loading products...</p></div>
+
+ <!-- Computer & Laptop Repair Service: no fixed repair price -->
+ <div class="repair-card">
+  <div class="repair-inner">
+   <span class="repair-tag">💻 PROFESSIONAL IT SERVICE</span>
+   <h3>Computer & Laptop Repair Service</h3>
+   <p>Get professional assistance for computer and laptop problems, diagnosis and repair. Bring your device to our place or request a home visit.</p>
+   <div class="repair-price">Repair Charges: After Inspection</div>
+
+   <div class="repair-options">
+    <div class="repair-option">
+     <strong>🏢 FREE Inspection at Our Place</strong>
+     <p>Bring your computer or laptop to us. Inspection at our place is completely FREE.</p>
+     <a href="https://wa.me/919990848975?text=Hello%20Ayaan%20Prime%20Solutions%2C%20I%20want%20to%20bring%20my%20computer%20or%20laptop%20for%20FREE%20inspection%20at%20your%20place.%20Please%20guide%20me." target="_blank" rel="noopener">Request FREE Inspection</a>
+    </div>
+
+    <div class="repair-option">
+     <strong>🏠 Home Visit Inspection – ₹199</strong>
+     <p>Request an inspection at your home. ₹199 is the home visit inspection charge only.</p>
+     <a href="https://wa.me/919990848975?text=Hello%20Ayaan%20Prime%20Solutions%2C%20I%20want%20to%20book%20a%20home%20visit%20inspection%20for%20my%20computer%20or%20laptop.%20I%20understand%20the%20inspection%20charge%20is%20Rs.%20199.%20Please%20contact%20me." target="_blank" rel="noopener">Request Home Visit – ₹199</a>
+    </div>
+   </div>
+
+   <p class="repair-note">Important: Repair charges will be shared after inspection. No repair work will begin without your approval. Any repair charges are separate from the inspection charge.</p>
+  </div>
+ </div>
 </section>
 
 <section class="cart-wrap" id="cart">
@@ -343,12 +386,21 @@ function showProducts(items) {
 
  box.innerHTML = items.map(p => {
   const outOfStock = p.stock !== null && p.stock !== undefined && Number(p.stock) < 1;
+
+  // Show a clean description for the existing Home Visit Inspection entry.
+  const productName = String(p.name || p.title || "").toLowerCase();
+  const isHomeVisit = productName.includes("home visit inspection");
+
+  const displayDescription = isHomeVisit
+   ? "Home visit inspection charge. Inspection at our place is FREE. Repair charges will be quoted separately after checking the device."
+   : (p.description || "");
+
   return `
    <div class="card">
     <img src="${safeImage(p.image_url)}" alt="${escapeHTML(p.name || p.title || "Product")}" loading="lazy">
     <span class="category">${escapeHTML(p.category || "Computer Products")}</span>
     <h3>${escapeHTML(p.name || p.title || "Product")}</h3>
-    <p class="description">${escapeHTML(p.description || "")}</p>
+    <p class="description">${escapeHTML(displayDescription)}</p>
     <div class="price">₹${money(p.price)}</div>
     <div class="stock-label">${outOfStock ? "Currently out of stock" : "Available for enquiry / order"}</div>
     <button class="add-btn" ${outOfStock ? "disabled" : ""} onclick="addToCart('${encodeURIComponent(String(p.id))}')">
