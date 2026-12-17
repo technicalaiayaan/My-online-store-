@@ -7,7 +7,6 @@
 <title>AYAAN PRIME SOLUTIONS | Computer & IT Store</title>
 <meta name="description" content="Shop computers, laptops, accessories and professional IT services at Ayaan Prime Solutions.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -25,7 +24,7 @@ header{background:white;padding:16px 5%;display:flex;align-items:center;justify-
 .header-actions{display:flex;align-items:center;gap:12px}
 .header-actions a{background:#eef5ff;color:#1454b8;padding:10px 14px;border-radius:9px;font-size:13px;font-weight:bold}
 .cart-count{background:#e92343;color:white;border-radius:50%;min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;margin-left:5px}
-nav{background:#123b82;color:white;padding:13px 5%;display:flex;justify-content:center;gap:32px}
+nav{background:#123b82;color:white;padding:13px 5%;display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
 nav a{font-size:14px;font-weight:bold;color:white}
 nav a:hover{color:#a9d3ff}
 .hero{max-width:1200px;margin:24px auto;padding:55px 5%;border-radius:20px;background:linear-gradient(110deg,#edf5ff 0%,#d9eaff 55%,#b8d8ff 100%);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:25px;overflow:hidden}
@@ -89,10 +88,26 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .order:hover{background:#0758b3}
 #message{padding:12px;text-align:center;font-weight:bold;font-size:13px;line-height:1.6}
 .whatsapp-order-link{display:none;background:#16a34a;color:white;padding:14px 18px;border-radius:9px;font-weight:bold;text-align:center;margin:12px 0;width:100%}
-.contact-strip{max-width:1100px;margin:35px auto;padding:28px 20px;background:linear-gradient(110deg,#123b82,#0878ee);border-radius:16px;color:white;text-align:center}
-.contact-strip h2{margin:0 0 10px}
-.contact-strip p{font-size:14px;color:#e0edff;line-height:1.6}
-.contact-strip a{display:inline-block;background:white;color:#1254a5;padding:12px 20px;border-radius:9px;font-weight:bold;font-size:13px;margin-top:8px}
+
+/* Contact Us */
+.contact-section{max-width:1100px;margin:55px auto;padding:0 15px}
+.contact-heading{text-align:center;margin-bottom:25px}
+.contact-heading h2{font-size:28px;color:#102c62;margin:0 0 10px}
+.contact-heading p{font-size:14px;color:#77849a;line-height:1.7}
+.contact-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.contact-card{background:white;border:1px solid #e3ebf8;border-radius:16px;padding:28px 20px;text-align:center;box-shadow:0 7px 22px #123b820c;transition:.2s}
+.contact-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #123b8218}
+.contact-icon{width:62px;height:62px;margin:0 auto 15px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:29px}
+.whatsapp-icon{background:#e5f9ed}
+.call-icon{background:#e8f2ff}
+.contact-card h3{color:#173e76;font-size:19px;margin:0 0 9px}
+.contact-card p{font-size:13px;line-height:1.6;color:#78869b;min-height:40px}
+.contact-action{display:inline-block;margin-top:12px;padding:13px 23px;border-radius:9px;color:white;font-size:14px;font-weight:bold}
+.whatsapp-action{background:#16a34a}
+.whatsapp-action:hover{background:#12813b}
+.call-action{background:#1267d5}
+.call-action:hover{background:#0b4fa9}
+.contact-note{text-align:center;color:#8290a5;font-size:12px;margin-top:18px;line-height:1.6}
 footer{background:#102c62;color:white;padding:35px 15px 20px;text-align:center;margin-top:45px}
 footer h3{margin:0 0 10px}
 footer p{font-size:13px;color:#c7d8f0;line-height:1.7}
@@ -128,12 +143,14 @@ nav a{font-size:12px}
 .panel{padding:15px}
 .cart-item{align-items:flex-start;flex-wrap:wrap}
 .qty{margin-left:auto}
-.contact-strip{margin:25px 12px}
+.contact-cards{grid-template-columns:1fr}
+.contact-card{padding:24px 16px}
+.contact-heading h2{font-size:24px}
 }
 </style>
 </head>
-
 <body>
+
 <div class="topbar">AYAAN PRIME SOLUTIONS · COMPUTER PRODUCTS & PROFESSIONAL IT SERVICES</div>
 
 <header>
@@ -154,6 +171,7 @@ nav a{font-size:12px}
  <a href="#services">IT Services</a>
  <a href="#cart">My Cart</a>
  <a href="#checkout">Checkout</a>
+ <a href="#contact">Contact</a>
 </nav>
 
 <section class="hero">
@@ -225,10 +243,26 @@ nav a{font-size:12px}
  </div>
 </section>
 
-<section class="contact-strip">
- <h2>Need Help Choosing the Right Product?</h2>
- <p>Contact AYAAN PRIME SOLUTIONS for product enquiries and IT support.</p>
- <a href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20need%20help." target="_blank" rel="noopener">Chat With Us on WhatsApp</a>
+<section class="contact-section" id="contact">
+ <div class="contact-heading">
+  <h2>Contact AYAAN PRIME SOLUTIONS</h2>
+  <p>Need help with a computer, laptop or IT service?<br>Get in touch with us. We are happy to assist you.</p>
+ </div>
+ <div class="contact-cards">
+  <div class="contact-card">
+   <div class="contact-icon whatsapp-icon">💬</div>
+   <h3>WhatsApp Us</h3>
+   <p>Have a question about our products or services? Send us a WhatsApp message for assistance.</p>
+   <a class="contact-action whatsapp-action" href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+  <div class="contact-card">
+   <div class="contact-icon call-icon">📞</div>
+   <h3>Call Us</h3>
+   <p>Want to speak with us directly? Tap below to make a call for your enquiry.</p>
+   <a class="contact-action call-action" href="tel:+919990848975">Call Now</a>
+  </div>
+ </div>
+ <p class="contact-note">AYAAN PRIME SOLUTIONS · Your Trusted Computer & IT Partner</p>
 </section>
 
 <footer>
@@ -236,7 +270,7 @@ nav a{font-size:12px}
  <h3>AYAAN PRIME SOLUTIONS</h3>
  <p>Your Trusted Computer & IT Solutions Store</p>
  <p>Computer Products · Laptops · Desktops · IT Services</p>
- <a href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20want%20to%20know%20about%20your%20products%20and%20services." target="_blank" rel="noopener">WhatsApp: +91 99908 48975</a>
+ <a href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20want%20to%20know%20about%20your%20products%20and%20services." target="_blank" rel="noopener">Contact Us on WhatsApp</a>
  <div class="footer-bottom">© 2026 AYAAN PRIME SOLUTIONS. All Rights Reserved.</div>
 </footer>
 
@@ -501,7 +535,6 @@ document.getElementById("checkoutForm").addEventListener("submit", async functio
 
   waLink.href = whatsappURL;
   waLink.style.display = "block";
-
   document.getElementById("checkoutForm").reset();
 
  } catch(error) {
