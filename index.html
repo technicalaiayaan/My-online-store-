@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AYAAN PRIME SOLUTIONS | Computer & IT Store</title>
 <meta name="description" content="Shop computers, laptops, accessories and professional IT services at Ayaan Prime Solutions.">
+<meta name="theme-color" content="#102c62">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -88,8 +90,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .order:hover{background:#0758b3}
 #message{padding:12px;text-align:center;font-weight:bold;font-size:13px;line-height:1.6}
 .whatsapp-order-link{display:none;background:#16a34a;color:white;padding:14px 18px;border-radius:9px;font-weight:bold;text-align:center;margin:12px 0;width:100%}
-
-/* Contact Us */
 .contact-section{max-width:1100px;margin:55px auto;padding:0 15px}
 .contact-heading{text-align:center;margin-bottom:25px}
 .contact-heading h2{font-size:28px;color:#102c62;margin:0 0 10px}
@@ -127,7 +127,7 @@ header{padding:13px 12px}
 .brand p{font-size:8px}
 .logo{width:40px;height:40px;font-size:16px}
 .header-actions a{padding:9px;font-size:11px}
-nav{gap:16px;padding:13px 6px;flex-wrap:wrap}
+nav{gap:16px;padding:13px 6px}
 nav a{font-size:12px}
 .hero{grid-template-columns:1fr;padding:30px 20px}
 .hero h2{font-size:32px}
@@ -149,6 +149,7 @@ nav a{font-size:12px}
 }
 </style>
 </head>
+
 <body>
 
 <div class="topbar">AYAAN PRIME SOLUTIONS · COMPUTER PRODUCTS & PROFESSIONAL IT SERVICES</div>
@@ -209,6 +210,7 @@ nav a{font-size:12px}
 </section>
 
 <section id="services">
+ <div id="products"></div>
  <div class="section-heading"><h2>Our Products & IT Services</h2><p>Discover our available products and services.</p></div>
  <div class="shop-tools">
   <input class="search" id="search" placeholder="🔍 Search products & services..." oninput="filterProducts()">
@@ -280,67 +282,77 @@ nav a{font-size:12px}
 const SUPABASE_URL = "https://zsgwrwwvcbvxkqrexkfu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const WHATSAPP_NUMBER = "919990848975";
 
 let allProducts = [];
 let cart = {};
 
 function escapeHTML(value) {
- return String(value ?? '').replace(/[&<>"']/g, c => ({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
 function safeImage(url) {
  try {
   const parsed = new URL(url);
-  if(parsed.protocol === 'https:' || parsed.protocol === 'http:') return escapeHTML(parsed.href);
+  if(parsed.protocol === "https:" || parsed.protocol === "http:") return escapeHTML(parsed.href);
  } catch(e) {}
- return 'https://placehold.co/400x300?text=Computer+Product';
+ return "https://placehold.co/400x300?text=Computer+Product";
 }
 
 function money(value) {
- return Number(value || 0).toLocaleString('en-IN',{maximumFractionDigits:2});
+ return Number(value || 0).toLocaleString("en-IN",{maximumFractionDigits:2});
 }
 
 async function loadProducts() {
  const box = document.getElementById("productList");
+ box.innerHTML = '<p class="empty">Loading products...</p>';
+
  const {data,error} = await db.from("products").select("*").order("id",{ascending:false});
+
  if(error) {
   box.innerHTML = '<p class="empty">Products load nahi ho rahe. Please try again.</p>';
   console.error("Products error:",error);
   return;
  }
+
  allProducts = data || [];
  buildCategoryFilter();
- showProducts(allProducts);
+ filterProducts();
 }
 
 function buildCategoryFilter() {
  const select = document.getElementById("categoryFilter");
- const categories = [...new Set(allProducts.map(p => String(p.category || '').trim()).filter(Boolean))];
+ const previous = select.value;
+ const categories = [...new Set(allProducts.map(p => String(p.category || "").trim()).filter(Boolean))];
+
  select.innerHTML = '<option value="">All Categories</option>' +
-  categories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+  categories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+
+ if(categories.includes(previous)) select.value = previous;
 }
 
 function showProducts(items) {
  const box = document.getElementById("productList");
+
  if(!items.length) {
   box.innerHTML = '<p class="empty">No products found. Try another search.</p>';
   return;
  }
+
  box.innerHTML = items.map(p => {
-  const id = Number(p.id);
   const outOfStock = p.stock !== null && p.stock !== undefined && Number(p.stock) < 1;
   return `
    <div class="card">
-    <img src="${safeImage(p.image_url)}" alt="${escapeHTML(p.name || p.title || 'Product')}" loading="lazy">
-    <span class="category">${escapeHTML(p.category || 'Computer Products')}</span>
-    <h3>${escapeHTML(p.name || p.title || 'Product')}</h3>
-    <p class="description">${escapeHTML(p.description || '')}</p>
+    <img src="${safeImage(p.image_url)}" alt="${escapeHTML(p.name || p.title || "Product")}" loading="lazy">
+    <span class="category">${escapeHTML(p.category || "Computer Products")}</span>
+    <h3>${escapeHTML(p.name || p.title || "Product")}</h3>
+    <p class="description">${escapeHTML(p.description || "")}</p>
     <div class="price">₹${money(p.price)}</div>
-    <div class="stock-label">${outOfStock ? 'Currently out of stock' : 'Available for enquiry / order'}</div>
-    <button class="add-btn" ${outOfStock ? 'disabled' : ''} onclick="addToCart(${id})">
-     ${outOfStock ? 'Out of Stock' : 'Add to Cart 🛒'}
+    <div class="stock-label">${outOfStock ? "Currently out of stock" : "Available for enquiry / order"}</div>
+    <button class="add-btn" ${outOfStock ? "disabled" : ""} onclick="addToCart('${encodeURIComponent(String(p.id))}')">
+     ${outOfStock ? "Out of Stock" : "Add to Cart 🛒"}
     </button>
    </div>`;
  }).join("");
@@ -349,45 +361,61 @@ function showProducts(items) {
 function filterProducts() {
  const q = document.getElementById("search").value.toLowerCase().trim();
  const category = document.getElementById("categoryFilter").value.toLowerCase();
+
  const filtered = allProducts.filter(p => {
   const text = [p.name,p.title,p.category,p.description].join(" ").toLowerCase();
-  return text.includes(q) && (!category || String(p.category || '').toLowerCase() === category);
+  return text.includes(q) && (!category || String(p.category || "").toLowerCase() === category);
  });
+
  showProducts(filtered);
 }
 
-function selectCategory(keyword) {
- document.getElementById("search").value = '';
- document.getElementById("categoryFilter").value = '';
- const filtered = allProducts.filter(p => {
-  const text = [p.name,p.title,p.category,p.description].join(" ").toLowerCase();
-  return text.includes(keyword.toLowerCase());
- });
- showProducts(filtered);
- document.getElementById("services").scrollIntoView({behavior:"smooth"});
+function selectCategory(category) {
+ const select = document.getElementById("categoryFilter");
+ const found = [...select.options].find(o => o.value.toLowerCase() === category.toLowerCase());
+
+ if(found) {
+  select.value = found.value;
+ } else {
+  select.value = "";
+  document.getElementById("search").value = category;
+ }
+
+ filterProducts();
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
 }
 
-function addToCart(id) {
- const product = allProducts.find(p => Number(p.id) === Number(id));
+function addToCart(encodedId) {
+ const id = decodeURIComponent(encodedId);
+ const product = allProducts.find(p => String(p.id) === id);
+
  if(!product) return;
+
  if(product.stock !== null && product.stock !== undefined && Number(product.stock) < 1) {
-  alert("This product is currently out of stock.");
+  alert("This item is currently out of stock.");
   return;
  }
- if(!cart[id]) cart[id] = {product,quantity:1};
- else {
-  if(product.stock !== null && product.stock !== undefined && cart[id].quantity >= Number(product.stock)) {
-   alert("Available stock limit reached.");
-   return;
-  }
-  cart[id].quantity++;
+
+ if(!cart[id]) cart[id] = {product:product,quantity:0};
+
+ if(product.stock !== null && product.stock !== undefined &&
+    cart[id].quantity >= Number(product.stock)) {
+  alert("Available stock limit reached.");
+  return;
  }
+
+ cart[id].quantity++;
  renderCart();
+
+ document.getElementById("cart").scrollIntoView({behavior:"smooth"});
 }
 
-function changeQuantity(id,change) {
+function changeQuantity(encodedId,change) {
+ const id = decodeURIComponent(encodedId);
  if(!cart[id]) return;
+
  const next = cart[id].quantity + change;
+
  if(next < 1) {
   delete cart[id];
  } else {
@@ -398,75 +426,59 @@ function changeQuantity(id,change) {
   }
   cart[id].quantity = next;
  }
+
  renderCart();
 }
 
-function removeFromCart(id) {
+function removeFromCart(encodedId) {
+ const id = decodeURIComponent(encodedId);
  delete cart[id];
  renderCart();
-}
-
-function getCartTotal() {
- return Object.values(cart).reduce((sum,item) => sum + Number(item.product.price || 0) * item.quantity,0);
 }
 
 function renderCart() {
  const box = document.getElementById("cartItems");
  const entries = Object.entries(cart);
- const count = entries.reduce((sum,[id,item]) => sum + item.quantity,0);
- document.getElementById("cartCount").textContent = count;
- document.getElementById("cartTotal").textContent = "Total: ₹" + money(getCartTotal());
+ let total = 0;
+ let count = 0;
 
  if(!entries.length) {
-  box.innerHTML = '<p class="empty">Your cart is empty.</p>';
-  return;
+  box.innerHTML = '<div class="empty">Your cart is empty.</div>';
+ } else {
+  box.innerHTML = entries.map(([id,item]) => {
+   const subtotal = Number(item.product.price || 0) * item.quantity;
+   total += subtotal;
+   count += item.quantity;
+
+   const encoded = encodeURIComponent(id);
+
+   return `
+    <div class="cart-item">
+     <div class="cart-item-info">
+      <strong>${escapeHTML(item.product.name || item.product.title || "Product")}</strong>
+      <div class="note">₹${money(item.product.price)} × ${item.quantity} = ₹${money(subtotal)}</div>
+     </div>
+     <div class="qty">
+      <button type="button" onclick="changeQuantity('${encoded}',-1)">−</button>
+      <strong>${item.quantity}</strong>
+      <button type="button" onclick="changeQuantity('${encoded}',1)">+</button>
+      <button type="button" class="remove" onclick="removeFromCart('${encoded}')">×</button>
+     </div>
+    </div>`;
+  }).join("");
  }
 
- box.innerHTML = entries.map(([id,item]) => `
-  <div class="cart-item">
-   <div class="cart-item-info">
-    <strong>${escapeHTML(item.product.name || item.product.title || 'Product')}</strong>
-    <div>₹${money(item.product.price)} each</div>
-   </div>
-   <div class="qty">
-    <button type="button" onclick="changeQuantity(${Number(id)},-1)">−</button>
-    <strong>${item.quantity}</strong>
-    <button type="button" onclick="changeQuantity(${Number(id)},1)">+</button>
-    <button type="button" class="remove" onclick="removeFromCart(${Number(id)})">✕</button>
-   </div>
-  </div>
- `).join("");
-}
-
-function showMessage(text,isError=false) {
- const box = document.getElementById("message");
- box.textContent = text;
- box.style.color = isError ? "#b42318" : "#16834d";
-}
-
-function getOrderId(data) {
- if(typeof data === "string" || typeof data === "number") return String(data);
- if(Array.isArray(data) && data.length) {
-  const row = data[0];
-  return String(row.order_id ?? row.id ?? "Saved");
- }
- if(data && typeof data === "object") {
-  return String(data.order_id ?? data.id ?? "Saved");
- }
- return "Saved";
+ document.getElementById("cartCount").textContent = count;
+ document.getElementById("cartTotal").textContent = "Total: ₹" + money(total);
 }
 
 document.getElementById("checkoutForm").addEventListener("submit", async function(e) {
  e.preventDefault();
 
- const button = document.getElementById("placeOrder");
- const waLink = document.getElementById("whatsappOrderLink");
- waLink.style.display = "none";
- waLink.href = "#";
-
  const entries = Object.entries(cart);
+
  if(!entries.length) {
-  showMessage("Please add a product or service to your cart first.",true);
+  document.getElementById("message").textContent = "Please add products or services to your cart first.";
   return;
  }
 
@@ -475,20 +487,28 @@ document.getElementById("checkoutForm").addEventListener("submit", async functio
  const address = document.getElementById("customerAddress").value.trim();
 
  if(!name || !phone || !address) {
-  showMessage("Please fill in all customer details.",true);
+  document.getElementById("message").textContent = "Please fill in all customer details.";
   return;
  }
 
- const items = entries.map(([id,item]) => ({
-  product_id:Number(id),
-  quantity:item.quantity
- }));
-
- const total = getCartTotal();
+ const button = document.getElementById("placeOrder");
+ const message = document.getElementById("message");
+ const waLink = document.getElementById("whatsappOrderLink");
 
  button.disabled = true;
- button.textContent = "Saving Your Order...";
- showMessage("Please wait. Your order is being saved.");
+ button.textContent = "Please wait...";
+ message.style.color = "#1761bd";
+ message.textContent = "Saving your order...";
+ waLink.style.display = "none";
+
+ const items = entries.map(([id,item]) => ({
+  product_id: id,
+  quantity: item.quantity,
+  price: Number(item.product.price || 0)
+ }));
+
+ const total = entries.reduce((sum,[id,item]) =>
+  sum + Number(item.product.price || 0) * item.quantity,0);
 
  try {
   const {data,error} = await db.rpc("place_customer_order",{
@@ -500,46 +520,43 @@ document.getElementById("checkoutForm").addEventListener("submit", async functio
 
   if(error) throw error;
 
-  const orderId = getOrderId(data);
+  const orderId = typeof data === "string" || typeof data === "number"
+   ? data
+   : (data && (data.id || data.order_id || data));
 
-  const itemLines = entries.map(([id,item]) => {
-   const productName = item.product.name || item.product.title || "Product";
-   const lineTotal = Number(item.product.price || 0) * item.quantity;
-   return `${productName} | Qty: ${item.quantity} | ₹${money(lineTotal)}`;
+  let orderText = "Hello AYAAN PRIME SOLUTIONS,%0A";
+  orderText += "I have placed an order.%0A%0A";
+  orderText += "Customer: " + encodeURIComponent(name) + "%0A";
+  orderText += "Mobile: " + encodeURIComponent(phone) + "%0A";
+  orderText += "Address: " + encodeURIComponent(address) + "%0A%0A";
+  orderText += "Order Details:%0A";
+
+  entries.forEach(([id,item]) => {
+   orderText += encodeURIComponent(item.product.name || item.product.title || "Product");
+   orderText += " x " + item.quantity;
+   orderText += " = Rs. " + money(Number(item.product.price || 0) * item.quantity) + "%0A";
   });
 
-  const orderText = [
-   "Hello AYAAN PRIME SOLUTIONS,",
-   "",
-   "I have placed an order through your website.",
-   "Order ID: " + orderId,
-   "",
-   "CUSTOMER DETAILS",
-   "Name: " + name,
-   "Mobile: " + phone,
-   "Address: " + address,
-   "",
-   "ORDER DETAILS",
-   ...itemLines,
-   "",
-   "Total Amount: ₹" + money(total),
-   "",
-   "Please confirm my order. Thank you."
-  ].join("\n");
+  orderText += "%0ATotal: Rs. " + money(total);
 
-  const whatsappURL = "https://wa.me/919990848975?text=" + encodeURIComponent(orderText);
+  if(orderId && typeof orderId !== "object") {
+   orderText += "%0AOrder ID: " + encodeURIComponent(String(orderId));
+  }
+
+  waLink.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + orderText;
+  waLink.style.display = "block";
+
+  message.style.color = "#16834d";
+  message.textContent = "Your order has been saved successfully! Now tap the green WhatsApp button below to send your order details.";
 
   cart = {};
   renderCart();
-  showMessage("Order successfully saved! Order ID: " + orderId + ". Now tap the green WhatsApp button below.");
-
-  waLink.href = whatsappURL;
-  waLink.style.display = "block";
   document.getElementById("checkoutForm").reset();
 
  } catch(error) {
   console.error("Order error:",error);
-  showMessage("Order could not be saved: " + (error.message || "Please try again."),true);
+  message.style.color = "#c62828";
+  message.textContent = "Order could not be saved: " + (error.message || "Please try again or contact us on WhatsApp.");
  } finally {
   button.disabled = false;
   button.textContent = "Place Order";
@@ -549,5 +566,6 @@ document.getElementById("checkoutForm").addEventListener("submit", async functio
 loadProducts();
 renderCart();
 </script>
+
 </body>
 </html>
