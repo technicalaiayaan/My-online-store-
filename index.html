@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,35 +6,29 @@
 <title>AYAAN PRIME SOLUTIONS | Professional IT Services</title>
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/technicalaiayaan/My-online-store-/main/aps-logo-new.png">
 <meta name="description" content="Ayaan Prime Solutions provides computer repair, laptop repair, Windows installation, software installation and remote IT support.">
-<meta name="theme-color" content="#202631">
+<meta name="theme-color" content="#071426">
 <meta name="google-site-verification" content="x3HnEW9e9QWmuA_qNgNKOwmguqMzIhh3fbVinRlnMWc" />
 <meta property="og:title" content="Ayaan Prime Solutions | Professional IT Services">
 <meta property="og:description" content="Reliable computer repair, laptop support and professional IT services.">
 <meta property="og:url" content="https://technicalaiayaan.github.io/My-online-store-/">
 <meta property="og:type" content="website">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#F4F6F8;color:#202631}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer;font-family:inherit}
-
 .topbar{background:#36577F;color:white;padding:9px 15px;text-align:center;font-size:12px;letter-spacing:.4px}
-
 header{background:white;padding:5px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 3px 15px #20263112}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{width:110px;height:110px;flex-shrink:0;object-fit:contain;display:block;border-radius:12px}
 .brand h1{font-size:19px;margin:0;color:#36577F}
 .brand p{font-size:10px;margin:4px 0 0;color:#536B85;letter-spacing:1px}
 .header-actions a{background:#176BFF;color:white;padding:12px 16px;border-radius:9px;font-size:13px;font-weight:bold}
-
 nav{background:#536B85;color:white;padding:13px 5%;display:flex;justify-content:center;gap:25px;flex-wrap:wrap}
 nav a{font-size:14px;font-weight:bold;color:white}
 nav a:hover{color:#A8DFFF}
-
 .hero{max-width:1200px;margin:24px auto;padding:55px 5%;border-radius:20px;background:linear-gradient(110deg,#F4F6F8,#E4EDF5 55%,#CDEAFF);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:25px;overflow:hidden}
 .hero-tag{display:inline-block;background:#E2F3FF;color:#176BFF;padding:8px 14px;border-radius:30px;font-size:12px;font-weight:bold}
 .hero h2{font-size:clamp(30px,4vw,48px);line-height:1.12;color:#202631;margin:18px 0 14px}
@@ -49,17 +42,14 @@ nav a:hover{color:#A8DFFF}
 .device{background:white;border:1px solid #DCE5ED;border-radius:16px;padding:20px;box-shadow:0 15px 35px #20263118;text-align:center;color:#176BFF}
 .device strong{display:block;font-size:40px}
 .device span{font-size:12px;font-weight:bold}
-
 .benefits{max-width:1150px;margin:22px auto;padding:0 15px;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .benefit{background:white;padding:18px 12px;border:1px solid #DCE5ED;border-radius:12px;text-align:center;box-shadow:0 4px 15px #20263109}
 .benefit strong{display:block;color:#202631;font-size:14px}
 .benefit span{font-size:12px;color:#64748B}
 .benefit-icon{font-size:23px;margin-bottom:7px}
-
 .section-heading{text-align:center;margin:48px 15px 10px}
 .section-heading h2{font-size:27px;color:#202631;margin:0}
 .section-heading p{color:#64748B;font-size:14px;line-height:1.6}
-
 .service-intro{max-width:900px;margin:20px auto;padding:0 15px;text-align:center;color:#536B85;font-size:14px;line-height:1.7}
 .shop-tools{max-width:1100px;margin:24px auto 10px;padding:0 15px;display:flex;gap:12px;flex-wrap:wrap}
 .search{flex:1;min-width:190px;padding:14px 16px;border:1px solid #C9D6E2;border-radius:10px;font-size:15px;outline:none;background:white}
@@ -75,7 +65,6 @@ nav a:hover{color:#A8DFFF}
 .enquire-btn{background:#176BFF;color:white;border:0;padding:12px;border-radius:8px;width:100%;margin-top:14px;font-weight:bold;font-size:13px;display:block;text-align:center}
 .enquire-btn:hover{background:#1254C7}
 .empty{text-align:center;color:#64748B;padding:25px;grid-column:1/-1}
-
 .repair-card{max-width:1120px;margin:20px auto 45px;padding:0 15px}
 .repair-inner{background:linear-gradient(120deg,#fff,#EAF4FC);border:1px solid #DCE5ED;border-radius:17px;padding:25px;box-shadow:0 7px 22px #2026310B}
 .repair-inner h3{font-size:21px;color:#202631;margin:12px 0}
@@ -88,7 +77,6 @@ nav a:hover{color:#A8DFFF}
 .repair-option p{font-size:12px;margin:0 0 10px}
 .repair-option a{display:block;background:#16a34a;color:white;text-align:center;padding:12px;border-radius:8px;font-size:13px;font-weight:bold}
 .repair-note{font-size:12px!important;color:#64748B!important;margin-top:16px}
-
 .feature-section{max-width:1000px;margin:45px auto;padding:0 15px}
 .feature-panel{background:white;border:1px solid #DCE5ED;border-radius:16px;padding:24px;box-shadow:0 5px 20px #20263109}
 .feature-panel h2{color:#202631;text-align:center}
@@ -98,11 +86,9 @@ nav a:hover{color:#A8DFFF}
 .feature-form textarea{min-height:90px;resize:vertical}
 .feature-submit{width:100%;padding:14px;margin-top:17px;background:#176BFF;color:white;border:0;border-radius:9px;font-weight:bold}
 .feature-submit:hover{background:#1254C7}
-
 .faq-item{background:white;border:1px solid #DCE5ED;border-radius:10px;padding:15px;margin:10px 0}
 .faq-item summary{color:#202631;font-weight:bold;cursor:pointer}
 .faq-item p{color:#536B85;line-height:1.6;font-size:13px}
-
 .contact-section{max-width:1100px;margin:55px auto;padding:0 15px}
 .contact-heading{text-align:center;margin-bottom:25px}
 .contact-heading h2{font-size:28px;color:#202631;margin:0 0 10px}
@@ -118,447 +104,216 @@ nav a:hover{color:#A8DFFF}
 .whatsapp-action{background:#16a34a}
 .call-action{background:#176BFF}
 .contact-note{text-align:center;color:#64748B;font-size:12px;margin-top:18px;line-height:1.6}
-
 footer{background:#36577F;color:white;padding:35px 15px 20px;text-align:center;margin-top:45px}
 footer h3{margin:0 0 10px}
 footer p{font-size:13px;color:#C9D6E2;line-height:1.7}
 footer a{color:#A8DFFF;font-weight:bold}
 .footer-bottom{border-top:1px solid #536B85;margin-top:22px;padding-top:17px;font-size:11px;color:#C9D6E2}
 .whatsapp-float{position:fixed;right:17px;bottom:18px;background:#16a34a;color:white;padding:14px 17px;border-radius:50px;box-shadow:0 5px 20px #0003;font-weight:bold;z-index:10;font-size:13px}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}.hero{margin:15px;border-radius:14px}.benefits{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){header{padding:3px 12px}.brand h1{font-size:15px}.brand p{font-size:8px}.logo{width:85px;height:85px}.header-actions a{padding:10px;font-size:11px}nav{gap:13px;padding:13px 6px}nav a{font-size:12px}.hero{grid-template-columns:1fr;padding:30px 20px}.hero h2{font-size:32px}.hero-art{min-height:130px}.device{padding:13px}.device strong{font-size:30px}.products{gap:11px;padding:0 10px}.card{padding:10px}.card img{height:120px}.card h3{font-size:14px}.price{font-size:18px}.section-heading h2{font-size:23px}.contact-cards,.repair-options{grid-template-columns:1fr}.contact-card{padding:24px 16px}.contact-heading h2{font-size:24px}.repair-inner{padding:18px}.feature-panel{padding:17px}}
 
-@media(max-width:800px){
- .products{grid-template-columns:repeat(2,1fr)}
- .hero{margin:15px;border-radius:14px}
- .benefits{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:550px){
- header{padding:3px 12px}
- .brand h1{font-size:15px}
- .brand p{font-size:8px}
- .logo{width:85px;height:85px}
- .header-actions a{padding:10px;font-size:11px}
- nav{gap:13px;padding:13px 6px}
- nav a{font-size:12px}
- .hero{grid-template-columns:1fr;padding:30px 20px}
- .hero h2{font-size:32px}
- .hero-art{min-height:130px}
- .device{padding:13px}
- .device strong{font-size:30px}
- .products{gap:11px;padding:0 10px}
- .card{padding:10px}
- .card img{height:120px}
- .card h3{font-size:14px}
- .price{font-size:18px}
- .section-heading h2{font-size:23px}
- .contact-cards,.repair-options{grid-template-columns:1fr}
- .contact-card{padding:24px 16px}
- .contact-heading h2{font-size:24px}
- .repair-inner{padding:18px}
- .feature-panel{padding:17px}
-}
+/* FUTURISTIC TECH BLUE THEME — visual styling only */
+:root{color-scheme:dark}
+body{background:#050B16!important;color:#EAF4FF!important}
+.topbar{background:linear-gradient(90deg,#071426,#102B4D,#071426)!important;color:#7DEBFF!important;border-bottom:1px solid #164B70;letter-spacing:1.2px}
+header{background:#091729!important;box-shadow:0 8px 30px #0008!important;border-bottom:1px solid #123858}
+.brand h1{color:#F2FAFF!important}
+.brand p{color:#8AAFCB!important}
+.logo{filter:drop-shadow(0 0 12px #00CFFF55)}
+.header-actions a,.primary-btn,.enquire-btn,.feature-submit,.call-action{background:linear-gradient(110deg,#087BFF,#00C8F0)!important;color:#001321!important;box-shadow:0 0 18px #00BFFF38;border:1px solid #40DFFF55}
+nav{background:#071321!important;border-top:1px solid #123858;border-bottom:1px solid #123858}
+nav a{color:#C8E9FF!important}
+nav a:hover{color:#31E6FF!important;text-shadow:0 0 12px #00CFFF}
+.hero{background:radial-gradient(circle at 78% 25%,#123D68 0,#0B2340 32%,#071426 72%)!important;border:1px solid #17608A;box-shadow:0 18px 55px #00152D;position:relative}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 55%,#00CFFF0B);border-radius:inherit}
+.hero-tag,.repair-tag{background:#0B3552!important;color:#45E6FF!important;border:1px solid #167BA5}
+.hero h2{color:#F3FAFF!important}
+.hero h2 span{color:#27DFFF!important;text-shadow:0 0 22px #00BFFF55}
+.hero p,.service-intro{color:#A9C5DC!important}
+.secondary-btn{background:#0C2036!important;color:#54DFFF!important;border:1px solid #167BA5!important}
+.device{background:linear-gradient(145deg,#102A45,#081727)!important;border:1px solid #17608A!important;color:#39DFFF!important;box-shadow:0 12px 30px #0008,0 0 20px #00BFFF18!important}
+.benefit,.card,.repair-inner,.repair-option,.feature-panel,.faq-item,.contact-card{background:linear-gradient(145deg,#0D2035,#091626)!important;border:1px solid #153D5D!important;box-shadow:0 10px 28px #0005!important}
+.benefit strong,.section-heading h2,.card h3,.repair-inner h3,.repair-option strong,.feature-panel h2,.feature-form label,.faq-item summary,.contact-heading h2,.contact-card h3{color:#EAF7FF!important}
+.benefit span,.section-heading p,.description,.repair-inner p,.repair-option p,.feature-panel>p,.faq-item p,.contact-heading p,.contact-card p,.contact-note{color:#91AEC6!important}
+.benefit-icon{filter:drop-shadow(0 0 8px #00CFFF55)}
+.search,.filter,.feature-form input,.feature-form textarea,.feature-form select{background:#071525!important;color:#EAF7FF!important;border:1px solid #1B496A!important}
+.search::placeholder,.feature-form input::placeholder,.feature-form textarea::placeholder{color:#6F8DA8}
+.search:focus,.filter:focus,.feature-form input:focus,.feature-form textarea:focus,.feature-form select:focus{outline:none;border-color:#22DFFF!important;box-shadow:0 0 0 3px #00BFFF20}
+.card img{background:#071321!important;border:1px solid #153D5D}
+.category{background:#0B3552!important;color:#45E6FF!important;border:1px solid #17608A}
+.price,.repair-price{color:#36DFFF!important;text-shadow:0 0 12px #00BFFF30}
+.card:hover{transform:translateY(-5px);border-color:#1EA9D3!important;box-shadow:0 15px 35px #00101F,0 0 22px #00BFFF18!important}
+.empty{color:#8EABC3!important}
+.repair-inner{background:radial-gradient(circle at 100% 0,#12385A,#0A1A2D 60%)!important}
+.repair-option a,.whatsapp-action{background:linear-gradient(110deg,#087BFF,#00C8F0)!important;color:#001321!important}
+.repair-note{color:#8EABC3!important}
+.faq-item{background:#0B1B2D!important}
+.contact-icon{background:#0B3552!important;border:1px solid #17608A;color:#4BE4FF}
+.whatsapp-icon{background:#0A302C!important}
+.whatsapp-action{color:#001A20!important}
+footer{background:linear-gradient(120deg,#06101E,#0B2540)!important;border-top:1px solid #17608A}
+footer p,.footer-bottom{color:#91AEC6!important}
+footer a{color:#43DFFF!important}
+.footer-bottom{border-color:#16405F!important}
+.whatsapp-float{background:linear-gradient(110deg,#087BFF,#00C8F0)!important;color:#001321!important;box-shadow:0 0 22px #00BFFF66!important;border:1px solid #6BEAFF}
+button:hover,.primary-btn:hover,.header-actions a:hover,.enquire-btn:hover,.feature-submit:hover{filter:brightness(1.15);transform:translateY(-1px)}
+@media(max-width:550px){.hero{margin:12px}.device{border-radius:12px}.hero-art{gap:7px}.device span{font-size:10px}}
 </style>
 </head>
-
 <body>
-
 <div class="topbar">AYAAN PRIME SOLUTIONS · PROFESSIONAL COMPUTER & IT SERVICES</div>
-
 <header>
  <div class="brand">
   <img src="https://raw.githubusercontent.com/technicalaiayaan/My-online-store-/main/aps-logo-new.png" alt="Ayaan Prime Solutions Logo" class="logo">
-  <div>
-   <h1>Ayaan Prime Solutions</h1>
-   <p>Your Trusted IT Partner</p>
-  </div>
+  <div><h1>Ayaan Prime Solutions</h1><p>Your Trusted IT Partner</p></div>
  </div>
- <div class="header-actions">
-  <a href="#services">Book a Service</a>
- </div>
+ <div class="header-actions"><a href="#services">Book a Service</a></div>
 </header>
-
 <nav>
- <a href="#">Home</a>
- <a href="#services">Our Services</a>
- <a href="#repair">Computer Repair</a>
- <a href="#booking">Book Technician</a>
- <a href="#feedback">Feedback</a>
- <a href="#faq">FAQ</a>
- <a href="#contact">Contact</a>
+ <a href="#">Home</a><a href="#services">Our Services</a><a href="#repair">Computer Repair</a><a href="#booking">Book Technician</a><a href="#feedback">Feedback</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 </nav>
-
 <section class="hero">
  <div>
   <span class="hero-tag">YOUR TRUSTED IT PARTNER</span>
   <h2>Smart Technology.<br><span>Better Solutions.</span></h2>
   <p>Professional computer repair, laptop support, Windows installation, software installation and remote IT assistance. Reliable technology support for your needs.</p>
-  <div class="hero-buttons">
-   <a class="primary-btn" href="#services">Explore IT Services →</a>
-   <a class="secondary-btn" href="#booking">Book a Technician</a>
-  </div>
+  <div class="hero-buttons"><a class="primary-btn" href="#services">Explore IT Services →</a><a class="secondary-btn" href="#booking">Book a Technician</a></div>
  </div>
- <div class="hero-art">
-  <div class="device"><strong>💻</strong><span>LAPTOP SUPPORT</span></div>
-  <div class="device"><strong>🖥️</strong><span>COMPUTER REPAIR</span></div>
-  <div class="device"><strong>⚙️</strong><span>IT SUPPORT</span></div>
- </div>
+ <div class="hero-art"><div class="device"><strong>💻</strong><span>LAPTOP SUPPORT</span></div><div class="device"><strong>🖥️</strong><span>COMPUTER REPAIR</span></div><div class="device"><strong>⚙️</strong><span>IT SUPPORT</span></div></div>
 </section>
-
 <section class="benefits">
  <div class="benefit"><div class="benefit-icon">🛡️</div><strong>Customer First</strong><span>Honest service approach</span></div>
  <div class="benefit"><div class="benefit-icon">💻</div><strong>Computer Support</strong><span>Desktop and laptop help</span></div>
  <div class="benefit"><div class="benefit-icon">🎧</div><strong>Remote Assistance</strong><span>Technical support</span></div>
  <div class="benefit"><div class="benefit-icon">🛒</div><strong>Open for Orders</strong><span>Online & Home Service Available</span></div>
 </section>
-
 <section id="services">
- <div class="section-heading">
-  <h2>Our Professional IT Services</h2>
-  <p>Reliable support for your computer and technology needs.</p>
- </div>
- <div class="service-intro">
-  Explore our available IT services below. Select a service to enquire directly on WhatsApp. Our team will help you with the next steps.
- </div>
+ <div class="section-heading"><h2>Our Professional IT Services</h2><p>Reliable support for your computer and technology needs.</p></div>
+ <div class="service-intro">Explore our available IT services below. Select a service to enquire directly on WhatsApp. Our team will help you with the next steps.</div>
  <div class="shop-tools">
   <input class="search" id="search" placeholder="🔍 Search IT services..." oninput="filterServices()">
-  <select class="filter" id="categoryFilter" onchange="filterServices()">
-   <option value="">All Services</option>
-  </select>
+  <select class="filter" id="categoryFilter" onchange="filterServices()"><option value="">All Services</option></select>
  </div>
- <div class="products" id="serviceList">
-  <p class="empty">Loading services...</p>
- </div>
+ <div class="products" id="serviceList"><p class="empty">Loading services...</p></div>
 </section>
-
 <section class="repair-card" id="repair">
  <div class="repair-inner">
-  <span class="repair-tag">💻 PROFESSIONAL IT SERVICE</span>
-  <h3>Computer & Laptop Repair Service</h3>
+  <span class="repair-tag">💻 PROFESSIONAL IT SERVICE</span><h3>Computer & Laptop Repair Service</h3>
   <p>Get professional assistance for computer and laptop problems, diagnosis and repair. Bring your device to us or request a home visit.</p>
   <div class="repair-price">Repair Charges: After Inspection</div>
   <div class="repair-options">
-   <div class="repair-option">
-    <strong>🏢 FREE Inspection at Our Place</strong>
-    <p>Bring your computer or laptop to us. Inspection at our place is completely FREE.</p>
-    <a href="https://wa.me/919990848975?text=Hello%20Ayaan%20Prime%20Solutions%2C%20I%20want%20to%20bring%20my%20computer%20or%20laptop%20for%20FREE%20inspection.%20Please%20guide%20me." target="_blank" rel="noopener">Request FREE Inspection</a>
-   </div>
-   <div class="repair-option">
-    <strong>🏠 Home Visit Inspection – ₹199</strong>
-    <p>Request an inspection at your home. ₹199 is the home visit inspection charge only.</p>
-    <a href="https://wa.me/919990848975?text=Hello%20Ayaan%20Prime%20Solutions%2C%20I%20want%20to%20book%20a%20home%20visit%20inspection.%20I%20understand%20the%20inspection%20charge%20is%20Rs.%20199.%20Please%20contact%20me." target="_blank" rel="noopener">Request Home Visit – ₹199</a>
-   </div>
+   <div class="repair-option"><strong>🏢 FREE Inspection at Our Place</strong><p>Bring your computer or laptop to us. Inspection at our place is completely FREE.</p><a href="https://wa.me/919990848975?text=Hello%20Ayaan%20Prime%20Solutions%2C%20I%20want%20to%20bring%20my%20computer%20or%20laptop%20for%20FREE%20inspection.%20Please%20guide%20me." target="_blank" rel="noopener">Request FREE Inspection</a></div>
+   <div class="repair-option"><strong>🏠 Home Visit Inspection – ₹199</strong><p>Request an inspection at your home. ₹199 is the home visit inspection charge only.</p><a href="https://wa.me/919990848975?text=Hello%20Ayaan%20Prime%20Solutions%2C%20I%20want%20to%20book%20a%20home%20visit%20inspection.%20I%20understand%20the%20inspection%20charge%20is%20Rs.%20199.%20Please%20contact%20me." target="_blank" rel="noopener">Request Home Visit – ₹199</a></div>
   </div>
   <p class="repair-note">Important: Repair charges will be shared after inspection. No repair work will begin without your approval. Any repair charges are separate from the inspection charge.</p>
  </div>
 </section>
-
 <section class="feature-section" id="booking">
- <div class="feature-panel">
-  <h2>Book a Technician</h2>
-  <p>Request Home Visit or Remote IT Support from Ayaan Prime Solutions. We will contact you to discuss availability.</p>
+ <div class="feature-panel"><h2>Book a Technician</h2><p>Request Home Visit or Remote IT Support from Ayaan Prime Solutions. We will contact you to discuss availability.</p>
   <form class="feature-form" id="bookingForm">
-   <label>Your Name</label>
-   <input id="bookingName" required maxlength="100" placeholder="Enter your name">
-
-   <label>Mobile Number</label>
-   <input id="bookingPhone" type="tel" required maxlength="20" placeholder="Your mobile number">
-
-   <label>Device</label>
-   <select id="bookingDevice" required>
-    <option value="">Select device</option>
-    <option>Desktop Computer</option>
-    <option>Laptop</option>
-    <option>Printer</option>
-    <option>Other</option>
-   </select>
-
-   <label>Service Type</label>
-   <select id="bookingMode" required>
-    <option value="">Select service</option>
-    <option>Home Visit</option>
-    <option>Remote Support</option>
-   </select>
-
-   <label>Problem Description</label>
-   <textarea id="bookingIssue" required maxlength="1000" placeholder="Describe your computer problem"></textarea>
-
-   <label>Preferred Date</label>
-   <input id="bookingDate" type="date">
-
-   <label>Preferred Time</label>
-   <input id="bookingTime" type="time">
-
-   <label>Address (for Home Visit)</label>
-   <textarea id="bookingAddress" maxlength="500" placeholder="Enter your address if you need a home visit"></textarea>
-
+   <label>Your Name</label><input id="bookingName" required maxlength="100" placeholder="Enter your name">
+   <label>Mobile Number</label><input id="bookingPhone" type="tel" required maxlength="20" placeholder="Your mobile number">
+   <label>Device</label><select id="bookingDevice" required><option value="">Select device</option><option>Desktop Computer</option><option>Laptop</option><option>Printer</option><option>Other</option></select>
+   <label>Service Type</label><select id="bookingMode" required><option value="">Select service</option><option>Home Visit</option><option>Remote Support</option></select>
+   <label>Problem Description</label><textarea id="bookingIssue" required maxlength="1000" placeholder="Describe your computer problem"></textarea>
+   <label>Preferred Date</label><input id="bookingDate" type="date">
+   <label>Preferred Time</label><input id="bookingTime" type="time">
+   <label>Address (for Home Visit)</label><textarea id="bookingAddress" maxlength="500" placeholder="Enter your address if you need a home visit"></textarea>
    <button class="feature-submit" type="submit">Send Booking Request on WhatsApp</button>
   </form>
  </div>
 </section>
-
 <section class="feature-section" id="feedback">
- <div class="feature-panel">
-  <h2>Share Your Feedback</h2>
-
-<p>
-Thank you for choosing Ayaan Prime Solutions!
-If you are happy with our services, please share your
-honest experience on Google.
-</p>
-
-<a href="https://g.page/r/CSB8fmnNk_LSEBM/review"
-target="_blank"
-rel="noopener"
-style="display:inline-block;background:#176BFF;color:white;padding:14px 24px;border-radius:9px;font-weight:bold;margin:15px 0;">
-⭐ Write a Google Review
-</a><p>Want to share a public review? Use Google Review above. For private feedback, use the form below.</p>
+ <div class="feature-panel"><h2>Share Your Feedback</h2>
+  <p>Thank you for choosing Ayaan Prime Solutions! If you are happy with our services, please share your honest experience on Google.</p>
+  <a href="https://g.page/r/CSB8fmnNk_LSEBM/review" target="_blank" rel="noopener" style="display:inline-block;background:#176BFF;color:white;padding:14px 24px;border-radius:9px;font-weight:bold;margin:15px 0;">⭐ Write a Google Review</a>
+  <p>Want to share a public review? Use Google Review above. For private feedback, use the form below.</p>
   <form class="feature-form" id="feedbackForm">
-   <label>Your Name</label>
-   <input id="feedbackName" required maxlength="100" placeholder="Enter your name">
-
-   <label>Your Rating</label>
-   <select id="feedbackRating" required>
-    <option value="">Select rating</option>
-    <option value="5 Stars">★★★★★ - Excellent</option>
-    <option value="4 Stars">★★★★ - Very Good</option>
-    <option value="3 Stars">★★★ - Good</option>
-    <option value="2 Stars">★★ - Average</option>
-    <option value="1 Star">★ - Needs Improvement</option>
-   </select>
-
-   <label>Your Feedback</label>
-   <textarea id="feedbackText" required maxlength="1000" placeholder="Write your experience"></textarea>
+   <label>Your Name</label><input id="feedbackName" required maxlength="100" placeholder="Enter your name">
+   <label>Your Rating</label><select id="feedbackRating" required><option value="">Select rating</option><option value="5 Stars">★★★★★ - Excellent</option><option value="4 Stars">★★★★ - Very Good</option><option value="3 Stars">★★★ - Good</option><option value="2 Stars">★★ - Average</option><option value="1 Star">★ - Needs Improvement</option></select>
+   <label>Your Feedback</label><textarea id="feedbackText" required maxlength="1000" placeholder="Write your experience"></textarea>
    <button class="feature-submit" type="submit">Submit Feedback on WhatsApp</button>
   </form>
  </div>
 </section>
-
 <section class="feature-section" id="faq">
- <div class="feature-panel">
-  <h2>Frequently Asked Questions</h2>
-
-  <details class="faq-item">
-   <summary>What IT services do you provide?</summary>
-   <p>We provide computer repair, laptop support, Windows installation, software installation, antivirus installation and remote IT support.</p>
-  </details>
-
-  <details class="faq-item">
-   <summary>Do you provide computer repair services?</summary>
-   <p>Yes. Contact us for computer and laptop diagnosis and repair assistance.</p>
-  </details>
-
-  <details class="faq-item">
-   <summary>Is inspection free?</summary>
-   <p>Inspection at our place is free. Home visit inspection is ₹199. Repair charges are separate and will be quoted after inspection.</p>
-  </details>
-
-  <details class="faq-item">
-   <summary>Do you provide remote IT support?</summary>
-   <p>Yes. Contact us on WhatsApp with your issue to discuss remote support availability.</p>
-  </details>
-
-  <details class="faq-item">
-   <summary>Will repair work start without my approval?</summary>
-   <p>No. Repair charges will be shared after inspection. Repair work will begin only after your approval.</p>
-  </details>
-
-  <details class="faq-item">
-   <summary>How can I book a technician?</summary>
-   <p>Fill in the Book a Technician form on this website. Your request will open in WhatsApp so you can send it to us.</p>
-  </details>
-
-  <details class="faq-item">
-   <summary>How can I contact Ayaan Prime Solutions?</summary>
-   <p>You can contact us through WhatsApp or the phone number provided in the Contact section.</p>
-  </details>
+ <div class="feature-panel"><h2>Frequently Asked Questions</h2>
+  <details class="faq-item"><summary>What IT services do you provide?</summary><p>We provide computer repair, laptop support, Windows installation, software installation, antivirus installation and remote IT support.</p></details>
+  <details class="faq-item"><summary>Do you provide computer repair services?</summary><p>Yes. Contact us for computer and laptop diagnosis and repair assistance.</p></details>
+  <details class="faq-item"><summary>Is inspection free?</summary><p>Inspection at our place is free. Home visit inspection is ₹199. Repair charges are separate and will be quoted after inspection.</p></details>
+  <details class="faq-item"><summary>Do you provide remote IT support?</summary><p>Yes. Contact us on WhatsApp with your issue to discuss remote support availability.</p></details>
+  <details class="faq-item"><summary>Will repair work start without my approval?</summary><p>No. Repair charges will be shared after inspection. Repair work will begin only after your approval.</p></details>
+  <details class="faq-item"><summary>How can I book a technician?</summary><p>Fill in the Book a Technician form on this website. Your request will open in WhatsApp so you can send it to us.</p></details>
+  <details class="faq-item"><summary>How can I contact Ayaan Prime Solutions?</summary><p>You can contact us through WhatsApp or the phone number provided in the Contact section.</p></details>
  </div>
 </section>
-
 <section class="contact-section" id="contact">
- <div class="contact-heading">
-  <h2>Contact AYAAN PRIME SOLUTIONS</h2>
-  <p>Need help with a computer, laptop or IT service?<br>Get in touch with us. We are happy to assist you.</p>
- </div>
+ <div class="contact-heading"><h2>Contact AYAAN PRIME SOLUTIONS</h2><p>Need help with a computer, laptop or IT service?<br>Get in touch with us. We are happy to assist you.</p></div>
  <div class="contact-cards">
-  <div class="contact-card">
-   <div class="contact-icon whatsapp-icon">💬</div>
-   <h3>WhatsApp Us</h3>
-   <p>Have a question about our IT services? Send us a WhatsApp message for assistance.</p>
-   <a class="contact-action whatsapp-action" href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20have%20an%20IT%20service%20enquiry." target="_blank" rel="noopener">Chat on WhatsApp</a>
-  </div>
-  <div class="contact-card">
-   <div class="contact-icon call-icon">📞</div>
-   <h3>Call Us</h3>
-   <p>Want to speak with us directly? Tap below to make a call for your enquiry.</p>
-   <a class="contact-action call-action" href="tel:+919990848975">Call Now</a>
-  </div>
+  <div class="contact-card"><div class="contact-icon whatsapp-icon">💬</div><h3>WhatsApp Us</h3><p>Have a question about our IT services? Send us a WhatsApp message for assistance.</p><a class="contact-action whatsapp-action" href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20have%20an%20IT%20service%20enquiry." target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+  <div class="contact-card"><div class="contact-icon call-icon">📞</div><h3>Call Us</h3><p>Want to speak with us directly? Tap below to make a call for your enquiry.</p><a class="contact-action call-action" href="tel:+919990848975">Call Now</a></div>
  </div>
  <p class="contact-note">AYAAN PRIME SOLUTIONS · Your Trusted IT Partner</p>
 </section>
-
 <footer>
  <img src="https://raw.githubusercontent.com/technicalaiayaan/My-online-store-/main/aps-logo-new.png" alt="Ayaan Prime Solutions Logo" class="logo" style="margin:0 auto 12px">
- <h3>Ayaan Prime Solutions</h3>
- <p>Your Trusted Computer & IT Services Partner</p>
- <p>Computer Repair · Laptop Support · Software Installation · Remote IT Support</p>
+ <h3>Ayaan Prime Solutions</h3><p>Your Trusted Computer & IT Services Partner</p><p>Computer Repair · Laptop Support · Software Installation · Remote IT Support</p>
  <a href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS%2C%20I%20want%20to%20know%20about%20your%20IT%20services." target="_blank" rel="noopener">Contact Us on WhatsApp</a>
-
-<p>
-<a href="https://g.page/r/CSB8fmnNk_LSEBM/review"
-target="_blank" rel="noopener">
-⭐ Write a Google Review
-</a>
-</p>
+ <p><a href="https://g.page/r/CSB8fmnNk_LSEBM/review" target="_blank" rel="noopener">⭐ Write a Google Review</a></p>
  <div class="footer-bottom">© 2026 AYAAN PRIME SOLUTIONS. All Rights Reserved.</div>
 </footer>
-
 <a class="whatsapp-float" href="https://wa.me/919990848975?text=Hello%20AYAAN%20PRIME%20SOLUTIONS" target="_blank" rel="noopener">WhatsApp</a>
-
 <script>
 "use strict";
-
 const SUPABASE_URL = "https://zsgwrwwvcbvxkqrexkfu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
 const WHATSAPP_NUMBER = "919990848975";
-
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 let allServices = [];
-
 function escapeHTML(value) {
- return String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
+ return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
 function safeImage(url) {
- try {
-  const parsed = new URL(url);
-  if(parsed.protocol === "https:" || parsed.protocol === "http:") {
-   return escapeHTML(parsed.href);
-  }
- } catch(e) {}
+ try { const parsed = new URL(url); if(parsed.protocol === "https:" || parsed.protocol === "http:") return escapeHTML(parsed.href); } catch(e) {}
  return "https://placehold.co/400x300?text=IT+Service";
 }
-
-function money(value) {
- return Number(value || 0).toLocaleString("en-IN",{maximumFractionDigits:2});
-}
-
+function money(value) { return Number(value || 0).toLocaleString("en-IN",{maximumFractionDigits:2}); }
 async function loadServices() {
  const box = document.getElementById("serviceList");
  box.innerHTML = '<p class="empty">Loading IT services...</p>';
-
- const {data,error} = await db
-  .from("products")
-  .select("*")
-  .order("id",{ascending:false});
-
- if(error) {
-  box.innerHTML = '<p class="empty">Services load nahi ho rahi hain. Please try again or contact us on WhatsApp.</p>';
-  console.error("Supabase services error:",error);
-  return;
- }
-
- // Only show records marked as services.
- // Existing product records are not deleted or changed.
- allServices = (data || []).filter(item =>
-  String(item.item_type || "").trim().toLowerCase() === "service"
- );
-
- buildCategoryFilter();
- filterServices();
+ const {data,error} = await db.from("products").select("*").order("id",{ascending:false});
+ if(error) { box.innerHTML = '<p class="empty">Services load nahi ho rahi hain. Please try again or contact us on WhatsApp.</p>'; console.error("Supabase services error:",error); return; }
+ allServices = (data || []).filter(item => String(item.item_type || "").trim().toLowerCase() === "service");
+ buildCategoryFilter(); filterServices();
 }
-
 function buildCategoryFilter() {
- const select = document.getElementById("categoryFilter");
- const previous = select.value;
-
- const categories = [
-  ...new Set(
-   allServices
-    .map(item => String(item.category || "").trim())
-    .filter(Boolean)
-  )
- ];
-
- select.innerHTML =
-  '<option value="">All Services</option>' +
-  categories.map(category =>
-   `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
-  ).join("");
-
- if(categories.includes(previous)) {
-  select.value = previous;
- }
+ const select = document.getElementById("categoryFilter"); const previous = select.value;
+ const categories = [...new Set(allServices.map(item => String(item.category || "").trim()).filter(Boolean))];
+ select.innerHTML = '<option value="">All Services</option>' + categories.map(category => `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`).join("");
+ if(categories.includes(previous)) select.value = previous;
 }
-
 function showServices(items) {
  const box = document.getElementById("serviceList");
-
- if(!items.length) {
-  box.innerHTML = '<p class="empty">No services found. Please contact us on WhatsApp for assistance.</p>';
-  return;
- }
-
+ if(!items.length) { box.innerHTML = '<p class="empty">No services found. Please contact us on WhatsApp for assistance.</p>'; return; }
  box.innerHTML = items.map(service => {
   const name = service.name || service.title || "IT Service";
   const description = service.description || "Contact us for more details about this service.";
-  const message =
-   "Hello Ayaan Prime Solutions, I want to enquire about your service: " +
-   name + ". Please share more details.";
-
-  return `
-   <div class="card">
-    <img src="${safeImage(service.image_url)}"
-         alt="${escapeHTML(name)}"
-         loading="lazy"
-         onerror="this.src='https://placehold.co/400x300?text=IT+Service'">
-
-    <span class="category">${escapeHTML(service.category || "IT Services")}</span>
-
-    <h3>${escapeHTML(name)}</h3>
-
-    <p class="description">${escapeHTML(description)}</p>
-
-    <div class="price">₹${money(service.price)}</div>
-
-    <a class="enquire-btn"
-       href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}"
-       target="_blank"
-       rel="noopener">
-       Enquire on WhatsApp
-    </a>
-   </div>
-  `;
+  const message = "Hello Ayaan Prime Solutions, I want to enquire about your service: " + name + ". Please share more details.";
+  return `<div class="card"><img src="${safeImage(service.image_url)}" alt="${escapeHTML(name)}" loading="lazy" onerror="this.src='https://placehold.co/400x300?text=IT+Service'"><span class="category">${escapeHTML(service.category || "IT Services")}</span><h3>${escapeHTML(name)}</h3><p class="description">${escapeHTML(description)}</p><div class="price">₹${money(service.price)}</div><a class="enquire-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">Enquire on WhatsApp</a></div>`;
  }).join("");
 }
-
 function filterServices() {
  const query = document.getElementById("search").value.toLowerCase().trim();
  const category = document.getElementById("categoryFilter").value.toLowerCase();
-
  const filtered = allServices.filter(service => {
-  const text = [
-   service.name,
-   service.title,
-   service.category,
-   service.description
-  ].join(" ").toLowerCase();
-
-  return text.includes(query) &&
-   (!category || String(service.category || "").toLowerCase() === category);
+  const text = [service.name,service.title,service.category,service.description].join(" ").toLowerCase();
+  return text.includes(query) && (!category || String(service.category || "").toLowerCase() === category);
  });
-
  showServices(filtered);
 }
-
 document.getElementById("bookingForm").addEventListener("submit",function(e) {
  e.preventDefault();
-
  const name = document.getElementById("bookingName").value.trim();
  const phone = document.getElementById("bookingPhone").value.trim();
  const device = document.getElementById("bookingDevice").value;
@@ -567,52 +322,19 @@ document.getElementById("bookingForm").addEventListener("submit",function(e) {
  const date = document.getElementById("bookingDate").value || "Not specified";
  const time = document.getElementById("bookingTime").value || "Not specified";
  const address = document.getElementById("bookingAddress").value.trim();
-
- if(mode === "Home Visit" && !address) {
-  alert("Please enter your address for a Home Visit request.");
-  return;
- }
-
- const message =
-  "Hello Ayaan Prime Solutions, I want to request a technician booking.\n\n" +
-  "Name: " + name + "\n" +
-  "Mobile: " + phone + "\n" +
-  "Device: " + device + "\n" +
-  "Service: " + mode + "\n" +
-  "Problem: " + issue + "\n" +
-  "Preferred Date: " + date + "\n" +
-  "Preferred Time: " + time + "\n" +
-  "Address: " + (address || "Not applicable");
-
- window.open(
-  "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
-  "_blank",
-  "noopener"
- );
+ if(mode === "Home Visit" && !address) { alert("Please enter your address for a Home Visit request."); return; }
+ const message = "Hello Ayaan Prime Solutions, I want to request a technician booking.\n\n" + "Name: " + name + "\n" + "Mobile: " + phone + "\n" + "Device: " + device + "\n" + "Service: " + mode + "\n" + "Problem: " + issue + "\n" + "Preferred Date: " + date + "\n" + "Preferred Time: " + time + "\n" + "Address: " + (address || "Not applicable");
+ window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),"_blank","noopener");
 });
-
 document.getElementById("feedbackForm").addEventListener("submit",function(e) {
  e.preventDefault();
-
  const name = document.getElementById("feedbackName").value.trim();
  const rating = document.getElementById("feedbackRating").value;
  const feedback = document.getElementById("feedbackText").value.trim();
-
- const message =
-  "Hello Ayaan Prime Solutions, I want to share my feedback.\n\n" +
-  "Name: " + name + "\n" +
-  "Rating: " + rating + "\n" +
-  "Feedback: " + feedback;
-
- window.open(
-  "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
-  "_blank",
-  "noopener"
- );
+ const message = "Hello Ayaan Prime Solutions, I want to share my feedback.\n\n" + "Name: " + name + "\n" + "Rating: " + rating + "\n" + "Feedback: " + feedback;
+ window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),"_blank","noopener");
 });
-
 loadServices();
 </script>
-
 </body>
 </html>
