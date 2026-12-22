@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,7 +93,6 @@ nav a:hover{color:#A8DFFF}
 
 .service-icon-badge{width:34px;height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;align-self:center;margin:-22px auto 2px;position:relative;z-index:2;border-radius:50%;background:radial-gradient(circle at 32% 25%,#39d8ff 0%,#0878ed 42%,#063d9b 100%);border:2px solid #45cfff;box-shadow:0 0 0 4px #0878ed22,inset 0 2px 6px #ffffff55,0 0 14px #00baff88}
 .service-icon-badge svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #001b55)}
-.card .category{margin-top:7px}
 
 @media(max-width:550px){
  .service-icon-badge{width:34px;height:34px;flex-basis:34px;margin-top:-14px}
@@ -329,7 +329,9 @@ button:hover,.primary-btn:hover,.header-actions a:hover,.enquire-btn:hover,.feat
 
   <h3>Computer & Laptop Repair Service</h3>
   <p>Get professional assistance for computer and laptop problems, diagnosis and repair. Bring your device to us or request a home visit.</p>
-  <div class="repair-price">Repair Charges: After Inspection</div>
+
+  <div class="repair-price">Home Visit Inspection: ₹199</div>
+  <p>Inspection at our place is FREE. Repair charges are quoted separately after inspection and customer approval.</p>
 
   <div class="repair-options">
    <div class="repair-option">
@@ -505,7 +507,12 @@ button:hover,.primary-btn:hover,.header-actions a:hover,.enquire-btn:hover,.feat
 
   <details class="faq-item">
    <summary>Do you install and troubleshoot printers?</summary>
-   <p>Yes. We can help with printer and scanner setup, connectivity and common troubleshooting.</p>
+   <p>Yes. We can help with printer and scanner setup, connectivity and common troubleshooting. Printer support starts at ₹299. Parts and consumables, if required, are charged separately.</p>
+  </details>
+
+  <details class="faq-item">
+   <summary>What are the starting prices for software and hardware support?</summary>
+   <p>Basic software installation and driver installation/configuration start at ₹199. Hardware installation and RAM/SSD upgrade labour start at ₹299. Hardware parts and paid software licences are extra. Final charges depend on the work and device.</p>
   </details>
 
   <details class="faq-item">
@@ -579,8 +586,8 @@ const APPROVED_SERVICES = [
  {
   name:"Computer & Laptop Repair / Home Visit Inspection",
   category:"Computer Services",
-  description:"Professional diagnosis and repair assistance for desktop computers and laptops. FREE inspection at our place. Home visit inspection is ₹199. Repair charges are shared after inspection and approval.",
-  priceLabel:"After Inspection",
+  description:"Professional diagnosis and repair assistance for desktop computers and laptops. Inspection at our place is FREE. Home visit inspection is ₹199. Repair charges are quoted separately after inspection and customer approval.",
+  priceLabel:"Home Visit Inspection ₹199",
   price:0,
   keywords:/computer.*repair|laptop.*repair|home visit inspection|computer repair|laptop repair/i
  },
@@ -595,8 +602,8 @@ const APPROVED_SERVICES = [
  {
   name:"Software, Hardware Installation & Upgrade Support",
   category:"Computer Services",
-  description:"Professional software and hardware installation, configuration and upgrade services for desktop computers and laptops. Includes supported software installation, hardware component upgrades, device setup, driver installation and basic troubleshooting to improve system performance.",
-  priceLabel:"Request a Quote",
+  description:"Basic software installation starts at ₹199. Driver installation and configuration starts at ₹199. Hardware installation starts at ₹299. RAM and SSD upgrade labour starts at ₹299. Hardware parts and paid software licences are extra. Final charges depend on the work and device.",
+  priceLabel:"Starting ₹199",
   price:0,
   keywords:/software installation|software support|hardware.*software|hardware.*upgrade|desktop.*laptop|desktops?\/laptops?/i
  },
@@ -627,8 +634,8 @@ const APPROVED_SERVICES = [
  {
   name:"Printer & Peripheral Support",
   category:"Printer & Peripheral Support",
-  description:"Printer and scanner installation, device connectivity, peripheral setup and common troubleshooting for home and office use.",
-  priceLabel:"Request a Quote",
+  description:"Printer and scanner installation, device connectivity, peripheral setup and common troubleshooting for home and office use. Service starts at ₹299. Parts and consumables, if required, are charged separately.",
+  priceLabel:"Starting ₹299",
   price:0,
   keywords:/printer|peripheral|scanner/i
  },
@@ -674,8 +681,8 @@ function money(value) {
  return Number(value || 0).toLocaleString("en-IN",{maximumFractionDigits:2});
 }
 
-/* Match old Supabase service records to the approved final 8 services.
-   Old database records are not deleted or modified. */
+/* Match database records to the approved customer-facing service list.
+   Customer-facing prices and descriptions are controlled by this website list. */
 function prepareApprovedServices() {
  allServices = APPROVED_SERVICES.map(approved => {
   const matches = databaseServices.filter(item =>
@@ -687,12 +694,10 @@ function prepareApprovedServices() {
   if(matches.length) {
    selected = matches[0];
 
-   /* If old duplicate Windows entries exist, prefer the ₹499 record. */
    if(approved.name === "Windows Installation & Formatting") {
     selected = matches.find(item => Number(item.price) === 499) || selected;
    }
 
-   /* Prefer the newest matching record when no special price rule applies. */
    if(matches.length > 1 && approved.name !== "Windows Installation & Formatting") {
     selected = matches[0];
    }
@@ -706,6 +711,7 @@ function prepareApprovedServices() {
    description:approved.description,
    image_url:selected?.image_url || "",
    price:approved.price,
+   priceLabel:approved.priceLabel,
    item_type:"service"
   };
  });
@@ -813,13 +819,16 @@ function showServices(items) {
   const message =
    "Hello Ayaan Prime Solutions, I want to enquire about your service: " +
    name +
-   ". Please share more details.";
+   ". Please share more details and confirm the final charges.";
 
   const priceLabel = service.price > 0
    ? `₹${money(service.price)}`
    : service.priceLabel || "Request a Quote";
 
-  const buttonLabel = service.price > 0
+  const isStartingPrice = String(service.priceLabel || "").toLowerCase().startsWith("starting");
+  const isInspectionPrice = String(service.priceLabel || "").toLowerCase().includes("home visit inspection");
+
+  const buttonLabel = service.price > 0 || isStartingPrice || isInspectionPrice
    ? "Enquire on WhatsApp"
    : "Request a Quote";
 
