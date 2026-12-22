@@ -3,31 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AYAAN PRIME SOLUTIONS | Professional IT Services</title>
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/technicalaiayaan/My-online-store-/main/aps-logo-google.png">
-<meta name="description" content="Ayaan Prime Solutions provides computer repair, laptop repair, Windows installation, software installation and remote IT support.">
+<title>Ayaan Prime Solutions | Computer Repair, IT Support & Business IT Services</title>
+<link rel="icon" type="image/png" href="https://technicalaiayaan.github.io/My-online-store-/aps-logo-google.png">
+<link rel="apple-touch-icon" href="https://technicalaiayaan.github.io/My-online-store-/aps-logo-google.png">
+<link rel="canonical" href="https://technicalaiayaan.github.io/My-online-store-/">
+<meta name="description" content="Ayaan Prime Solutions offers computer and laptop repair, Windows and software installation, remote IT support, networking, printer support and office IT setup for individuals and businesses.">
 <meta name="theme-color" content="#071426">
 <meta name="google-site-verification" content="x3HnEW9e9QWmuA_qNgNKOwmguqMzIhh3fbVinRlnMWc" />
 <meta property="og:title" content="Ayaan Prime Solutions | Professional IT Services">
-<meta property="og:description" content="Reliable computer repair, laptop support and professional IT services.">
+<meta property="og:description" content="Reliable computer repair, laptop support, remote IT support and business IT solutions.">
+<meta property="og:image" content="https://technicalaiayaan.github.io/My-online-store-/aps-logo-google.png">
 <meta property="og:url" content="https://technicalaiayaan.github.io/My-online-store-/">
-
-<meta property="og:image" content="https://raw.githubusercontent.com/technicalaiayaan/My-online-store-/main/aps-logo-new.png">
-<meta property="og:image:alt" content="Ayaan Prime Solutions Logo">
-
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ayaan Prime Solutions | Professional IT Services">
+<meta name="twitter:description" content="Computer repair, remote IT support and business IT solutions.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ComputerRepair",
   "name": "Ayaan Prime Solutions",
   "url": "https://technicalaiayaan.github.io/My-online-store-/",
-  "logo": {
-    "@type": "ImageObject",
-    "url": "https://raw.githubusercontent.com/technicalaiayaan/My-online-store-/main/aps-logo-google.png"
-  }
+  "logo": "https://technicalaiayaan.github.io/My-online-store-/aps-logo-google.png",
+  "telephone": "+919990848975",
+  "description": "Computer and laptop repair, Windows and software installation, remote IT support, networking, printer support and office IT setup."
 }
 </script>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -100,6 +101,8 @@ nav a:hover{color:#A8DFFF}
 .feature-form label{display:block;margin:14px 0 6px;color:#202631;font-size:13px;font-weight:bold}
 .feature-form input,.feature-form textarea,.feature-form select{width:100%;padding:13px;border:1px solid #C9D6E2;border-radius:9px;font-size:14px;background:#F8FAFC}
 .feature-form textarea{min-height:90px;resize:vertical}
+.conditional-field[hidden]{display:none!important}
+.form-hint{font-size:12px;line-height:1.6;color:#71809a;background:#0B3552;padding:12px;border-radius:9px;border:1px solid #17608A}
 .feature-submit{width:100%;padding:14px;margin-top:17px;background:#176BFF;color:white;border:0;border-radius:9px;font-weight:bold}
 .feature-submit:hover{background:#1254C7}
 .faq-item{background:white;border:1px solid #DCE5ED;border-radius:10px;padding:15px;margin:10px 0}
@@ -205,7 +208,7 @@ button:hover,.primary-btn:hover,.header-actions a:hover,.enquire-btn:hover,.feat
  <div class="benefit"><div class="benefit-icon">🛒</div><strong>Open for Orders</strong><span>Online & Home Service Available</span></div>
 </section>
 <section id="services">
- <div class="section-heading"><h2>Our Professional IT Services</h2><p>Reliable support for your computer and technology needs.</p></div>
+ <div class="section-heading"><h2>Our Professional IT Services</h2><p>Reliable support for individuals, professionals and businesses.</p></div>
  <div class="service-intro">Explore our available IT services below. Select a service to enquire directly on WhatsApp. Our team will help you with the next steps.</div>
  <div class="shop-tools">
   <input class="search" id="search" placeholder="🔍 Search IT services..." oninput="filterServices()">
@@ -226,16 +229,21 @@ button:hover,.primary-btn:hover,.header-actions a:hover,.enquire-btn:hover,.feat
  </div>
 </section>
 <section class="feature-section" id="booking">
- <div class="feature-panel"><h2>Book a Technician</h2><p>Request Home Visit or Remote IT Support from Ayaan Prime Solutions. We will contact you to discuss availability.</p>
+ <div class="feature-panel"><h2>Book a Technician</h2><p>Individuals and businesses can request home visits, office visits, remote support or a custom IT service quotation.</p>
   <form class="feature-form" id="bookingForm">
+   <label>Customer Type</label><select id="bookingCustomerType" required><option value="Individual">Individual</option><option value="Business">Business / Company</option></select>
+   <div id="companyField" class="conditional-field" hidden><label>Company Name</label><input id="bookingCompany" maxlength="150" placeholder="Enter company / organisation name"></div>
    <label>Your Name</label><input id="bookingName" required maxlength="100" placeholder="Enter your name">
    <label>Mobile Number</label><input id="bookingPhone" type="tel" required maxlength="20" placeholder="Your mobile number">
-   <label>Device</label><select id="bookingDevice" required><option value="">Select device</option><option>Desktop Computer</option><option>Laptop</option><option>Printer</option><option>Other</option></select>
-   <label>Service Type</label><select id="bookingMode" required><option value="">Select service</option><option>Home Visit</option><option>Remote Support</option></select>
-   <label>Problem Description</label><textarea id="bookingIssue" required maxlength="1000" placeholder="Describe your computer problem"></textarea>
+   <label>Device / Equipment</label><select id="bookingDevice" required><option value="">Select device / equipment</option><option>Desktop Computer</option><option>Laptop</option><option>Printer / Scanner</option><option>Network / Router / Wi-Fi</option><option>Multiple Devices</option><option>Other</option></select>
+   <label>Number of Devices</label><input id="bookingDeviceCount" type="number" min="1" max="500" value="1" required>
+   <label>Required Service</label><select id="bookingService" required><option value="">Select required service</option><option>Computer & Laptop Repair</option><option>Home Visit Inspection</option><option>Antivirus Installation & Support</option><option>Remote IT Support</option><option>Computer Formatting</option><option>Software Installation</option><option>Windows Installation</option><option>Networking Solutions</option><option>Printer & Peripheral Support</option><option>Office IT Setup</option><option>Other / Not Sure</option></select>
+   <label>Service Mode</label><select id="bookingMode" required><option value="">Select service mode</option><option>Home Visit</option><option>Office Visit</option><option>Remote Support</option><option>Drop-off / At Our Place</option></select>
+   <label>Problem / Requirement Description</label><textarea id="bookingIssue" required maxlength="1000" placeholder="Describe the issue or your business IT requirements"></textarea>
    <label>Preferred Date</label><input id="bookingDate" type="date">
    <label>Preferred Time</label><input id="bookingTime" type="time">
-   <label>Address (for Home Visit)</label><textarea id="bookingAddress" maxlength="500" placeholder="Enter your address if you need a home visit"></textarea>
+   <label>Address (for Home Visit / Office Visit)</label><textarea id="bookingAddress" maxlength="500" placeholder="Enter your home or office address"></textarea>
+   <p class="form-hint">Inspection at our place is FREE. Home visit inspection is ₹199. Repair and custom business service charges are quoted separately after understanding the requirement. No repair work starts without your approval.</p>
    <button class="feature-submit" type="submit">Send Booking Request on WhatsApp</button>
   </form>
  </div>
@@ -261,6 +269,12 @@ button:hover,.primary-btn:hover,.header-actions a:hover,.enquire-btn:hover,.feat
   <details class="faq-item"><summary>Do you provide remote IT support?</summary><p>Yes. Contact us on WhatsApp with your issue to discuss remote support availability.</p></details>
   <details class="faq-item"><summary>Will repair work start without my approval?</summary><p>No. Repair charges will be shared after inspection. Repair work will begin only after your approval.</p></details>
   <details class="faq-item"><summary>How can I book a technician?</summary><p>Fill in the Book a Technician form on this website. Your request will open in WhatsApp so you can send it to us.</p></details>
+  <details class="faq-item"><summary>Do you provide IT support to companies and offices?</summary><p>Yes. We assist individuals, small businesses and offices with computer support, networking, printer and peripheral support, and office IT setup.</p></details>
+  <details class="faq-item"><summary>Can you support multiple computers at one office?</summary><p>Yes. Mention the number of computers or devices in the booking form. We will review your requirements and share a suitable quotation.</p></details>
+  <details class="faq-item"><summary>Do you provide networking and Wi-Fi support?</summary><p>Yes. Networking Solutions include LAN, router, Wi-Fi connectivity and network troubleshooting.</p></details>
+  <details class="faq-item"><summary>Do you install and troubleshoot printers?</summary><p>Yes. We can help with printer and scanner setup, connectivity and common troubleshooting.</p></details>
+  <details class="faq-item"><summary>How are business IT service charges decided?</summary><p>Charges depend on the number of devices, work required and service location. Contact us for a custom quotation.</p></details>
+  <details class="faq-item"><summary>What if a service does not show a fixed price?</summary><p>Some repairs and business services require inspection or understanding your requirements first. Use Request a Quote or contact us on WhatsApp.</p></details>
   <details class="faq-item"><summary>How can I contact Ayaan Prime Solutions?</summary><p>You can contact us through WhatsApp or the phone number provided in the Contact section.</p></details>
  </div>
 </section>
@@ -316,7 +330,9 @@ function showServices(items) {
   const name = service.name || service.title || "IT Service";
   const description = service.description || "Contact us for more details about this service.";
   const message = "Hello Ayaan Prime Solutions, I want to enquire about your service: " + name + ". Please share more details.";
-  return `<div class="card"><img src="${safeImage(service.image_url)}" alt="${escapeHTML(name)}" loading="lazy" onerror="this.src='https://placehold.co/400x300?text=IT+Service'"><span class="category">${escapeHTML(service.category || "IT Services")}</span><h3>${escapeHTML(name)}</h3><p class="description">${escapeHTML(description)}</p><div class="price">₹${money(service.price)}</div><a class="enquire-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">Enquire on WhatsApp</a></div>`;
+  const priceValue = Number(service.price || 0);
+  const priceLabel = priceValue > 0 ? `₹${money(priceValue)}` : (/(repair|inspection)/i.test(name) ? "After Inspection" : "Request a Quote");
+  return `<div class="card"><img src="${safeImage(service.image_url)}" alt="${escapeHTML(name)}" loading="lazy" onerror="this.src='https://placehold.co/400x300?text=IT+Service'"><span class="category">${escapeHTML(service.category || "IT Services")}</span><h3>${escapeHTML(name)}</h3><p class="description">${escapeHTML(description)}</p><div class="price">${priceLabel}</div><a class="enquire-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">${priceValue > 0 ? "Enquire on WhatsApp" : "Request a Quote"}</a></div>`;
  }).join("");
 }
 function filterServices() {
@@ -328,18 +344,34 @@ function filterServices() {
  });
  showServices(filtered);
 }
+const customerTypeSelect = document.getElementById("bookingCustomerType");
+const companyField = document.getElementById("companyField");
+customerTypeSelect.addEventListener("change",function(){
+ const isBusiness = this.value === "Business";
+ companyField.hidden = !isBusiness;
+ document.getElementById("bookingCompany").required = isBusiness;
+});
 document.getElementById("bookingForm").addEventListener("submit",function(e) {
  e.preventDefault();
+ const customerType = document.getElementById("bookingCustomerType").value;
+ const company = document.getElementById("bookingCompany").value.trim();
  const name = document.getElementById("bookingName").value.trim();
  const phone = document.getElementById("bookingPhone").value.trim();
  const device = document.getElementById("bookingDevice").value;
+ const deviceCount = document.getElementById("bookingDeviceCount").value;
+ const service = document.getElementById("bookingService").value;
  const mode = document.getElementById("bookingMode").value;
  const issue = document.getElementById("bookingIssue").value.trim();
  const date = document.getElementById("bookingDate").value || "Not specified";
  const time = document.getElementById("bookingTime").value || "Not specified";
  const address = document.getElementById("bookingAddress").value.trim();
- if(mode === "Home Visit" && !address) { alert("Please enter your address for a Home Visit request."); return; }
- const message = "Hello Ayaan Prime Solutions, I want to request a technician booking.\n\n" + "Name: " + name + "\n" + "Mobile: " + phone + "\n" + "Device: " + device + "\n" + "Service: " + mode + "\n" + "Problem: " + issue + "\n" + "Preferred Date: " + date + "\n" + "Preferred Time: " + time + "\n" + "Address: " + (address || "Not applicable");
+ if(customerType === "Business" && !company) { alert("Please enter your company name."); return; }
+ if((mode === "Home Visit" || mode === "Office Visit") && !address) { alert("Please enter the address for your visit request."); return; }
+ const message = "Hello Ayaan Prime Solutions, I want to request a service booking / quotation.\n\n" +
+  "Customer Type: " + customerType + "\n" +
+  (customerType === "Business" ? "Company Name: " + company + "\n" : "") +
+  "Contact Person: " + name + "\nMobile: " + phone + "\nDevice / Equipment: " + device + "\nNumber of Devices: " + deviceCount + "\nRequired Service: " + service + "\nService Mode: " + mode + "\nRequirement: " + issue + "\nPreferred Date: " + date + "\nPreferred Time: " + time + "\nAddress: " + (address || "Not applicable") +
+  "\n\nPlease contact me with availability and pricing / quotation. ";
  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),"_blank","noopener");
 });
 document.getElementById("feedbackForm").addEventListener("submit",function(e) {
