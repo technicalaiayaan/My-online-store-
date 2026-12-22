@@ -102,7 +102,7 @@ Pending Orders
 
 <input id="name" placeholder="Product / Service Name">
 <textarea id="description" placeholder="Description"></textarea>
-<input id="price" type="number" placeholder="Price">
+<input id="price" type="number" min="0" step="0.01" placeholder="Price (Leave blank for Office IT Setup)">
 <input id="category" placeholder="Category">
 <input id="image_url" placeholder="Image URL (optional)">
 <input id="stock" type="number" placeholder="Stock Quantity">
@@ -140,6 +140,13 @@ const ORDER_STATUSES = [
 
 function money(value){
 return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function displayPrice(item){
+if(item.price===null || item.price===""){
+return "Request a Quote";
+}
+return money(item.price);
 }
 
 function addText(parent,tag,text,className){
@@ -296,11 +303,7 @@ const productName=product
 const line=document.createElement("div");
 line.className="order-line";
 
-addText(
-line,
-"div",
-productName
-);
+addText(line,"div",productName);
 
 addText(
 line,
@@ -377,15 +380,19 @@ list.appendChild(card);
 
 // PRODUCT FORM
 function getFormData(){
+
+const priceValue=document.getElementById("price").value.trim();
+
 return {
 name:document.getElementById("name").value.trim(),
 description:document.getElementById("description").value.trim(),
-price:Number(document.getElementById("price").value),
+price:priceValue===""?null:Number(priceValue),
 category:document.getElementById("category").value.trim(),
 image_url:document.getElementById("image_url").value.trim(),
 stock:Number(document.getElementById("stock").value || 0),
 item_type:document.getElementById("item_type").value
 };
+
 }
 
 function clearForm(){
@@ -407,13 +414,28 @@ document.getElementById("msg").innerText="";
 
 }
 
+// SAVE PRODUCT / SERVICE
 async function saveItem(){
 
 const item=getFormData();
 const msg=document.getElementById("msg");
 
-if(!item.name || !item.price){
-msg.innerText="Please enter name and price.";
+const isQuoteService =
+item.item_type==="service" &&
+item.name.toLowerCase()==="office it setup";
+
+if(!item.name){
+msg.innerText="Please enter product or service name.";
+return;
+}
+
+if(item.price===null && !isQuoteService){
+msg.innerText="Please enter price for this product or service.";
+return;
+}
+
+if(item.price!==null && (!Number.isFinite(item.price) || item.price<0)){
+msg.innerText="Please enter a valid price.";
 return;
 }
 
@@ -478,7 +500,7 @@ div,
 addText(
 div,
 "p",
-money(item.price)+" | "+(item.category || "")
+displayPrice(item)+" | "+(item.category || "")
 );
 
 const editBtn=document.createElement("button");
@@ -505,7 +527,7 @@ editingId=item.id;
 
 document.getElementById("name").value=item.name || "";
 document.getElementById("description").value=item.description || "";
-document.getElementById("price").value=item.price || "";
+document.getElementById("price").value=item.price ?? "";
 document.getElementById("category").value=item.category || "";
 document.getElementById("image_url").value=item.image_url || "";
 document.getElementById("stock").value=item.stock || 0;
