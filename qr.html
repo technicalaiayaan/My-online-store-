@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayaan Prime Solutions — Quick Connect</title>
+  <style>
+    :root {
+      --bg: #050b12;
+      --card: #0b1622;
+      --cyan: #18e6ff;
+      --cyan-soft: rgba(24, 230, 255, 0.16);
+      --text: #eef9ff;
+      --muted: #8fb4c9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(24, 230, 255, 0.14), transparent 55%),
+        var(--bg);
+    }
+    .box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid rgba(24, 230, 255, 0.35);
+      border-radius: 18px;
+      padding: 26px 20px;
+      box-shadow: 0 0 32px rgba(24, 230, 255, 0.12);
+      text-align: center;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: 0.4px; }
+    p { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+    .btns { display: grid; gap: 12px; }
+    a.btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan);
+    }
+    a.btn.primary {
+      background: var(--cyan);
+      color: #031018;
+    }
+    .meta {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <h1>AYAAN PRIME SOLUTIONS</h1>
+    <p>Computer Repair · Windows Setup · Remote IT</p>
+    <div class="btns">
+      <a class="btn primary" href="tel:+919990848975">Call Now</a>
+      <a class="btn" href="https://wa.me/919990848975?text=Hi%20Ayaan%20Prime%20Solutions%2C%20I%20need%20IT%20support.">WhatsApp for Inquiry</a>
+      <a class="btn" href="https://technicalaiayaan.github.io/My-online-store-/">Visit Website</a>
+    </div>
+    <div class="meta">Home Visit ₹199 · Free Shop Inspection</div>
+  </main>
+</body>
+</html>
