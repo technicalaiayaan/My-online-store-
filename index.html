@@ -75,6 +75,12 @@ nav a:hover{color:#A8DFFF}
 .card{background:white;border:1px solid #DCE5ED;border-radius:15px;padding:16px;box-shadow:0 5px 18px #2026310A;transition:.2s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #20263117}
 .card img{width:100%;height:165px;object-fit:contain;background:#F4F6F8;border-radius:10px;padding:8px}
+
+/* Neon service icon badges inspired by the APS service artwork */
+.service-icon-badge{width:68px;height:68px;display:flex;align-items:center;justify-content:center;align-self:center;margin:-30px auto 2px;position:relative;z-index:2;border-radius:50%;background:radial-gradient(circle at 32% 25%,#39d8ff 0%,#0878ed 42%,#063d9b 100%);border:2px solid #45cfff;box-shadow:0 0 0 5px #0878ed22,inset 0 2px 8px #ffffff55,0 0 18px #00baff88}
+.service-icon-badge svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #001b55)}
+.card .category{margin-top:7px}
+@media(max-width:550px){.service-icon-badge{width:58px;height:58px;margin-top:-25px}.service-icon-badge svg{width:29px;height:29px}}
 .category{display:inline-block;font-size:11px;color:#176BFF;background:#E2F3FF;padding:6px 9px;border-radius:20px;align-self:flex-start;margin-top:12px}
 .card h3{font-size:17px;color:#202631;margin:13px 0 8px}
 .description{color:#64748B;font-size:13px;line-height:1.6;flex:1;min-height:45px}
@@ -165,6 +171,7 @@ nav a:hover{color:#31E6FF!important;text-shadow:0 0 12px #00CFFF}
 .card:hover{transform:translateY(-5px);border-color:#1EA9D3!important;box-shadow:0 15px 35px #00101F,0 0 22px #00BFFF18!important}
 .empty{color:#8EABC3!important}
 .repair-inner{background:radial-gradient(circle at 100% 0,#12385A,#0A1A2D 60%)!important}
+.repair-icon-badge{margin:12px 0 14px;align-self:flex-start}
 .repair-option a,.whatsapp-action{background:linear-gradient(110deg,#087BFF,#00C8F0)!important;color:#001321!important}
 .repair-note{color:#8EABC3!important}
 .faq-item{background:#0B1B2D!important}
@@ -218,7 +225,7 @@ button:hover,.primary-btn:hover,.header-actions a:hover,.enquire-btn:hover,.feat
 </section>
 <section class="repair-card" id="repair">
  <div class="repair-inner">
-  <span class="repair-tag">💻 PROFESSIONAL IT SERVICE</span><h3>Computer & Laptop Repair Service</h3>
+  <span class="repair-tag">💻 PROFESSIONAL IT SERVICE</span><div class="service-icon-badge repair-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6.7 6.7L3 17l4 4 4.3-4.3A5 5 0 0 0 18 10l-3 3-4-4 3-3Z"/><path d="m15 5 4-2 2 2-2 4"/></svg></div><h3>Computer & Laptop Repair Service</h3>
   <p>Get professional assistance for computer and laptop problems, diagnosis and repair. Bring your device to us or request a home visit.</p>
   <div class="repair-price">Repair Charges: After Inspection</div>
   <div class="repair-options">
@@ -332,7 +339,20 @@ function showServices(items) {
   const message = "Hello Ayaan Prime Solutions, I want to enquire about your service: " + name + ". Please share more details.";
   const priceValue = Number(service.price || 0);
   const priceLabel = priceValue > 0 ? `₹${money(priceValue)}` : (/(repair|inspection)/i.test(name) ? "After Inspection" : "Request a Quote");
-  return `<div class="card"><img src="${safeImage(service.image_url)}" alt="${escapeHTML(name)}" loading="lazy" onerror="this.src='https://placehold.co/400x300?text=IT+Service'"><span class="category">${escapeHTML(service.category || "IT Services")}</span><h3>${escapeHTML(name)}</h3><p class="description">${escapeHTML(description)}</p><div class="price">${priceLabel}</div><a class="enquire-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">${priceValue > 0 ? "Enquire on WhatsApp" : "Request a Quote"}</a></div>`;
+  const n = name.toLowerCase();
+  let icon = '<rect x="5" y="6" width="14" height="11" rx="1.5"/><path d="M9 21h6M12 17v4M3 3l2 2m14-2-2 2"/>';
+  if(/home visit|home inspection/.test(n)) icon = '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>';
+  else if(/network|router|wi-?fi|lan/.test(n)) icon = '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M10.5 11.5 6.5 17M13.5 11.5l4 5.5M5 19h14"/>';
+  else if(/printer|scanner|peripheral/.test(n)) icon = '<path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-2M7 14h10v7H7zM17 11h.01"/>';
+  else if(/office|workstation|setup/.test(n)) icon = '<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4M7 8h10"/>';
+  else if(/remote|support|headset/.test(n)) icon = '<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H6a2 2 0 0 1-2-2v-4Zm16 0h-3v6h1a2 2 0 0 0 2-2v-4ZM12 21h3"/>';
+  else if(/antivirus|virus|security/.test(n)) icon = '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>';
+  else if(/windows|operating system|os/.test(n)) icon = '<path d="M3 5.5 10.5 4v7H3v-5.5ZM12 3.7 21 2v9h-9V3.7ZM3 13h7.5v7L3 18.5V13ZM12 13h9v9l-9-1.7V13Z"/>';
+  else if(/software|application|install/.test(n)) icon = '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>';
+  else if(/computer|laptop|desktop|format/.test(n)) icon = '<rect x="4" y="3" width="16" height="14" rx="1.5"/><path d="M2 21h20l-2-4H4l-2 4ZM9 7h6M9 11h6"/>';
+  else if(/inspection|repair|hardware/.test(n)) icon = '<path d="M14 6a5 5 0 0 0-6.7 6.7L3 17l4 4 4.3-4.3A5 5 0 0 0 18 10l-3 3-4-4 3-3Z"/><path d="m15 5 4-2 2 2-2 4"/>';
+  const iconMarkup = `<div class="service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></div>`;
+  return `<div class="card"><img src="${safeImage(service.image_url)}" alt="${escapeHTML(name)}" loading="lazy" onerror="this.src='https://placehold.co/400x300?text=IT+Service'">${iconMarkup}<span class="category">${escapeHTML(service.category || "IT Services")}</span><h3>${escapeHTML(name)}</h3><p class="description">${escapeHTML(description)}</p><div class="price">${priceLabel}</div><a class="enquire-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">${priceValue > 0 ? "Enquire on WhatsApp" : "Request a Quote"}</a></div>`;
  }).join("");
 }
 function filterServices() {
