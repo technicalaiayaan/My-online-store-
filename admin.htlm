@@ -4,56 +4,405 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ayaan Prime Solutions - Admin</title>
+<title>AYAAN PRIME SOLUTIONS | Admin Panel</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f5f9;color:#222}
-header{background:#111827;color:white;padding:20px}
-header h2{margin:0}
-.container{max-width:900px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
-input,button{width:100%;padding:13px;margin:7px 0;border-radius:7px;border:1px solid #ddd;font-size:16px}
-button{background:#2563eb;color:white;border:0;font-weight:bold}
-button:active{opacity:.8}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#eef2ff;padding:20px;border-radius:10px}
-.stat h3{margin:0 0 8px}
-.small{color:#666;font-size:13px}
-@media(max-width:550px){.grid{grid-template-columns:1fr}}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:linear-gradient(120deg,#101827,#183b68);color:white;padding:22px 16px}
+header h2{margin:0;font-size:23px;letter-spacing:1px}
+header p{margin:7px 0 0;color:#cbd5e1}
+.container{max-width:1050px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 18px #0f172a12}
+h3{margin-top:0}
+input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #d7deea;font-size:15px}
+textarea{min-height:75px;resize:vertical}
+button{background:#155eef;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+button.secondary{background:#334155}
+button.danger{background:#dc2626}
+button.edit{background:#0f766e}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#edf3ff;padding:18px;border-radius:10px}
+.stat h3{margin:0 0 8px;color:#1d4ed8}
+.stat p{font-size:27px;font-weight:bold;margin:0}
+.small{color:#64748b;font-size:13px}
+.item{border:1px solid #e2e8f0;padding:14px;border-radius:10px;margin:12px 0}
+.item img{width:75px;height:75px;object-fit:cover;border-radius:8px}
+.item-top{display:flex;gap:12px;align-items:center}
+.actions{display:flex;gap:8px}
+.actions button{flex:1}
+.hidden{display:none!important}
+#message{padding:10px;border-radius:8px;margin:10px 0;display:none}
+#message.error{display:block;background:#fee2e2;color:#991b1b}
+#message.success{display:block;background:#dcfce7;color:#166534}
+hr{border:0;border-top:1px solid #e5e7eb;margin:18px 0}
+@media(max-width:600px){.grid,.stats{grid-template-columns:1fr}.actions{flex-direction:column}}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>Ayaan Prime Solutions</h2>
-<p>Admin Dashboard</p>
+<h2>AYAAN PRIME SOLUTIONS</h2>
+<p>Professional Admin Control Panel</p>
 </header>
+
 <div class="container">
-<div class="card">
+
+<div id="message"></div>
+
+<!-- LOGIN -->
+<section class="card" id="loginSection">
 <h3>Admin Login</h3>
-<input type="email" placeholder="Admin Email">
-<input type="password" placeholder="Password">
-<button type="button">Login</button>
-<p class="small">Login connection will be added in the next step.</p>
-</div>
+<p class="small">Login with your registered Supabase Admin account.</p>
+<input type="email" id="email" placeholder="Admin Email" autocomplete="username">
+<input type="password" id="password" placeholder="Password" autocomplete="current-password">
+<button id="loginBtn" onclick="login()">Login to Dashboard</button>
+</section>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
 <div class="card">
-<h3>Dashboard Overview</h3>
+<div class="actions">
+<h3 style="margin:auto auto auto 0">Dashboard Overview</h3>
+<button class="secondary" style="width:auto;margin:0" onclick="logout()">Logout</button>
+</div>
+<hr>
+<div class="stats">
+<div class="stat">
+<h3>Total Products</h3>
+<p id="productCount">0</p>
+</div>
+<div class="stat">
+<h3>Total Orders</h3>
+<p id="orderCount">0</p>
+</div>
+</div>
+</div>
+
+<!-- ADD / EDIT PRODUCT -->
+<div class="card">
+<h3 id="formTitle">Add New Product / Service</h3>
+
+<input type="hidden" id="productId">
+
+<label>Product / Service Name</label>
+<input id="name" placeholder="Enter name">
+
+<label>Description</label>
+<textarea id="description" placeholder="Enter description"></textarea>
+
 <div class="grid">
-<div class="stat"><h3>Products</h3><p>0</p></div>
-<div class="stat"><h3>Orders</h3><p>0</p></div>
+<div>
+<label>Price (₹)</label>
+<input type="number" id="price" placeholder="Price" min="0">
+</div>
+<div>
+<label>Stock Quantity</label>
+<input type="number" id="stock" placeholder="Stock" min="0" value="0">
 </div>
 </div>
+
+<label>Category</label>
+<input id="category" placeholder="Example: Computer Services">
+
+<label>Image URL</label>
+<input id="image_url" placeholder="Paste direct image URL">
+
+<label>Item Type</label>
+<select id="item_type">
+<option value="service">Service</option>
+<option value="product">Product</option>
+</select>
+
+<button id="saveBtn" onclick="saveProduct()">Save Product / Service</button>
+<button class="secondary hidden" id="cancelBtn" onclick="resetForm()">Cancel Edit</button>
+</div>
+
+<!-- PRODUCTS -->
 <div class="card">
-<h3>Add New Product</h3>
-<input placeholder="Product Name">
-<input type="number" placeholder="Price">
-<input placeholder="Category">
-<input placeholder="Image URL">
-<button type="button">Add Product</button>
+<h3>Manage Products & Services</h3>
+<button class="secondary" onclick="loadProducts()">Refresh Products</button>
+<div id="productsList">Loading products...</div>
 </div>
+
+<!-- ORDERS -->
 <div class="card">
-<h3>Manage Orders</h3>
-<p>No orders loaded yet.</p>
+<h3>Customer Orders</h3>
+<button class="secondary" onclick="loadOrders()">Refresh Orders</button>
+<div id="ordersList">Loading orders...</div>
+</div>
+
 </div>
 </div>
+
+<script>
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://zsgwrwwvcbvxkqrexkfu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function showMessage(message,type="success"){
+ const box=document.getElementById("message");
+ box.textContent=message;
+ box.className=type;
+ box.style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+// LOGIN
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const btn=document.getElementById("loginBtn");
+
+ if(!email || !password){
+  showMessage("Please enter email and password.","error");
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="Logging in...";
+
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+
+ btn.disabled=false;
+ btn.textContent="Login to Dashboard";
+
+ if(error){
+  showMessage("Login failed: "+error.message,"error");
+  return;
+ }
+
+ await openDashboard();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("loginSection").classList.remove("hidden");
+ showMessage("You have been logged out.");
+}
+
+async function openDashboard(){
+ document.getElementById("loginSection").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ await loadProducts();
+ await loadOrders();
+}
+
+// CHECK EXISTING SESSION
+db.auth.getSession().then(async ({data})=>{
+ if(data.session){
+  await openDashboard();
+ }
+});
+
+// SAVE PRODUCT
+async function saveProduct(){
+ const id=document.getElementById("productId").value;
+
+ const product={
+  name:document.getElementById("name").value.trim(),
+  description:document.getElementById("description").value.trim(),
+  price:Number(document.getElementById("price").value),
+  stock:Number(document.getElementById("stock").value || 0),
+  category:document.getElementById("category").value.trim(),
+  image_url:document.getElementById("image_url").value.trim(),
+  item_type:document.getElementById("item_type").value
+ };
+
+ if(!product.name || !product.category || !Number.isFinite(product.price) || product.price<0){
+  showMessage("Please enter a name, category and valid price.","error");
+  return;
+ }
+
+ const btn=document.getElementById("saveBtn");
+ btn.disabled=true;
+ btn.textContent="Saving...";
+
+ let result;
+
+ if(id){
+  result=await db.from("products").update(product).eq("id",id);
+ }else{
+  result=await db.from("products").insert([product]);
+ }
+
+ btn.disabled=false;
+ btn.textContent="Save Product / Service";
+
+ if(result.error){
+  showMessage("Save failed: "+result.error.message,"error");
+  return;
+ }
+
+ showMessage(id ? "Product updated successfully." : "Product added successfully.");
+ resetForm();
+ await loadProducts();
+}
+
+function resetForm(){
+ document.getElementById("productId").value="";
+ document.getElementById("name").value="";
+ document.getElementById("description").value="";
+ document.getElementById("price").value="";
+ document.getElementById("stock").value="0";
+ document.getElementById("category").value="";
+ document.getElementById("image_url").value="";
+ document.getElementById("item_type").value="service";
+ document.getElementById("formTitle").textContent="Add New Product / Service";
+ document.getElementById("saveBtn").textContent="Save Product / Service";
+ document.getElementById("cancelBtn").classList.add("hidden");
+}
+
+function editProduct(p){
+ document.getElementById("productId").value=p.id;
+ document.getElementById("name").value=p.name || "";
+ document.getElementById("description").value=p.description || "";
+ document.getElementById("price").value=p.price ?? "";
+ document.getElementById("stock").value=p.stock ?? 0;
+ document.getElementById("category").value=p.category || "";
+ document.getElementById("image_url").value=p.image_url || "";
+ document.getElementById("item_type").value=p.item_type || "service";
+ document.getElementById("formTitle").textContent="Edit Product / Service";
+ document.getElementById("saveBtn").textContent="Update Product";
+ document.getElementById("cancelBtn").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// LOAD PRODUCTS
+async function loadProducts(){
+ const list=document.getElementById("productsList");
+ list.textContent="Loading products...";
+
+ const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+
+ if(error){
+  list.textContent="Could not load products: "+error.message;
+  return;
+ }
+
+ document.getElementById("productCount").textContent=data.length;
+
+ if(!data.length){
+  list.textContent="No products found.";
+  return;
+ }
+
+ list.innerHTML="";
+
+ data.forEach(p=>{
+  const div=document.createElement("div");
+  div.className="item";
+  div.innerHTML=`
+   <div class="item-top">
+    ${p.image_url ? `<img src="${escapeHTML(p.image_url)}" alt="">` : ""}
+    <div>
+     <strong>${escapeHTML(p.name)}</strong>
+     <p class="small">${escapeHTML(p.category)} · ${escapeHTML(p.item_type || "product")}</p>
+     <strong>₹${escapeHTML(p.price)}</strong>
+     <p class="small">Stock: ${escapeHTML(p.stock ?? 0)}</p>
+    </div>
+   </div>
+   <div class="actions">
+    <button class="edit">Edit</button>
+    <button class="danger">Delete</button>
+   </div>
+  `;
+  div.querySelector(".edit").onclick=()=>editProduct(p);
+  div.querySelector(".danger").onclick=()=>deleteProduct(p.id,p.name);
+  list.appendChild(div);
+ });
+}
+
+// DELETE PRODUCT
+async function deleteProduct(id,name){
+ if(!confirm("Delete "+name+"? This cannot be undone.")) return;
+
+ const {error}=await db.from("products").delete().eq("id",id);
+
+ if(error){
+  showMessage("Delete failed: "+error.message,"error");
+  return;
+ }
+
+ showMessage("Product deleted.");
+ await loadProducts();
+}
+
+// LOAD ORDERS
+async function loadOrders(){
+ const list=document.getElementById("ordersList");
+ list.textContent="Loading orders...";
+
+ const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+
+ if(error){
+  list.textContent="Could not load orders: "+error.message;
+  return;
+ }
+
+ document.getElementById("orderCount").textContent=data.length;
+
+ if(!data.length){
+  list.textContent="No customer orders found yet.";
+  return;
+ }
+
+ list.innerHTML="";
+
+ data.forEach(order=>{
+  const div=document.createElement("div");
+  div.className="item";
+
+  const date=order.created_at ? new Date(order.created_at).toLocaleString("en-IN") : "Date unavailable";
+  const statuses=["Pending","Confirmed","Processing","Completed","Cancelled"];
+
+  div.innerHTML=`
+   <strong>Order ID: ${escapeHTML(order.id)}</strong>
+   <p><b>Customer:</b> ${escapeHTML(order.customer_name)}</p>
+   <p><b>Phone:</b> ${escapeHTML(order.customer_phone)}</p>
+   <p><b>Address:</b> ${escapeHTML(order.address)}</p>
+   <p><b>Total:</b> ₹${escapeHTML(order.total_amount)}</p>
+   <p><b>Date:</b> ${escapeHTML(date)}</p>
+   <label>Order Status</label>
+   <select class="orderStatus">
+    ${statuses.map(s=>`<option value="${s}" ${String(order.status).toLowerCase()===s.toLowerCase()?"selected":""}>${s}</option>`).join("")}
+   </select>
+   <button class="updateStatus">Update Order Status</button>
+  `;
+
+  div.querySelector(".updateStatus").onclick=()=>updateOrderStatus(order.id,div.querySelector(".orderStatus").value);
+  list.appendChild(div);
+ });
+}
+
+// UPDATE ORDER STATUS
+async function updateOrderStatus(id,status){
+ const {error}=await db.from("orders").update({status}).eq("id",id);
+
+ if(error){
+  showMessage("Status update failed: "+error.message,"error");
+  return;
+ }
+
+ showMessage("Order status updated.");
+ await loadOrders();
+}
+</script>
+
 </body>
 </html>
