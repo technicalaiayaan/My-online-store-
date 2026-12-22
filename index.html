@@ -325,15 +325,15 @@ async function loadServices() {
  // Keep the customer-facing service cards in the approved order.
  const serviceOrder = [
   /computer\s*&\s*laptop\s*repair|home visit inspection/i,
-  /windows installation/i,
-  /computer formatting/i,
+  /windows installation|computer formatting/i,
   /software installation/i,
-  /antivirus installation/i,
   /remote it support/i,
+  /hardware.*software.*(installation|install|upgrade)/i,
+  /antivirus installation/i,
   /networking solutions/i,
   /printer\s*&\s*peripheral support/i,
   /office it setup/i
- ];
+];
  allServices.sort((a,b) => {
   const nameA = String(a.name || a.title || "");
   const nameB = String(b.name || b.title || "");
