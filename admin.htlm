@@ -5,50 +5,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AYAAN PRIME SOLUTIONS | Admin Panel</title>
+<meta name="theme-color" content="#101827">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
-header{background:linear-gradient(120deg,#101827,#183b68);color:white;padding:22px 16px}
-header h2{margin:0;font-size:23px;letter-spacing:1px}
-header p{margin:7px 0 0;color:#cbd5e1}
-.container{max-width:1050px;margin:22px auto;padding:0 14px}
+header{background:linear-gradient(120deg,#101827,#183b68);color:white;padding:23px 16px}
+header h1{margin:0;font-size:23px;letter-spacing:1px}
+header p{margin:8px 0 0;color:#cbd5e1;font-size:14px}
+.container{max-width:1100px;margin:24px auto;padding:0 14px}
 .card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 18px #0f172a12}
-h3{margin-top:0}
+h2,h3{margin-top:0}
 input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #d7deea;font-size:15px}
-textarea{min-height:75px;resize:vertical}
+textarea{min-height:80px;resize:vertical}
 button{background:#155eef;color:white;border:0;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
+button:disabled{opacity:.55;cursor:not-allowed}
 button.secondary{background:#334155}
 button.danger{background:#dc2626}
 button.edit{background:#0f766e}
+button.light{background:#eaf0ff;color:#1744a0}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:#edf3ff;padding:18px;border-radius:10px}
-.stat h3{margin:0 0 8px;color:#1d4ed8}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#edf3ff;padding:18px;border-radius:11px}
+.stat h3{margin:0 0 9px;color:#1d4ed8;font-size:14px}
 .stat p{font-size:27px;font-weight:bold;margin:0}
-.small{color:#64748b;font-size:13px}
-.item{border:1px solid #e2e8f0;padding:14px;border-radius:10px;margin:12px 0}
-.item img{width:75px;height:75px;object-fit:cover;border-radius:8px}
-.item-top{display:flex;gap:12px;align-items:center}
-.actions{display:flex;gap:8px}
+.small{color:#64748b;font-size:13px;line-height:1.5}
+.item{border:1px solid #e2e8f0;padding:15px;border-radius:11px;margin:12px 0}
+.item-top{display:flex;gap:13px;align-items:center}
+.item img{width:80px;height:80px;object-fit:cover;border-radius:9px;background:#edf2f7}
+.item-info{min-width:0;flex:1}
+.item-info strong{overflow-wrap:anywhere}
+.actions{display:flex;gap:9px;margin-top:12px}
 .actions button{flex:1}
 .hidden{display:none!important}
-#message{padding:10px;border-radius:8px;margin:10px 0;display:none}
+#message{padding:12px;border-radius:9px;margin:12px 0;display:none;line-height:1.5}
 #message.error{display:block;background:#fee2e2;color:#991b1b}
 #message.success{display:block;background:#dcfce7;color:#166534}
 hr{border:0;border-top:1px solid #e5e7eb;margin:18px 0}
-@media(max-width:600px){.grid,.stats{grid-template-columns:1fr}.actions{flex-direction:column}}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.section-title h3{margin:0}
+.section-title button{width:auto}
+.pill{display:inline-block;background:#eaf0ff;color:#1744a0;padding:5px 9px;border-radius:20px;font-size:12px;margin:4px 0}
+.price{font-size:18px;color:#1744a0;font-weight:bold;margin:7px 0}
+.empty{padding:20px;text-align:center;color:#64748b;background:#f8fafc;border-radius:9px}
+.footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+@media(max-width:600px){
+ .grid,.stats{grid-template-columns:1fr}
+ .actions{flex-direction:column}
+ .section-title{align-items:stretch}
+ .section-title button{width:100%}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h2>AYAAN PRIME SOLUTIONS</h2>
-<p>Professional Admin Control Panel</p>
+<h1>AYAAN PRIME SOLUTIONS</h1>
+<p>Professional Computer & IT Solutions | Admin Control Panel</p>
 </header>
 
 <div class="container">
@@ -57,10 +73,12 @@ hr{border:0;border-top:1px solid #e5e7eb;margin:18px 0}
 
 <!-- LOGIN -->
 <section class="card" id="loginSection">
-<h3>Admin Login</h3>
-<p class="small">Login with your registered Supabase Admin account.</p>
+<h2>Admin Login</h2>
+<p class="small">Sign in with your registered Supabase Admin account.</p>
+
 <input type="email" id="email" placeholder="Admin Email" autocomplete="username">
 <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+
 <button id="loginBtn" onclick="login()">Login to Dashboard</button>
 </section>
 
@@ -68,15 +86,21 @@ hr{border:0;border-top:1px solid #e5e7eb;margin:18px 0}
 <div id="dashboard" class="hidden">
 
 <div class="card">
-<div class="actions">
-<h3 style="margin:auto auto auto 0">Dashboard Overview</h3>
-<button class="secondary" style="width:auto;margin:0" onclick="logout()">Logout</button>
+<div class="section-title">
+<h2>Welcome Admin!</h2>
+<button class="secondary" onclick="logout()" style="width:auto">Logout</button>
 </div>
+<p class="small">Manage your computer products, IT services and customer orders.</p>
 <hr>
+
 <div class="stats">
 <div class="stat">
-<h3>Total Products</h3>
+<h3>Computer Products</h3>
 <p id="productCount">0</p>
+</div>
+<div class="stat">
+<h3>Approved IT Services</h3>
+<p id="serviceCount">8</p>
 </div>
 <div class="stat">
 <h3>Total Orders</h3>
@@ -85,26 +109,65 @@ hr{border:0;border-top:1px solid #e5e7eb;margin:18px 0}
 </div>
 </div>
 
-<!-- ADD / EDIT PRODUCT -->
+<!-- ORDER OVERVIEW -->
 <div class="card">
-<h3 id="formTitle">Add New Product / Service</h3>
+<div class="section-title">
+<h3>Customer Orders</h3>
+<button class="secondary" onclick="loadOrders()">Refresh Orders</button>
+</div>
+<div class="grid">
+<div class="stat">
+<h3>Total Orders</h3>
+<p id="totalOrders">0</p>
+</div>
+<div class="stat">
+<h3>Pending Orders</h3>
+<p id="pendingOrders">0</p>
+</div>
+</div>
+<div id="ordersList">
+<div class="empty">Loading orders...</div>
+</div>
+</div>
+
+<!-- ADD PRODUCT / SERVICE -->
+<div class="card" id="formCard">
+<h3 id="formTitle">Add Computer Product / IT Service</h3>
+<p class="small">Add new computer products or manage your approved IT services.</p>
 
 <input type="hidden" id="productId">
 
+<label>Item Type</label>
+<select id="item_type" onchange="typeChanged()">
+<option value="product">Computer Product</option>
+<option value="service">IT Service</option>
+</select>
+
 <label>Product / Service Name</label>
-<input id="name" placeholder="Enter name">
+<input id="name" list="approvedServices" placeholder="Enter item name">
+
+<datalist id="approvedServices">
+<option value="Computer & Laptop Repair / Home Visit Inspection">
+<option value="Windows Installation & Formatting">
+<option value="Software, Hardware Installation & Upgrade Support">
+<option value="Remote IT Support & Solutions">
+<option value="Antivirus Installation & Security">
+<option value="Networking Solutions">
+<option value="Printer & Peripheral Support">
+<option value="Office IT Setup">
+</datalist>
 
 <label>Description</label>
-<textarea id="description" placeholder="Enter description"></textarea>
+<textarea id="description" placeholder="Enter product or service description"></textarea>
 
 <div class="grid">
 <div>
 <label>Price (₹)</label>
-<input type="number" id="price" placeholder="Price" min="0">
+<input type="number" id="price" placeholder="Enter price" min="0" step="0.01">
 </div>
 <div>
 <label>Stock Quantity</label>
-<input type="number" id="stock" placeholder="Stock" min="0" value="0">
+<input type="number" id="stock" placeholder="Stock quantity" min="0" value="0">
 </div>
 </div>
 
@@ -112,41 +175,86 @@ hr{border:0;border-top:1px solid #e5e7eb;margin:18px 0}
 <input id="category" placeholder="Example: Computer Services">
 
 <label>Image URL</label>
-<input id="image_url" placeholder="Paste direct image URL">
+<input id="image_url" type="url" placeholder="Paste direct image URL">
 
-<label>Item Type</label>
-<select id="item_type">
-<option value="service">Service</option>
-<option value="product">Product</option>
-</select>
-
-<button id="saveBtn" onclick="saveProduct()">Save Product / Service</button>
+<button id="saveBtn" onclick="saveProduct()">Add Item</button>
 <button class="secondary hidden" id="cancelBtn" onclick="resetForm()">Cancel Edit</button>
+
+<p class="small">Note: For quote-based services, keep price ₹0. This does not mean the service is free.</p>
 </div>
 
-<!-- PRODUCTS -->
+<!-- APPROVED SERVICES -->
 <div class="card">
-<h3>Manage Products & Services</h3>
+<div class="section-title">
+<h3>Our 8 Approved IT Services</h3>
+<button class="secondary" onclick="loadProducts()">Refresh List</button>
+</div>
+<p class="small">Only the approved eight services are displayed here. Old service records linked to orders remain safely stored in Supabase.</p>
+<div id="servicesList"><div class="empty">Loading services...</div></div>
+</div>
+
+<!-- COMPUTER PRODUCTS -->
+<div class="card">
+<div class="section-title">
+<h3>Computer Products</h3>
 <button class="secondary" onclick="loadProducts()">Refresh Products</button>
-<div id="productsList">Loading products...</div>
+</div>
+<div id="productsList"><div class="empty">Loading products...</div></div>
 </div>
 
-<!-- ORDERS -->
-<div class="card">
-<h3>Customer Orders</h3>
-<button class="secondary" onclick="loadOrders()">Refresh Orders</button>
-<div id="ordersList">Loading orders...</div>
 </div>
 
+<div class="footer">
+AYAAN PRIME SOLUTIONS · Your Trusted IT Partner
 </div>
 </div>
 
 <script>
+
+// ====================================
 // SUPABASE CONNECTION
+// ====================================
+
 const SUPABASE_URL = "https://zsgwrwwvcbvxkqrexkfu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_cZzj4awcKxdPMLPjZTx7vQ_uUhvYwMM";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+// ====================================
+// APPROVED 8 SERVICES
+// ====================================
+
+const APPROVED_SERVICES = [
+"Computer & Laptop Repair / Home Visit Inspection",
+"Windows Installation & Formatting",
+"Software, Hardware Installation & Upgrade Support",
+"Remote IT Support & Solutions",
+"Antivirus Installation & Security",
+"Networking Solutions",
+"Printer & Peripheral Support",
+"Office IT Setup"
+];
+
+const SERVICE_PRICES = {
+"Computer & Laptop Repair / Home Visit Inspection":0,
+"Windows Installation & Formatting":499,
+"Software, Hardware Installation & Upgrade Support":0,
+"Remote IT Support & Solutions":299,
+"Antivirus Installation & Security":799,
+"Networking Solutions":0,
+"Printer & Peripheral Support":0,
+"Office IT Setup":0
+};
+
+function normalizeName(name){
+ return String(name || "").trim().toLowerCase().replace(/\s+/g," ");
+}
+
+function isApprovedService(name){
+ return APPROVED_SERVICES.some(
+  service => normalizeName(service) === normalizeName(name)
+ );
+}
 
 function showMessage(message,type="success"){
  const box=document.getElementById("message");
@@ -158,100 +266,89 @@ function showMessage(message,type="success"){
 
 function escapeHTML(value){
  return String(value ?? "").replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[c];
  });
 }
 
+// ====================================
 // LOGIN
+// ====================================
+
 async function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
  const btn=document.getElementById("loginBtn");
 
  if(!email || !password){
-  showMessage("Please enter email and password.","error");
+  showMessage("Please enter your email and password.","error");
   return;
  }
 
  btn.disabled=true;
  btn.textContent="Logging in...";
 
- const {data,error}=await db.auth.signInWithPassword({email,password});
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});
 
- btn.disabled=false;
- btn.textContent="Login to Dashboard";
+  if(error) throw error;
 
- if(error){
+  await openDashboard();
+
+ }catch(error){
   showMessage("Login failed: "+error.message,"error");
-  return;
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Login to Dashboard";
  }
-
- await openDashboard();
 }
 
 async function logout(){
  await db.auth.signOut();
  document.getElementById("dashboard").classList.add("hidden");
  document.getElementById("loginSection").classList.remove("hidden");
+ document.getElementById("password").value="";
  showMessage("You have been logged out.");
 }
 
 async function openDashboard(){
  document.getElementById("loginSection").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
+
  await loadProducts();
  await loadOrders();
 }
 
-// CHECK EXISTING SESSION
-db.auth.getSession().then(async ({data})=>{
+// Restore existing login session
+db.auth.getSession().then(async ({data,error})=>{
+ if(error){
+  showMessage(error.message,"error");
+  return;
+ }
  if(data.session){
   await openDashboard();
  }
 });
 
-// SAVE PRODUCT
-async function saveProduct(){
- const id=document.getElementById("productId").value;
+// ====================================
+// FORM MANAGEMENT
+// ====================================
 
- const product={
-  name:document.getElementById("name").value.trim(),
-  description:document.getElementById("description").value.trim(),
-  price:Number(document.getElementById("price").value),
-  stock:Number(document.getElementById("stock").value || 0),
-  category:document.getElementById("category").value.trim(),
-  image_url:document.getElementById("image_url").value.trim(),
-  item_type:document.getElementById("item_type").value
- };
+function typeChanged(){
+ const type=document.getElementById("item_type").value;
+ const name=document.getElementById("name");
 
- if(!product.name || !product.category || !Number.isFinite(product.price) || product.price<0){
-  showMessage("Please enter a name, category and valid price.","error");
-  return;
- }
-
- const btn=document.getElementById("saveBtn");
- btn.disabled=true;
- btn.textContent="Saving...";
-
- let result;
-
- if(id){
-  result=await db.from("products").update(product).eq("id",id);
+ if(type==="service"){
+  name.setAttribute("list","approvedServices");
+  document.getElementById("category").value="Computer Services";
  }else{
-  result=await db.from("products").insert([product]);
+  name.removeAttribute("list");
  }
-
- btn.disabled=false;
- btn.textContent="Save Product / Service";
-
- if(result.error){
-  showMessage("Save failed: "+result.error.message,"error");
-  return;
- }
-
- showMessage(id ? "Product updated successfully." : "Product added successfully.");
- resetForm();
- await loadProducts();
 }
 
 function resetForm(){
@@ -262,147 +359,358 @@ function resetForm(){
  document.getElementById("stock").value="0";
  document.getElementById("category").value="";
  document.getElementById("image_url").value="";
- document.getElementById("item_type").value="service";
- document.getElementById("formTitle").textContent="Add New Product / Service";
- document.getElementById("saveBtn").textContent="Save Product / Service";
+ document.getElementById("item_type").value="product";
+
+ document.getElementById("formTitle").textContent="Add Computer Product / IT Service";
+ document.getElementById("saveBtn").textContent="Add Item";
  document.getElementById("cancelBtn").classList.add("hidden");
+
+ typeChanged();
 }
 
-function editProduct(p){
- document.getElementById("productId").value=p.id;
- document.getElementById("name").value=p.name || "";
- document.getElementById("description").value=p.description || "";
- document.getElementById("price").value=p.price ?? "";
- document.getElementById("stock").value=p.stock ?? 0;
- document.getElementById("category").value=p.category || "";
- document.getElementById("image_url").value=p.image_url || "";
- document.getElementById("item_type").value=p.item_type || "service";
+function editItem(item){
+ document.getElementById("productId").value=item.id;
+ document.getElementById("name").value=item.name || "";
+ document.getElementById("description").value=item.description || "";
+ document.getElementById("price").value=item.price ?? 0;
+ document.getElementById("stock").value=item.stock ?? 0;
+ document.getElementById("category").value=item.category || "";
+ document.getElementById("image_url").value=item.image_url || "";
+ document.getElementById("item_type").value=item.item_type || "product";
+
  document.getElementById("formTitle").textContent="Edit Product / Service";
- document.getElementById("saveBtn").textContent="Update Product";
+ document.getElementById("saveBtn").textContent="Update Item";
  document.getElementById("cancelBtn").classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
-}
 
-// LOAD PRODUCTS
-async function loadProducts(){
- const list=document.getElementById("productsList");
- list.textContent="Loading products...";
+ typeChanged();
 
- const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
-
- if(error){
-  list.textContent="Could not load products: "+error.message;
-  return;
- }
-
- document.getElementById("productCount").textContent=data.length;
-
- if(!data.length){
-  list.textContent="No products found.";
-  return;
- }
-
- list.innerHTML="";
-
- data.forEach(p=>{
-  const div=document.createElement("div");
-  div.className="item";
-  div.innerHTML=`
-   <div class="item-top">
-    ${p.image_url ? `<img src="${escapeHTML(p.image_url)}" alt="">` : ""}
-    <div>
-     <strong>${escapeHTML(p.name)}</strong>
-     <p class="small">${escapeHTML(p.category)} · ${escapeHTML(p.item_type || "product")}</p>
-     <strong>₹${escapeHTML(p.price)}</strong>
-     <p class="small">Stock: ${escapeHTML(p.stock ?? 0)}</p>
-    </div>
-   </div>
-   <div class="actions">
-    <button class="edit">Edit</button>
-    <button class="danger">Delete</button>
-   </div>
-  `;
-  div.querySelector(".edit").onclick=()=>editProduct(p);
-  div.querySelector(".danger").onclick=()=>deleteProduct(p.id,p.name);
-  list.appendChild(div);
+ document.getElementById("formCard").scrollIntoView({
+  behavior:"smooth"
  });
 }
 
-// DELETE PRODUCT
-async function deleteProduct(id,name){
- if(!confirm("Delete "+name+"? This cannot be undone.")) return;
+// ====================================
+// SAVE PRODUCT / SERVICE
+// ====================================
 
- const {error}=await db.from("products").delete().eq("id",id);
+async function saveProduct(){
+ const id=document.getElementById("productId").value;
+ const type=document.getElementById("item_type").value;
 
- if(error){
-  showMessage("Delete failed: "+error.message,"error");
+ const item={
+  name:document.getElementById("name").value.trim(),
+  description:document.getElementById("description").value.trim(),
+  price:Number(document.getElementById("price").value),
+  stock:Number(document.getElementById("stock").value || 0),
+  category:document.getElementById("category").value.trim(),
+  image_url:document.getElementById("image_url").value.trim(),
+  item_type:type
+ };
+
+ if(!item.name || !item.category){
+  showMessage("Please enter item name and category.","error");
   return;
  }
 
- showMessage("Product deleted.");
- await loadProducts();
+ if(!Number.isFinite(item.price) || item.price<0 ||
+    !Number.isFinite(item.stock) || item.stock<0){
+  showMessage("Please enter a valid price and stock quantity.","error");
+  return;
+ }
+
+ if(item.image_url){
+  try{
+   const url=new URL(item.image_url);
+   if(url.protocol!=="https:" && url.protocol!=="http:"){
+    throw new Error("Invalid image URL");
+   }
+  }catch(e){
+   showMessage("Please enter a valid image URL.","error");
+   return;
+  }
+ }
+
+ // Only approved services can be added or edited as services.
+ if(type==="service" && !isApprovedService(item.name)){
+  showMessage("Please use one of the 8 approved IT service names.","error");
+  return;
+ }
+
+ const btn=document.getElementById("saveBtn");
+ btn.disabled=true;
+ btn.textContent="Saving...";
+
+ try{
+  let result;
+
+  if(id){
+   result=await db.from("products").update(item).eq("id",id);
+  }else{
+   result=await db.from("products").insert([item]);
+  }
+
+  if(result.error) throw result.error;
+
+  showMessage(id ? "Item updated successfully." : "New item added successfully.");
+
+  resetForm();
+  await loadProducts();
+
+ }catch(error){
+  showMessage("Save failed: "+error.message,"error");
+ }finally{
+  btn.disabled=false;
+  btn.textContent=document.getElementById("productId").value
+   ? "Update Item"
+   : "Add Item";
+ }
 }
 
-// LOAD ORDERS
+// ====================================
+// ITEM CARD
+// ====================================
+
+function createItemCard(item,isService){
+ const div=document.createElement("div");
+ div.className="item";
+
+ const image=item.image_url
+  ? `<img src="${escapeHTML(item.image_url)}" alt="Item image" onerror="this.style.display='none'">`
+  : "";
+
+ const label=isService ? "IT SERVICE" : "COMPUTER PRODUCT";
+
+ div.innerHTML=`
+  <div class="item-top">
+   ${image}
+   <div class="item-info">
+    <span class="pill">${label}</span>
+    <strong>${escapeHTML(item.name)}</strong>
+    <p class="small">${escapeHTML(item.category || "")}</p>
+    <div class="price">₹${escapeHTML(item.price)}</div>
+    <p class="small">Stock: ${escapeHTML(item.stock ?? 0)}</p>
+    ${item.description ? `<p class="small">${escapeHTML(item.description)}</p>` : ""}
+   </div>
+  </div>
+  <div class="actions">
+   <button class="edit">Edit</button>
+   ${isService
+    ? `<button class="secondary" disabled>Protected Service</button>`
+    : `<button class="danger">Delete</button>`
+   }
+  </div>
+ `;
+
+ div.querySelector(".edit").onclick=()=>editItem(item);
+
+ if(!isService){
+  div.querySelector(".danger").onclick=()=>deleteProduct(item.id,item.name);
+ }
+
+ return div;
+}
+
+// ====================================
+// LOAD PRODUCTS AND APPROVED SERVICES
+// ====================================
+
+async function loadProducts(){
+ const servicesList=document.getElementById("servicesList");
+ const productsList=document.getElementById("productsList");
+
+ servicesList.innerHTML='<div class="empty">Loading services...</div>';
+ productsList.innerHTML='<div class="empty">Loading products...</div>';
+
+ try{
+  const {data,error}=await db
+   .from("products")
+   .select("*")
+   .order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  const allItems=data || [];
+
+  // Only show the exact approved 8 services.
+  const services=APPROVED_SERVICES.map(name=>
+   allItems.find(item=>
+    item.item_type==="service" &&
+    normalizeName(item.name)===normalizeName(name)
+   )
+  ).filter(Boolean);
+
+  // Keep computer products separate.
+  const products=allItems.filter(item=>
+   item.item_type==="product"
+  );
+
+  document.getElementById("productCount").textContent=products.length;
+  document.getElementById("serviceCount").textContent=services.length;
+
+  servicesList.innerHTML="";
+  productsList.innerHTML="";
+
+  if(services.length===0){
+   servicesList.innerHTML='<div class="empty">No approved services found in Supabase.</div>';
+  }else{
+   services.forEach(service=>{
+    servicesList.appendChild(createItemCard(service,true));
+   });
+  }
+
+  if(products.length===0){
+   productsList.innerHTML='<div class="empty">No computer products added yet.</div>';
+  }else{
+   products.forEach(product=>{
+    productsList.appendChild(createItemCard(product,false));
+   });
+  }
+
+  if(services.length!==8){
+   showMessage("Only "+services.length+" of the 8 approved services were found. Please check the missing services in Supabase.","error");
+  }
+
+ }catch(error){
+  servicesList.textContent="Could not load services: "+error.message;
+  productsList.textContent="Could not load products: "+error.message;
+ }
+}
+
+// ====================================
+// DELETE COMPUTER PRODUCT SAFELY
+// ====================================
+
+async function deleteProduct(id,name){
+ if(!confirm("Delete computer product: "+name+"?")) return;
+
+ try{
+  // First check whether this product is linked to an order.
+  const {count,error:checkError}=await db
+   .from("order_items")
+   .select("id",{count:"exact",head:true})
+   .eq("product_id",id);
+
+  if(checkError) throw checkError;
+
+  if(count>0){
+   showMessage("This product is linked to "+count+" order item(s). It cannot be deleted safely. Keep it in your records.","error");
+   return;
+  }
+
+  if(!confirm("No linked order items found. Confirm permanent deletion?")) return;
+
+  const {error}=await db.from("products").delete().eq("id",id);
+
+  if(error) throw error;
+
+  showMessage("Computer product deleted successfully.");
+  await loadProducts();
+
+ }catch(error){
+  showMessage("Delete failed: "+error.message,"error");
+ }
+}
+
+// ====================================
+// LOAD CUSTOMER ORDERS
+// ====================================
+
 async function loadOrders(){
  const list=document.getElementById("ordersList");
- list.textContent="Loading orders...";
+ list.innerHTML='<div class="empty">Loading orders...</div>';
 
- const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+ try{
+  const {data,error}=await db
+   .from("orders")
+   .select("*")
+   .order("created_at",{ascending:false});
 
- if(error){
+  if(error) throw error;
+
+  const orders=data || [];
+  const pending=orders.filter(o=>
+   String(o.status || "pending").toLowerCase()==="pending"
+  );
+
+  document.getElementById("orderCount").textContent=orders.length;
+  document.getElementById("totalOrders").textContent=orders.length;
+  document.getElementById("pendingOrders").textContent=pending.length;
+
+  if(!orders.length){
+   list.innerHTML='<div class="empty">Abhi koi customer order nahi aaya hai.</div>';
+   return;
+  }
+
+  list.innerHTML="";
+
+  const statuses=[
+   "Pending",
+   "Confirmed",
+   "Processing",
+   "Completed",
+   "Cancelled"
+  ];
+
+  orders.forEach(order=>{
+   const div=document.createElement("div");
+   div.className="item";
+
+   const date=order.created_at
+    ? new Date(order.created_at).toLocaleString("en-IN")
+    : "Date unavailable";
+
+   const currentStatus=String(order.status || "Pending");
+
+   div.innerHTML=`
+    <strong>Order ID: ${escapeHTML(order.id)}</strong>
+    <p><b>Customer:</b> ${escapeHTML(order.customer_name)}</p>
+    <p><b>Phone:</b> ${escapeHTML(order.customer_phone)}</p>
+    <p><b>Address:</b> ${escapeHTML(order.address)}</p>
+    <p><b>Total Amount:</b> ₹${escapeHTML(order.total_amount)}</p>
+    <p><b>Date:</b> ${escapeHTML(date)}</p>
+    <label>Order Status</label>
+    <select class="orderStatus">
+     ${statuses.map(s=>
+      `<option value="${s}" ${currentStatus.toLowerCase()===s.toLowerCase()?"selected":""}>${s}</option>`
+     ).join("")}
+    </select>
+    <button class="updateStatus">Update Order Status</button>
+   `;
+
+   div.querySelector(".updateStatus").onclick=()=>{
+    const status=div.querySelector(".orderStatus").value;
+    updateOrderStatus(order.id,status);
+   };
+
+   list.appendChild(div);
+  });
+
+ }catch(error){
   list.textContent="Could not load orders: "+error.message;
-  return;
  }
-
- document.getElementById("orderCount").textContent=data.length;
-
- if(!data.length){
-  list.textContent="No customer orders found yet.";
-  return;
- }
-
- list.innerHTML="";
-
- data.forEach(order=>{
-  const div=document.createElement("div");
-  div.className="item";
-
-  const date=order.created_at ? new Date(order.created_at).toLocaleString("en-IN") : "Date unavailable";
-  const statuses=["Pending","Confirmed","Processing","Completed","Cancelled"];
-
-  div.innerHTML=`
-   <strong>Order ID: ${escapeHTML(order.id)}</strong>
-   <p><b>Customer:</b> ${escapeHTML(order.customer_name)}</p>
-   <p><b>Phone:</b> ${escapeHTML(order.customer_phone)}</p>
-   <p><b>Address:</b> ${escapeHTML(order.address)}</p>
-   <p><b>Total:</b> ₹${escapeHTML(order.total_amount)}</p>
-   <p><b>Date:</b> ${escapeHTML(date)}</p>
-   <label>Order Status</label>
-   <select class="orderStatus">
-    ${statuses.map(s=>`<option value="${s}" ${String(order.status).toLowerCase()===s.toLowerCase()?"selected":""}>${s}</option>`).join("")}
-   </select>
-   <button class="updateStatus">Update Order Status</button>
-  `;
-
-  div.querySelector(".updateStatus").onclick=()=>updateOrderStatus(order.id,div.querySelector(".orderStatus").value);
-  list.appendChild(div);
- });
 }
 
+// ====================================
 // UPDATE ORDER STATUS
+// ====================================
+
 async function updateOrderStatus(id,status){
- const {error}=await db.from("orders").update({status}).eq("id",id);
+ try{
+  const {error}=await db
+   .from("orders")
+   .update({status:status})
+   .eq("id",id);
 
- if(error){
+  if(error) throw error;
+
+  showMessage("Order status updated successfully.");
+  await loadOrders();
+
+ }catch(error){
   showMessage("Status update failed: "+error.message,"error");
-  return;
  }
-
- showMessage("Order status updated.");
- await loadOrders();
 }
-</script>
 
+</script>
 </body>
 </html>
